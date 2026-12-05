@@ -18,7 +18,7 @@ const drawn = GEN.map(g => ({
   id: g.id,
   items: Array.from({ length: RUNS }, () => {
     const it = g.make();
-    it.id = g.id; it.t = g.t; it.w = g.w; it.k = 'mc';
+    it.id = g.id; it.t = g.t; it.w = g.w; it.k = 'mc'; it.fixed = g.fixed;
     return it;
   }),
 }));
@@ -44,11 +44,15 @@ test('the answer is always among the options', () => {
   assert.deepStrictEqual(bad.slice(0, 5), []);
 });
 
-test('there are always four distinct options', () => {
+test('there are always four distinct options, except in a fixed scale', () => {
+  // g-plural-frase is a three-point scale (toda a frase / só uma palavra / nada),
+  // so it declares fixed and keeps its order. Padding it to four would invent an
+  // answer nobody should pick.
   const bad = [];
   each((it, where) => {
-    if (it.c.length !== 4) bad.push(`${where}: ${it.c.length} options`);
-    else if (new Set(it.c).size !== 4) bad.push(`${where}: repeated options [${it.c}]`);
+    const want = it.fixed ? 3 : 4;
+    if (it.c.length !== want) bad.push(`${where}: ${it.c.length} options`);
+    else if (new Set(it.c).size !== want) bad.push(`${where}: repeated options [${it.c}]`);
   });
   assert.deepStrictEqual(bad.slice(0, 5), []);
 });

@@ -2179,6 +2179,34 @@ var NPLU = [
   ["cidadão","cidadãos","cidadães","cidadões","cidadanos","el ciudadano","los ciudadanos","Cidadão solo añade la s."]
 ];
 
+/* [noun, singular sentence, plural sentence, what changes, Spanish singular, why]. what changes is "t" (every word that agrees with the
+   noun), "u" (the noun alone) or "n" (nothing).
+   The sentences are chosen so the three really are three: a "t" sentence has no
+   word that stays put, a "u" sentence has a bare noun with no article or verb
+   to follow it, and an "n" sentence has a noun that does not change. An object
+   with an article (comprei o livro > comprei os livros) is two words and fits
+   none of the three, so it is left out rather than fudged. */
+var NFRASE = [
+  ["cão","O cão está cansado.","Os cães estão cansados.","t","El perro está cansado.","Cão es el sujeto y hace cães."],
+  ["casa","A casa é bonita.","As casas são bonitas.","t","La casa es bonita.","Casa es el sujeto."],
+  ["animal","O animal é grande.","Os animais são grandes.","t","El animal es grande.","Animal es el sujeto y hace animais."],
+  ["hotel","O hotel é caro.","Os hotéis são caros.","t","El hotel es caro.","Hotel es el sujeto y hace hotéis."],
+  ["irmão","O irmão é alto.","Os irmãos são altos.","t","El hermano es alto.","Irmão es el sujeto y hace irmãos."],
+  ["avião","O avião está pronto.","Os aviões estão prontos.","t","El avión está listo.","Avião es el sujeto y hace aviões."],
+  ["pão","Eu gosto de pão.","Eu gosto de pães.","u","Me gusta el pan.","Pão hace pães."],
+  ["cão","Ela tem medo de cão.","Ela tem medo de cães.","u","Ella le tiene miedo al perro.","Cão hace cães."],
+  ["médico","Eu preciso de médico.","Eu preciso de médicos.","u","Necesito un médico.","Médico solo añade la s."],
+  ["professor","Eu preciso de professor.","Eu preciso de professores.","u","Necesito un profesor.","Professor hace professores."],
+  ["hotel","Ele procura hotel.","Ele procura hotéis.","u","Él busca hotel.","Hotel hace hotéis."],
+  ["leão","Ela tem medo de leão.","Ela tem medo de leões.","u","Ella le tiene miedo al león.","Leão hace leões."],
+  ["ônibus","Eu viajo de ônibus.","Eu viajo de ônibus.","n","Viajo en autobús.","Ônibus no cambia."],
+  ["lápis","Ele escreve com lápis.","Ele escreve com lápis.","n","Él escribe con lápiz.","Lápis no cambia."],
+  ["tênis","Ela corre de tênis.","Ela corre de tênis.","n","Ella corre con tenis.","Tênis no cambia."],
+  ["vírus","Ela tem medo de vírus.","Ela tem medo de vírus.","n","Ella le tiene miedo al virus.","Vírus no cambia."]
+];
+var NFRASE_OPS = ["Toda a frase","Só uma palavra","Nada"];
+var NFRASE_KEY = {t:"Toda a frase", u:"Só uma palavra", n:"Nada"};
+
 /* [word, diminutive, three wrong ones, Spanish word, Spanish diminutive, why] */
 var NDIM = [
   ["casa","casinha","casazinha","casinho","casinhazinha","la casa","la casita","Se come la vocal final y entra -inha."],
@@ -2538,6 +2566,23 @@ var GEN = [
     h:"¿En qué termina "+n[0]+", y dónde le cae el acento?",
     e:n[0]+" da "+n[1]+". "+n[7]};
 }},
+{ id:"g-plural-frase", t:"plurais", w:[], fixed:true, make:function(){
+  var k = r(["t","u","n"]);
+  var n = r(NFRASE.filter(function(x){ return x[3] === k; }));
+  var what = {
+    t:"Cambian el artículo, el nombre, el verbo y el adjetivo: todo lo que concuerda con él.",
+    u:"Solo cambia el nombre: no hay artículo ni verbo que lo siga.",
+    n:"No cambia nada: la palabra es igual en singular y en plural, y nada más concuerda con ella."
+  }[k];
+  var hint = {
+    t:"¿"+n[0]+" es el sujeto? Entonces el artículo, el verbo y el adjetivo tienen que seguirlo.",
+    u:"¿"+n[0]+" lleva artículo delante o un verbo que concuerde con él? Si va solo, ¿qué más puede cambiar?",
+    n:"¿Cambia "+n[0]+" al pasar al plural? Piensa en las palabras que ya acaban en -s."
+  }[k];
+  return {q:"Ponha "+n[0]+" no plural: “"+n[1]+"” O que muda?", g:n[4],
+    c:NFRASE_OPS.slice(), a:NFRASE_KEY[k], h:hint,
+    e:n[2]+" "+n[5]+" "+what};
+}},
 { id:"g-diminutivos", t:"diminutivos", w:[], make:function(){
   var n = r(NDIM);
   return {q:"O diminutivo de "+n[0]+" é:", g:n[5]+" / "+n[6]+".",
@@ -2594,7 +2639,7 @@ function generated(){
   GEN.forEach(function(g){
     for(var i=0;i<2;i++){
       var it = g.make();
-      it.id = g.id; it.t = g.t; it.w = g.w; it.k = "mc"; it.gen = true;
+      it.id = g.id; it.t = g.t; it.w = g.w; it.k = "mc"; it.gen = true; it.fixed = g.fixed;
       out.push(it);
     }
   });
@@ -4227,7 +4272,7 @@ function question(){
   h += '</div>';
   if(it.k === "mc"){
     h += '<div class="choices" style="margin-top:16px">';
-    shuffle(it.c).forEach(function(c){
+    (it.fixed ? it.c : shuffle(it.c)).forEach(function(c){
       h += '<button class="opt" data-c="'+esc(c)+'">'+esc(c)+'</button>';
     });
     h += '</div>';
