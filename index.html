@@ -2889,11 +2889,12 @@ var VGRUPOS = [
    teaches it - so a verb question borrows that assunto's colour, its name on
    the question card and its lição when the answer goes wrong */
 var VTEMPOS = [
+  /* in time order: the two presents, the two pasts, then the future */
   {id:"pres", name:"Presente do indicativo", topic:"presente"},
-  {id:"pret", name:"Pretérito perfeito",     topic:"preterito"},
   {id:"cont", name:"Presente contínuo",      topic:"continuo"},
-  {id:"fut",  name:"Futuro imediato",        topic:"futuroim"},
-  {id:"part", name:"Particípio passado",     topic:"participio"}
+  {id:"pret", name:"Pretérito perfeito",     topic:"preterito"},
+  {id:"part", name:"Particípio passado",     topic:"participio"},
+  {id:"fut",  name:"Futuro imediato",        topic:"futuroim"}
 ];
 
 function vstem(v){ return v.v.slice(0, -2); }
@@ -4012,16 +4013,23 @@ function grupoVerbos(id){
             + '<span class="chip">' + vmastery({gr:G.id}) + '%</span>')
         + '<div class="wrap screen">';
   h += '<p class="hook">' + esc(G.desc) + '</p>';
-  h += '<div class="card flush"><div class="rows">';
-  VERBS.forEach(function(v){
-    if(v.gr !== G.id) return;
-    h += '<button class="row' + hueClass(G.id, "vg-") + '" data-verbo="' + esc(v.v) + '">'
-       + '<span class="key"></span>'
-       + '<span class="nm">' + esc(v.v) + '</span>'
-       + '<span class="tag">' + esc(v.es) + '</span>'
-       + '<span class="go">›</span></button>';
+  /* inside the group, one list per ending, in the order the endings table
+     keeps them: -ar, -er, -ir, then pôr on its own */
+  Object.keys(VEND).forEach(function(cl){
+    var vs = VERBS.filter(function(v){ return v.gr === G.id && v.cl === cl; });
+    if(!vs.length) return;
+    h += '<h2 class="sec">Verbos em -' + esc(cl)
+       + '<span class="n">' + vs.length + '</span></h2>';
+    h += '<div class="card flush"><div class="rows">';
+    vs.forEach(function(v){
+      h += '<button class="row' + hueClass(G.id, "vg-") + '" data-verbo="' + esc(v.v) + '">'
+         + '<span class="key"></span>'
+         + '<span class="nm">' + esc(v.v) + '</span>'
+         + '<span class="tag">' + esc(v.es) + '</span>'
+         + '<span class="go">›</span></button>';
+    });
+    h += '</div></div>';
   });
-  h += '</div></div>';
   h += '<button class="cta" data-vtest="' + esc("g:" + G.id) + '" style="margin-top:16px">'
      + 'Treinar os ' + esc(G.name.toLowerCase()) + '</button>';
   h += '</div>';
