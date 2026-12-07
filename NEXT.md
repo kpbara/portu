@@ -4,38 +4,13 @@ Left by the session that rewrote the lessons, hints and explanations
 (PRs #1 to #8, ending 2026-12-07). Each entry is self-contained. Delete an
 entry when it is done, and the file when it is empty.
 
-## 1. Em dashes left in the lesson text
-
-The owner wants no em dashes in the app's text. Item explanations, hints and
-generator output are clean; about 80 remain in `LESSONS` (`index.html`, roughly
-lines 570 to 1530). Two kinds:
-
-- **Prose** in `hook`, `rule` and `trap`, e.g. the `serestar`, `paises`,
-  `fonetica` and `porque` lessons. Replace with a colon, a comma or a full stop.
-- **`pairs` tables** that use ` — ` as a separator inside one cell, e.g.
-  `["origen","ser — Eles são da Colômbia."]` and the antónimos pairs
-  `["alto — bajo","alto — baixo"]`. Look at how a pair renders before choosing
-  a replacement (a colon usually reads well: `ser: Eles são da Colômbia.`).
-
-Once none are left, a test that rejects `—` in lessons, hints and explanations
-would stop them coming back. Comments in the code are English and may keep them.
-
-## 2. Two leftover uses of "detrás" for word order
-
-"Detrás" collides with the preposition lesson (detrás de = atrás de), so
-explanations now say "después". Two places still say "detrás", both clear in
-context but worth aligning:
-
-- the `alfabeto` lesson rule: "se leen con una ê detrás: bê, cê, dê";
-- the `g-rotina` generator hint: "va delante o detrás?".
-
-## 3. "o blaiser" in the roupas items
+## 1. "o blaiser" in the roupas items
 
 `rou-3` and the roupas lesson spell it "blaiser"; the usual Brazilian spelling
 is "blazer". Check the clothing handout in the owner's Drive folder before
 changing it: it may be copied from there on purpose.
 
-## 4. Nobody has looked at the rewrite on a screen
+## 2. Nobody has looked at the rewrite on a screen
 
 PRs #4 to #8 changed most of the Spanish text in the app (lessons, hints,
 explanations, Repare notes in Verbos). Tests pass, but the session could not
@@ -43,12 +18,7 @@ take screenshots. Open the app and read a few explanations per topic,
 especially the generated ones: Verbos drills (each tense), números, dias,
 horas, plurais, diminutivos.
 
-## 5. `tools/build-prova.js` is not in DEVELOPING.md
-
-PR #7 added it (builds the Exame-only copy: `node tools/build-prova.js [outdir]`).
-The file list in DEVELOPING.md only names `tools/make-icons.py`.
-
-## 6. Branches to delete (the session cannot)
+## 3. Branches to delete (the session cannot)
 
 The proxy blocks branch deletion from cloud sessions; the owner deletes them at
 https://github.com/kpbara/portu/branches. Merged, safe to delete:

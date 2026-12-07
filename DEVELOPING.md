@@ -19,6 +19,7 @@ images/logo-master.png  the source the icons are generated from
 content/ids.lock.json   every item id ever shipped (see Checks)
 test/                   the checks, run with `npm test`
 tools/make-icons.py     regenerates icons/ from images/logo-master.png
+tools/build-prova.js    builds the Exame-only copy: `node tools/build-prova.js [outdir]`
 ```
 
 `reference/` is gitignored on purpose. It holds the original Claude-artifact
