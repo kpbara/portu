@@ -21,6 +21,9 @@
    caches never clear — that separation is the whole point of the rehousing. */
 
 var VERSION = "portu-v4";
+/* only this app's own caches are ours to clear: the prova copy
+   (tools/build-prova.js) lives on the same origin with its own names */
+var OWN = /^portu-v\d+$/;
 var NET_TIMEOUT = 2500;
 
 var SHELL = [
@@ -50,7 +53,7 @@ self.addEventListener("activate", function(e){
   e.waitUntil(
     caches.keys().then(function(keys){
       return Promise.all(keys.map(function(k){
-        return k === VERSION ? null : caches.delete(k);
+        return k === VERSION || !OWN.test(k) ? null : caches.delete(k);
       }));
     }).then(function(){ return self.clients.claim(); })
   );
