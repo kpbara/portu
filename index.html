@@ -3871,7 +3871,6 @@ var TAB = "treinar";
 
 var ICON = {
   treinar:  '<svg viewBox="0 0 24 24"><path d="M5 3.5v17l14-8.5z"/></svg>',
-  falhas:   '<svg viewBox="0 0 24 24"><path d="M12 3.5 21.5 20H2.5z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.4" r=".9" fill="currentColor" stroke="none"/></svg>',
   assuntos: '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>',
   exame:    '<svg viewBox="0 0 24 24"><path d="M6 2.5h8.2L19 7.3v14.2H6z"/><path d="M14.2 2.5v4.8H19"/><path d="M8.8 13.4l2.1 2.1 4.3-4.3"/></svg>',
   /* a conjugation table: the four boxes down one side and the forms down the
@@ -3887,8 +3886,7 @@ function tabBar(pend){
          + '<span>' + label + '</span></button>';
   }
   return '<nav class="tabs"><div class="in">'
-       + one("treinar", "Treinar", 0)
-       + one("falhas", "Falhas", pend)
+       + one("treinar", "Treinar", pend)
        + one("assuntos", "Assuntos", 0)
        + one("verbos", "Verbos", 0)
        + one("exame", "Exame", 0)
@@ -3966,20 +3964,22 @@ function tabTreinar(fl, pend){
                   + (PACKS.length ? ' (' + PACKS.length + ')' : '') + '</button>' : '')
      + (instDismissed() && !env().installed ? '<button class="link" data-showinstall="1">Instalar</button>' : '')
      + '<button class="link" data-reset="1">Apagar progresso</button></div>';
+  h += falhas(fl, pend);
   return h + '</div>';
 }
 
-function tabFalhas(fl, pend){
+/* Falhas used to be its own tab. It now sits on Treinar, below the foot,
+   which is where it was asked for. The heading keeps the name Falhas because
+   lesson text points learners at it by that name. */
+function falhas(fl, pend){
   /* Bounded by design: these come from slips you actually make, not from how
      much material the course has covered. */
   var errs = errorLessons().slice().sort(function(a, b){
     return (fl[b.id] || 0) - (fl[a.id] || 0);
   });
-  var h = bar('<div class="brand"><span>Onde voc\u00ea falha</span></div>'
-            + '<span class="chip">' + (pend ? pend + ' pendente' + (pend > 1 ? 's' : '')
-                                            : 'em dia') + '</span>')
-        + '<div class="wrap screen">';
-  h += '<p class="sub" style="margin:18px 0 12px">Os deslizes que atravessam v\u00e1rios assuntos. '
+  var h = '<h2 class="sec">Falhas<span class="n">'
+        + (pend ? pend + ' pendente' + (pend > 1 ? 's' : '') : 'em dia') + '</span></h2>';
+  h += '<p class="sub">Os deslizes que atravessam v\u00e1rios assuntos. '
      + 'Cada um explica a regra e depois treina s\u00f3 ela.</p>';
   h += '<div class="card flush"><div class="rows">';
   errs.forEach(function(L){
@@ -3990,7 +3990,7 @@ function tabFalhas(fl, pend){
        + '</button>';
   });
   h += '</div></div>';
-  return h + '</div>';
+  return h;
 }
 
 function tabAssuntos(fl){
@@ -4401,8 +4401,7 @@ function home(){
   var fl = flagged(), pend = 0;
   for(var k in fl) pend += fl[k];
 
-  var h = TAB === "falhas"   ? tabFalhas(fl, pend)
-        : TAB === "assuntos" ? tabAssuntos(fl)
+  var h = TAB === "assuntos" ? tabAssuntos(fl)
         : TAB === "verbos"   ? tabVerbos()
         : TAB === "exame"    ? tabExame(fl)
         : tabTreinar(fl, pend);

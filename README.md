@@ -91,10 +91,10 @@ categorías no, para que la pantalla siga siendo legible en la clase número tre
 
 ## Cómo funciona
 
-La app tiene cinco pestañas:
+La app tiene cuatro pestañas:
 
-- **Treinar** — la ronda de práctica.
-- **Falhas** — tus errores, agrupados por el tipo de fallo, no por el tema.
+- **Treinar** — la ronda de práctica. Debajo están las **Falhas**: tus errores,
+  agrupados por el tipo de fallo, no por el tema.
 - **Assuntos** — todo el material, por categoría, para repasar lo que quieras.
 - **Verbos** — cincuenta y tres verbos en tres grupos, cada uno con su tabla en
   los cuatro tiempos que hemos dado, y un test que solo pregunta verbos.
