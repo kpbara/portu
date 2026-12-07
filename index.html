@@ -87,6 +87,7 @@
   .t-numeros    {--hue:#9E3F66}
   .t-presente   {--hue:#4F7A2E}
   .t-preterito  {--hue:#35619B}
+  .t-participio {--hue:#7A5C2E}
   .t-continuo   {--hue:#6B4F9E}
   .t-futuroim   {--hue:#9A7B22}
   .t-plurais    {--hue:#A14F3C}
@@ -508,6 +509,7 @@ window.addEventListener("appinstalled", function(){
   }
   .cat .swatch i{display:block;border-radius:2px;background:var(--hue)}
   .cat .swatch i.empty{background:transparent}
+  .cat .swatch i:nth-child(5){grid-column:1 / -1}
   .cat .txt{flex:1;min-width:0}
   .cat .nm{font-size:16px;font-weight:600;display:block}
   .cat .meta{font-size:12.5px;color:var(--muted)}
@@ -554,6 +556,7 @@ var TOPICS = [
   {id:"numeros", name:"Os números"},
   {id:"presente", name:"Presente do indicativo"},
   {id:"preterito", name:"Pretérito perfeito"},
+  {id:"participio", name:"Particípio passado"},
   {id:"continuo", name:"Presente contínuo"},
   {id:"futuroim", name:"Futuro imediato"},
   {id:"plurais", name:"O plural"},
@@ -1119,6 +1122,38 @@ var LESSONS = [
          ["ser y ir","fui / foi / fomos / foram"]],
   rule:"Casi todos cargan un radical nuevo que se repite en las cuatro casillas: estiv-, tiv-, fiz-, diss-, pud-, quis-, soub-, troux-, pus-. Dizer, querer, saber y trazer además dejan la casilla de eu y la de ele idénticas: disse y disse, quis y quis.",
   trap:"Ser e ir comparten las cuatro formas: fui, foi, fomos, foram. Eu fui ao banco es ir, y eu fui professor es ser. Solo lo que viene detrás lo decide: un lugar pide ir, una cualidad pide ser."
+},
+{
+  id:"participio", name:"Falado, comido, partido", pick:{topic:"participio"},
+  hook:"El participio español acaba en -ado o en -ido. El portugués usa casi las mismas terminaciones, pero reparte los verbos distinto. Mira cuántas filas terminan en -ado y cuántas en -ido.",
+  pairs:[["hablar","falar / falado"],
+         ["comprar","comprar / comprado"],
+         ["trabajar","trabalhar / trabalhado"],
+         ["comer","comer / comido"],
+         ["beber","beber / bebido"],
+         ["vender","vender / vendido"],
+         ["partir","partir / partido"],
+         ["sentir","sentir / sentido"],
+         ["Yo había comido.","Eu tinha comido."],
+         ["Ellos habían hablado.","Eles tinham falado."]],
+  rule:"El participio se hace con el radical más una terminación: -ado para los verbos en -ar, -ido para los de -er y de -ir. Para el pasado compuesto se usa ter: tinha falado, tinham comido. Con ter el participio no cambia nunca, ni de género ni de número.",
+  trap:"El he comido español no se traduce con tenho comido. En Brasil, tenho comido quiere decir «vengo comiendo», una acción que se repite. Lo que el español dice con he + participio, el portugués lo dice con el pretérito: hoje comi muito bem."
+},
+{
+  id:"participio-irregulares", name:"Os particípios curtos", pick:{topic:"participio"},
+  hook:"Estos verbos no hacen -ado ni -ido: acortan el participio, casi igual que en español. Busca la fila que se parece a su gerundio.",
+  pairs:[["abrir","abrir / aberto"],
+         ["cubrir","cobrir / coberto"],
+         ["escribir","escrever / escrito"],
+         ["decir","dizer / dito"],
+         ["hacer","fazer / feito"],
+         ["ver","ver / visto"],
+         ["poner","pôr / posto"],
+         ["venir","vir / vindo"],
+         ["La puerta está abierta.","A porta está aberta."],
+         ["Las ventanas están abiertas.","As janelas estão abertas."]],
+  rule:"Casi todos los cortos coinciden con el español: aberto, coberto, escrito, dito, feito, visto, posto. Con ter no cambian: ela tinha escrito. Con estar o ser el participio hace de adjetivo y concuerda con el sustantivo: a porta está aberta, as janelas estão abertas.",
+  trap:"Vir hace vindo, y vindo también es su gerundio. Ele tinha vindo es un participio y ele está vindo es un gerundio, y solo la frase los distingue. Y pôr hace posto, no pondo: pondo es el gerundio."
 },
 {
   id:"continuo", name:"Estar mais o gerúndio", pick:{topic:"continuo"},
@@ -1712,6 +1747,21 @@ var B = [
 {id:"pret-11",t:"preterito",k:"mc",q:"Ontem nós ___ muitos sapatos.",g:"Ayer compramos muchos zapatos.",c:["compramos","comprávamos","compraram","compraremos"],a:"compramos",h:"¿Cambia la casilla de nós del presente al pasado en los verbos en -ar?",e:"No cambia: nós compramos vale para los dos. Ontem es lo único que lo pone en el pasado.",w:[]},
 {id:"pret-12",t:"preterito",k:"w",q:"Escríbelo en portugués: “Yo supe la verdad por el periódico.”",g:"",a:"eu soube a verdade pelo jornal",alt:["soube a verdade pelo jornal"],h:"Saber cambia de radical en el pasado. ¿Qué forma toma con eu?",e:"Eu soube a verdade pelo jornal.",w:["pret-irreg"]},
 {id:"pret-13",t:"preterito",k:"w",q:"Escríbelo en portugués: “Ellos trajeron todas las bebidas.”",g:"",a:"eles trouxeram todas as bebidas",alt:["trouxeram todas as bebidas"],h:"Trazer cambia de radical. ¿Con qué letra se escribe ese sonido?",e:"Eles trouxeram. Va con x: trouxe, trouxemos, trouxeram.",w:["pret-irreg"]},
+{id:"part-0",t:"participio",k:"mc",q:"O particípio de falar é ___.",g:"El participio de hablar es hablado.",c:["falado","falido","falando","falou"],a:"falado",h:"¿Qué terminación lleva un verbo en -ar al volverse participio?",e:"Falar da falado. Los verbos en -ar hacen -ado, igual que el español.",w:[]},
+{id:"part-1",t:"participio",k:"mc",q:"O particípio de comer é ___.",g:"El participio de comer es comido.",c:["comido","comado","comendo","comeu"],a:"comido",h:"Comer no es de la primera conjugación. ¿Qué vocal lleva entonces?",e:"Comer da comido. Los verbos en -er y en -ir hacen -ido.",w:[]},
+{id:"part-2",t:"participio",k:"mc",q:"O particípio de partir é ___.",g:"El participio de partir es partido.",c:["partido","partado","partindo","partiu"],a:"partido",h:"¿Los verbos en -ir se comportan como los de -ar o como los de -er?",e:"Partir da partido. En -ir también va -ido.",w:[]},
+{id:"part-3",t:"participio",k:"mc",q:"A porta está ___ desde cedo. (abrir)",g:"La puerta está abierta desde temprano.",c:["aberta","abrida","abrindo","abriu"],a:"aberta",h:"Abrir no hace abrido, ni en español ni en portugués. ¿Qué forma corta le queda, y con qué concuerda?",e:"Abrir da aberto, y como aquí hace de adjetivo de porta, queda en femenino: aberta.",w:[]},
+{id:"part-4",t:"participio",k:"mc",q:"Eu ainda não tinha ___ a carta. (escrever)",g:"Todavía no había escrito la carta.",c:["escrito","escrevido","escrevendo","escreveu"],a:"escrito",h:"Escrever tampoco regulariza su participio. ¿Cuál es la forma corta?",e:"Escrever da escrito: tinha escrito.",w:[]},
+{id:"part-5",t:"participio",k:"mc",q:"Ela tinha ___ a verdade para todos. (dizer)",g:"Ella había dicho la verdad a todos.",c:["dito","dizido","dizendo","disse"],a:"dito",h:"El español dice dicho. ¿Cuál es la forma portuguesa, igual de corta?",e:"Dizer da dito.",w:[]},
+{id:"part-6",t:"participio",k:"mc",q:"Você já tinha ___ esse filme? (ver)",g:"¿Ya habías visto esta película?",c:["visto","vido","vendo","viu"],a:"visto",h:"Ver tiene el mismo participio corto que en español. ¿Cuál es?",e:"Ver da visto: já tinha visto.",w:[]},
+{id:"part-7",t:"participio",k:"mc",q:"Eles tinham ___ os livros na caixa. (pôr)",g:"Habían puesto los libros en la caja.",c:["posto","pondo","pôsto","puseram"],a:"posto",h:"El español dice puesto. ¿Qué queda de pôr al quitarle la r y el acento?",e:"Pôr da posto. Fíjate en que pondo es su gerundio, no su participio.",w:[]},
+{id:"part-8",t:"participio",k:"mc",q:"O particípio de fazer é ___.",g:"El participio de hacer es hecho.",c:["feito","fazido","fazendo","fez"],a:"feito",h:"Fazer también acorta su participio. ¿Cuál se parece al español hecho?",e:"Fazer da feito: já tinha feito.",w:[]},
+{id:"part-9",t:"participio",k:"mc",q:"Ele tinha ___ cedo naquele dia. (vir)",g:"Él había venido temprano ese día.",c:["vindo","vido","vinho","veio"],a:"vindo",h:"Vir no sigue la regla de -ir. ¿A qué otra forma de vir se parece el participio?",e:"Vir da vindo, igual que su gerundio. Solo la frase dice cuál de los dos es.",w:[]},
+{id:"part-10",t:"participio",k:"mc",q:"Como se diz «Hoy he comido muy bien»?",g:"",c:["Hoje comi muito bem.","Hoje tenho comido muito bem.","Hoje hei comido muito bem.","Hoje estou comido muito bem."],a:"Hoje comi muito bem.",h:"El español usa he + participio para algo que acaba de pasar. ¿Qué tiempo cubre eso en portugués?",e:"Hoje comi muito bem. Tenho comido existe, pero quiere decir «vengo comiendo»: una acción que se repite.",w:[]},
+{id:"part-11",t:"participio",k:"mc",q:"As janelas estão ___. (abrir)",g:"Las ventanas están abiertas.",c:["abertas","aberto","abertos","aberta"],a:"abertas",h:"Con estar, el participio funciona como adjetivo. ¿Con qué concuerda?",e:"Con estar el participio concuerda con el sustantivo: as janelas estão abertas.",w:[]},
+{id:"part-12",t:"participio",k:"mc",q:"Elas tinham ___ as cartas. (escrever)",g:"Ellas habían escrito las cartas.",c:["escrito","escritas","escrita","escritos"],a:"escrito",h:"Con tinham, ¿el participio concuerda con cartas?",e:"Con ter el participio no cambia: elas tinham escrito as cartas. Con estar sí cambia: as cartas estão escritas.",w:[]},
+{id:"part-13",t:"participio",k:"w",q:"Escríbelo en portugués: “Yo ya había hecho la tarea.”",g:"",a:"eu já tinha feito a tarefa",alt:["já tinha feito a tarefa","eu já havia feito a tarefa","já havia feito a tarefa"],h:"¿Qué verbo auxiliar acompaña al participio, y cómo queda fazer?",e:"Eu já tinha feito a tarefa.",w:[]},
+{id:"part-14",t:"participio",k:"w",q:"Escríbelo en portugués: “La puerta está abierta.”",g:"",a:"a porta está aberta",alt:[],h:"¿Qué forma de abrir hace de adjetivo, y en qué género?",e:"A porta está aberta.",w:[]},
 {id:"cont-0",t:"continuo",k:"mc",q:"Agora a Ana ___ o ônibus na rodoviária.",g:"Ahora Ana está esperando el autobús en la terminal.",c:["está esperando","está a esperar","está esperado","estão esperando"],a:"está esperando",h:"¿Qué le quitas al infinitivo esperar, y qué le pegas después?",e:"Esperar sin la r más -ndo da esperando. En Brasil se dice está esperando, no está a esperar.",w:[]},
 {id:"cont-1",t:"continuo",k:"mc",q:"Eu estou ___ uma nova música.",g:"Estoy componiendo una canción nueva.",c:["compondo","componendo","componiendo","compoendo"],a:"compondo",h:"Compor termina en -or. ¿Qué queda al quitarle la r?",e:"Compo más -ndo da compondo. Pôr hace lo mismo: pondo.",w:[]},
 {id:"cont-2",t:"continuo",k:"mc",q:"Nós estamos ___ para casa, já é tarde.",g:"Vamos yendo a casa, ya es tarde.",c:["indo","iendo","vindo","ido"],a:"indo",h:"Ir es un infinitivo de dos letras. ¿Qué queda al quitarle la r?",e:"I más -ndo da indo. No lo confundas con vindo, que es el de vir.",w:[]},
@@ -2118,6 +2168,8 @@ var VGER = [
 var ESTARP = ["estou","está","estamos","estão"];
 var ESTARS = ["estoy","estás","está","estamos","están"];
 var IRP = ["vou","vai","vamos","vão"];
+var TINHAP = ["tinha","tinha","tínhamos","tinham"];
+var TENHOP = ["tenho","tem","temos","têm"];
 var IRS = ["voy a","vas a","va a","vamos a","van a"];
 
 var VFUT = [
@@ -2624,7 +2676,9 @@ function generated(){
    this grammar with no exception at all - so there is no ger field, only the
    gx the drill needs in order to offer a wrong one.
 
-   Four tenses, because four is what the course has taught. A fifth is one
+   Five tenses, because five is what the course has taught. The fifth, the
+   particípio, is shown as tinha + participle so it keeps the four boxes the
+   others have; the participle itself never changes. A sixth is one
    entry in VTEMPOS plus an override field: the tables, the lists and the
    drill all read these two lists rather than naming tenses themselves. */
 
@@ -2642,10 +2696,10 @@ var VBOX = [
    verb, pôr, which overrides both its tenses - it is here because the
    gerúndio rule the lesson teaches (compor da compondo) runs through it. */
 var VEND = {
-  ar:{pres:["o","a","amos","am"], pret:["ei","ou","amos","aram"], ger:"ando"},
-  er:{pres:["o","e","emos","em"], pret:["i","eu","emos","eram"],  ger:"endo"},
-  ir:{pres:["o","e","imos","em"], pret:["i","iu","imos","iram"],  ger:"indo"},
-  or:{pres:["o","e","emos","em"], pret:["i","eu","emos","eram"],  ger:"ondo"}
+  ar:{pres:["o","a","amos","am"], pret:["ei","ou","amos","aram"], ger:"ando", pp:"ado"},
+  er:{pres:["o","e","emos","em"], pret:["i","eu","emos","eram"],  ger:"endo", pp:"ido"},
+  ir:{pres:["o","e","imos","em"], pret:["i","iu","imos","iram"],  ger:"indo", pp:"ido"},
+  or:{pres:["o","e","emos","em"], pret:["i","eu","emos","eram"],  ger:"ondo", pp:"ido"}
 };
 
 /* v infinitive · es the Spanish one · cl the class whose endings it takes ·
@@ -2653,7 +2707,8 @@ var VEND = {
    sentence - invariable on purpose, because the subject changes under it ·
    n the one thing to notice, in Spanish · pres/pret the four forms when the
    endings cannot reach them · fut when ir plus the infinitive is not how it
-   builds · gx a wrong gerúndio for the drill, where the rule makes a weak
+   builds · pp the participle when the class ending cannot reach it
+   (aberto, escrito, feito, vindo) · gx a wrong gerúndio for the drill, where the rule makes a weak
    one · nocont when this class never puts the verb in the contínuo. */
 var VERBS = [
   {v:"falar",     es:"hablar",          cl:"ar", gr:"reg", c:"português"},
@@ -2671,9 +2726,9 @@ var VERBS = [
   {v:"aprender",  es:"aprender",        cl:"er", gr:"reg", c:"rápido"},
   {v:"vender",    es:"vender",          cl:"er", gr:"reg", c:"o carro"},
   {v:"beber",     es:"beber",           cl:"er", gr:"reg", c:"suco"},
-  {v:"escrever",  es:"escribir",        cl:"er", gr:"reg", c:"uma carta"},
+  {v:"escrever",  es:"escribir",        cl:"er", gr:"reg", c:"uma carta", pp:"escrito"},
   {v:"viver",     es:"vivir",           cl:"er", gr:"reg", c:"bem"},
-  {v:"abrir",     es:"abrir",           cl:"ir", gr:"reg", c:"a porta"},
+  {v:"abrir",     es:"abrir",           cl:"ir", gr:"reg", c:"a porta", pp:"aberto"},
   {v:"partir",    es:"partir, salir",   cl:"ir", gr:"reg", c:"cedo"},
   {v:"dividir",   es:"dividir",         cl:"ir", gr:"reg", c:"a conta"},
   {v:"assistir",  es:"ver, presenciar", cl:"ir", gr:"reg", c:"ao filme"},
@@ -2732,7 +2787,7 @@ var VERBS = [
   {v:"ouvir", es:"oír", cl:"ir", gr:"semi", c:"música",
    pres:["ouço","ouve","ouvimos","ouvem"],
    n:"Eu ouço con ç. El resto es regular: ouve, ouvimos, ouvem."},
-  {v:"sair", es:"salir", cl:"ir", gr:"semi", c:"de casa",
+  {v:"sair", es:"salir", cl:"ir", gr:"semi", c:"de casa", pp:"saído",
    pres:["saio","sai","saímos","saem"],
    pret:["saí","saiu","saímos","saíram"],
    n:"La i se queda sola en su sílaba y pide acento: eu saí, nós saímos, eles saíram."},
@@ -2750,19 +2805,19 @@ var VERBS = [
    pres:["vou","vai","vamos","vão"], pret:["fui","foi","fomos","foram"],
    fut:["vou","vai","vamos","vão"], gx:"iendo",
    n:"Su futuro inmediato es él mismo: eu vou ao mercado, nunca eu vou ir. Vou ya es el verbo ir."},
-  {v:"ver", es:"ver", cl:"er", gr:"irreg", c:"o filme",
+  {v:"ver", es:"ver", cl:"er", gr:"irreg", c:"o filme", pp:"visto",
    pres:["vejo","vê","vemos","veem"], pret:["vi","viu","vimos","viram"],
    n:"Nós vimos es el pasado de ver y, al mismo tiempo, el presente de vir. Solo la frase entera lo aclara."},
-  {v:"vir", es:"venir", cl:"ir", gr:"irreg", c:"de ônibus",
+  {v:"vir", es:"venir", cl:"ir", gr:"irreg", c:"de ônibus", pp:"vindo",
    pres:["venho","vem","vimos","vêm"], pret:["vim","veio","viemos","vieram"],
    n:"Vem es uno y vêm son varios. Y su gerundio, vindo, es igual que el participio."},
-  {v:"pôr", es:"poner", cl:"or", gr:"irreg", c:"a mesa", gx:"ponendo",
+  {v:"pôr", es:"poner", cl:"or", gr:"irreg", c:"a mesa", gx:"ponendo", pp:"posto",
    pres:["ponho","põe","pomos","põem"], pret:["pus","pôs","pusemos","puseram"],
    n:"El único verbo en -or de la clase, y aun así su gerundio sale como los demás: pondo."},
   {v:"dar", es:"dar", cl:"ar", gr:"irreg", c:"um presente",
    pres:["dou","dá","damos","dão"], pret:["dei","deu","demos","deram"],
    n:"Dá con acento es el verbo dar; da sin acento es de + a."},
-  {v:"dizer", es:"decir", cl:"er", gr:"irreg", c:"a verdade",
+  {v:"dizer", es:"decir", cl:"er", gr:"irreg", c:"a verdade", pp:"dito",
    pres:["digo","diz","dizemos","dizem"], pret:["disse","disse","dissemos","disseram"],
    n:"En el pasado la casilla de eu y la de ele son la misma: disse y disse."},
   {v:"poder", es:"poder", cl:"er", gr:"irreg", c:"esperar", nocont:1,
@@ -2771,7 +2826,7 @@ var VERBS = [
   {v:"trazer", es:"traer", cl:"er", gr:"irreg", c:"o almoço",
    pres:["trago","traz","trazemos","trazem"], pret:["trouxe","trouxe","trouxemos","trouxeram"],
    n:"El radical del pasado va con x: trouxe, trouxemos, trouxeram."},
-  {v:"fazer", es:"hacer", cl:"er", gr:"irreg", c:"o bolo",
+  {v:"fazer", es:"hacer", cl:"er", gr:"irreg", c:"o bolo", pp:"feito",
    pres:["faço","faz","fazemos","fazem"], pret:["fiz","fez","fizemos","fizeram"],
    n:"El radical del pasado es fiz-, menos en fez: fiz, fez, fizemos, fizeram."},
   {v:"querer", es:"querer", cl:"er", gr:"irreg", c:"um café",
@@ -2798,11 +2853,20 @@ var VTEMPOS = [
   {id:"pres", name:"Presente do indicativo", topic:"presente"},
   {id:"pret", name:"Pretérito perfeito",     topic:"preterito"},
   {id:"cont", name:"Presente contínuo",      topic:"continuo"},
-  {id:"fut",  name:"Futuro imediato",        topic:"futuroim"}
+  {id:"fut",  name:"Futuro imediato",        topic:"futuroim"},
+  {id:"part", name:"Particípio passado",     topic:"participio"}
 ];
 
 function vstem(v){ return v.v.slice(0, -2); }
 function vger(v){ return vstem(v) + VEND[v.cl].ger; }
+/* the participle: the override when the class ending cannot reach it, else
+   stem + -ado or -ido. vpartx is the one the rule would have given, which is
+   what a Spanish speaker reaches for (abrido, fazido). */
+function vpart(v){ return v.pp || vstem(v) + VEND[v.cl].pp; }
+function vpartx(v){
+  var x = vstem(v) + VEND[v.cl].pp;
+  return x !== vpart(v) ? x : vstem(v) + (v.cl === "ar" ? "ido" : "ado");
+}
 
 /* the gerúndio a Spanish speaker reaches for first: -iendo on an -er verb,
    and the wrong one of the three endings on the others. The lessons build
@@ -2818,6 +2882,7 @@ function vformas(v, t){
   if(t === "cont") return v.nocont ? null
     : ESTARP.map(function(e){ return e + " " + vger(v); });
   if(t === "fut") return IRP.map(function(i){ return i + " " + v.v; });
+  if(t === "part") return TINHAP.map(function(e){ return e + " " + vpart(v); });
   return VEND[v.cl][t].map(function(e){ return vstem(v) + e; });
 }
 
@@ -2843,6 +2908,9 @@ function vregra(v, t){
   if(t === "cont") return v.nocont
     ? "En esta clase este verbo no se pone en contínuo: se queda en presente."
     : "Presente de estar más el gerundio, y el gerundio no cambia nunca: " + vger(v) + ".";
+  if(t === "part") return v.pp
+    ? "Fuera de regla: el participio es " + vpart(v) + ", y ter no cambia en nada: tinha " + vpart(v) + "."
+    : "Participio: -ado en los verbos en -ar, -ido en los de -er y de -ir. Ter concuerda con el sujeto y el participio no cambia nunca: " + vpart(v) + ".";
   if(t === "fut") return v.fut
     ? "Ir ya es el verbo: eu vou ao mercado, nunca eu vou ir."
     : "Presente de ir más el infinitivo, sin ninguna preposición en medio.";
@@ -2909,6 +2977,15 @@ function vitem(v, T, b, f){
     it.h = "La acción ya terminó. ¿Qué casilla del pasado de " + v.v + " le toca a " + low + "?";
     it.e = m + " " + low + " " + a + " " + v.c + ". Pasado: " + f.join(", ") + "." + note;
     if(v.gr === "irreg") it.w = ["pret-irreg"];
+
+  } else if(T.id === "part"){
+    it.q = "Antes disso " + low + " ___ " + v.c + ".";
+    it.c = vopts(a, [a, TENHOP[b] + " " + vpart(v),
+                     TINHAP[b] + " " + vpartx(v), TINHAP[b] + " " + vger(v),
+                     ESTARP[b] + " " + vpart(v)]);
+    it.h = "¿Qué forma de ter le toca a " + low + ", y qué terminación lleva el participio de " + v.v + "?";
+    it.e = "Antes disso " + low + " " + a + " " + v.c
+         + ". Ter concuerda con el sujeto, y el participio no cambia nunca: " + vpart(v) + ".";
 
   } else if(T.id === "cont"){
     it.q = "Agora " + low + " ___ " + v.c + ".";
@@ -3179,7 +3256,7 @@ function fit(L, x){
 var CATS = [
   {id:"verbos",   name:"Verbos",
    topics:["gostar","estarcom","serestar","nosagente",
-           "presente","preterito","continuo","futuroim"]},
+           "presente","preterito","participio","continuo","futuroim"]},
   {id:"palavras", name:"Palavras pequenas",
    topics:["interrog","artigos","prep","possessivos","paises",
            "plurais","diminutivos","indefinidos"]},
@@ -3857,8 +3934,8 @@ function tabVerbos(){
     var n = vcount(G.id);
     h += '<button class="cat' + hueClass(G.id, "vg-") + '" data-vg="' + esc(G.id) + '">';
     h += '<span class="swatch">';
-    /* the four tenses, in their own colours: every group is conjugated in
-       all four, which is what the screen behind the card holds */
+    /* the five tenses, in their own colours: every group is conjugated in
+       all five, which is what the screen behind the card holds */
     VTEMPOS.forEach(function(T){ h += '<i class="' + hueClass(T.topic).trim() + '"></i>'; });
     h += '</span>';
     h += '<span class="txt"><span class="nm">' + esc(G.name) + '</span>'
@@ -3990,7 +4067,7 @@ var PROVAS = [
   id:"final-dez", name:"Exame final", date:"2026-12-12", size:20,
   note:"Os sete pontos ditados na aula. A simulação são 20 itens, pelo menos dois de cada ponto, sem dicas e sem segunda tentativa.",
   points:[
-    ["Verbos em presente e pretérito perfeito", ["presente","preterito"]],
+    ["Verbos em presente e particípio passado",  ["presente","participio"]],
     ["Presente contínuo",                       ["continuo"]],
     ["Futuro imediato",                           ["futuroim"]],
     ["Plurais",                                   ["plurais"]],

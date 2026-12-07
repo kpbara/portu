@@ -89,7 +89,7 @@ class thirty.
 
 > **When you add a class pack, file each new topic into `CATS`.** An unfiled
 > topic falls into an automatic *Outros* category. Nothing breaks, but *Outros*
-> appearing means the filing step was skipped. Past tenses → Verbos; new
+> appearing means the filing step was skipped. Past tenses and participles → Verbos; new
 > pronunciation → Som e letras; new vocabulary → Vocabulário.
 
 **Every topic needs a hue.** One entry in `HUES` and its `.t-<id>` CSS rule; the
