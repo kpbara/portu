@@ -41,10 +41,10 @@ tab shifts all five of them whatever you do, so `Verbos` went in front of `Exame
 rather than after it: the one position worth protecting is the edge.
 
 **A verb writes down only what cannot be worked out.** `VERBS` in `index.html`
-is fifty-three of them in three groups — regulares, semirregulares, irregulares
+is eighty-eight of them in three groups — regulares, semirregulares, irregulares
 — and a regular verb is five fields, because `VEND` already holds the endings
 of its class. The others override the one tense the rule cannot reach. The
-gerúndio needs no override from anybody: stem + -ndo holds for all fifty-three,
+gerúndio needs no override from anybody: stem + -ndo holds for all eighty-eight,
 pôr and ir included. `Assuntos` cuts this same grammar by tense; `Verbos` cuts
 it by verb, which is the question a learner asks out loud.
 

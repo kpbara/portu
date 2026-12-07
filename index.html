@@ -1113,6 +1113,25 @@ var LESSONS = [
   trap:"Tem es uno y têm son varios; vem es uno y vêm son varios. Al hablar suenan casi igual y solo el acento circunflejo los separa por escrito. Y dá con acento es el verbo dar, mientras que da sin acento es de + a."
 },
 {
+  id:"irregulares-apostila", name:"Os irregulares da apostila", pick:{topic:"presente"},
+  hook:"La hoja del pretérito perfeito dicta más irregulares que los de clase. Unos se desvían en el presente y tienen un pasado regular; otros copian a pôr letra por letra. Después del punto va la casilla de eu en pasado: ¿en cuántas filas podrías haberla adivinado?",
+  pairs:[["odiar","odeio / odeia / odiamos / odeiam · odiei"],
+         ["pasear","passeio / passeia / passeamos / passeiam · passeei"],
+         ["ansiar, anhelar","anseio / anseia / ansiamos / anseiam · ansiei"],
+         ["caber","caibo / cabe / cabemos / cabem · coube"],
+         ["agredir","agrido / agride / agredimos / agridem · agredi"],
+         ["reír","rio / ri / rimos / riem · ri"],
+         ["componer","componho / compõe / compomos / compõem · compus"],
+         ["disponer","disponho / dispõe / dispomos / dispõem · dispus"],
+         ["suponer","suponho / supõe / supomos / supõem · supus"],
+         ["imponer","imponho / impõe / impomos / impõem · impus"],
+         ["proponer","proponho / propõe / propomos / propõem · propus"],
+         ["anteponer","anteponho / antepõe / antepomos / antepõem · antepus"],
+         ["exponer","exponho / expõe / expomos / expõem · expus"]],
+  rule:"Odiar, ansiar y passear meten ei donde cae el acento del radical; agredir cierra la e en i; rir se queda corto. Todos hacen el pasado con las terminaciones de siempre. Caber cambia de radical en los dos tiempos: caibo y coube. Y la familia de pôr (compor, dispor, supor, impor, propor, antepor, expor) se conjuga igual que pôr, con el prefijo delante.",
+  trap:"Passear hace passeei en el pasado, con dos e seguidas: no es un error de tipeo. Y la familia de pôr no lleva acento en el infinitivo: compor, no compôr. Solo pôr lo lleva."
+},
+{
   id:"preterito", name:"A ação que já terminou", pick:{topic:"preterito"},
   hook:"Pretérito quiere decir pasado, pero ¿por qué perfeito? Existe el verbo perfazer: completar, concluir, llegar a su totalidad. Compara eu estudei con eu estudava. ¿Cuál de los dos suena acabado?",
   pairs:[["Compré esta blusa la semana pasada.","Eu comprei esta blusa na semana passada."],
@@ -2705,12 +2724,13 @@ function generated(){
      semi   the endings hold; one box swaps a letter so the sound survives
             (almocei, cheguei, fiquei) or moves the stem vowel in the eu box
             alone (durmo, peço, sirvo)
-     irreg  the forms are known one by one - and these are exactly the twelve
-            the class dictated, plus querer and saber from the past list
+     irreg  the forms are known one by one - the twelve the class dictated,
+            querer and saber from the past list, and the irregular lists of
+            the pretérito perfeito handout (odiar, caber, the -por family)
 
    A verb writes down only what cannot be worked out: a regular one is five
    fields, and the rest carry an override for the tense that breaks the rule.
-   The gerúndio never needs one. Stem + -ndo holds for all fifty-three, pôr
+   The gerúndio never needs one. Stem + -ndo holds for all eighty-eight, pôr
    and ir included (p + ondo, "" + indo), which makes it the one corner of
    this grammar with no exception at all - so there is no ger field, only the
    gx the drill needs in order to offer a wrong one.
@@ -2772,6 +2792,24 @@ var VERBS = [
   {v:"dividir",   es:"dividir",         cl:"ir", gr:"reg", c:"a conta"},
   {v:"assistir",  es:"ver, presenciar", cl:"ir", gr:"reg", c:"ao filme"},
 
+  /* from the pretérito perfeito handout and its exercises */
+  {v:"mostrar", es:"mostrar", cl:"ar", gr:"reg", c:"a casa"},
+  {v:"telefonar", es:"llamar por teléfono", cl:"ar", gr:"reg", c:"para a minha mãe"},
+  {v:"podar", es:"podar, cortar", cl:"ar", gr:"reg", c:"a grama"},
+  {v:"visitar", es:"visitar", cl:"ar", gr:"reg", c:"os meus avós"},
+  {v:"fechar", es:"cerrar", cl:"ar", gr:"reg", c:"a janela"},
+  {v:"cantar", es:"cantar", cl:"ar", gr:"reg", c:"no coro"},
+  {v:"encontrar", es:"encontrar", cl:"ar", gr:"reg", c:"as chaves"},
+  {v:"tomar", es:"tomar", cl:"ar", gr:"reg", c:"um café"},
+  {v:"entender", es:"entender", cl:"er", gr:"reg", c:"a pergunta"},
+  {v:"correr", es:"correr", cl:"er", gr:"reg", c:"no parque"},
+  {v:"receber", es:"recibir", cl:"er", gr:"reg", c:"os jornalistas"},
+  {v:"atender", es:"atender, contestar", cl:"er", gr:"reg", c:"o telefone"},
+  {v:"responder", es:"responder", cl:"er", gr:"reg", c:"ao e-mail"},
+  {v:"cumprir", es:"cumplir", cl:"ir", gr:"reg", c:"a promessa"},
+  {v:"discutir", es:"discutir", cl:"ir", gr:"reg", c:"com ele"},
+  {v:"decidir", es:"decidir", cl:"ir", gr:"reg", c:"rápido"},
+  {v:"desistir", es:"desistir, renunciar", cl:"ir", gr:"reg", c:"do plano"},
   {v:"almoçar", es:"almorzar", cl:"ar", gr:"semi", c:"ao meio-dia",
    pret:["almocei","almoçou","almoçamos","almoçaram"],
    n:"La ç se escribe c delante de la e: eu almocei, nunca almoçei. El sonido no cambia, la letra sí."},
@@ -2831,6 +2869,22 @@ var VERBS = [
    pret:["saí","saiu","saímos","saíram"],
    n:"La i se queda sola en su sílaba y pide acento: eu saí, nós saímos, eles saíram."},
 
+  /* from the pretérito perfeito handout and its exercises */
+  {v:"trocar", es:"cambiar", cl:"ar", gr:"semi", c:"o dinheiro",
+   pret:["troquei","trocou","trocamos","trocaram"],
+   n:"La c pasa a qu delante de la e: eu troquei, igual que fiquei."},
+  {v:"reconhecer", es:"reconocer", cl:"er", gr:"semi", c:"o ladrão",
+   pres:["reconheço","reconhece","reconhecemos","reconhecem"],
+   n:"Igual que conhecer: solo eu cambia la c por ç, reconheço. El pasado es regular."},
+  {v:"nascer", es:"nacer", cl:"er", gr:"semi", c:"em dezembro", nocont:1,
+   pres:["nasço","nasce","nascemos","nascem"],
+   n:"Eu nasço con ç. Casi siempre se usa en pasado: ela nasceu em dezembro."},
+  {v:"medir", es:"medir", cl:"ir", gr:"semi", c:"a sala",
+   pres:["meço","mede","medimos","medem"],
+   n:"Eu meço con ç, igual que eu peço. El resto sigue las terminaciones."},
+  {v:"cobrir", es:"cubrir", cl:"ir", gr:"semi", c:"a mesa", pp:"coberto",
+   pres:["cubro","cobre","cobrimos","cobrem"],
+   n:"La o se cierra en u solo en eu cubro, como en durmo. El participio es coberto, no cobrido."},
   {v:"ser", es:"ser", cl:"er", gr:"irreg", c:"assim", nocont:1,
    pres:["sou","é","somos","são"], pret:["fui","foi","fomos","foram"],
    n:"Ser e ir comparten el pasado entero: fui, foi, fomos, foram. Solo lo que viene detrás decide cuál de los dos es."},
@@ -2873,7 +2927,47 @@ var VERBS = [
    n:"La casilla de você es quer, sin la e final. Y en el pasado eu y ele vuelven a coincidir: quis y quis."},
   {v:"saber", es:"saber", cl:"er", gr:"irreg", c:"a resposta", nocont:1,
    pres:["sei","sabe","sabemos","sabem"], pret:["soube","soube","soubemos","souberam"],
-   n:"Eu sei no se parece a nada. En el pasado eu y ele coinciden: soube y soube."}
+   n:"Eu sei no se parece a nada. En el pasado eu y ele coinciden: soube y soube."},
+  /* from the pretérito perfeito handout: the irregular lists it dictates */
+  {v:"odiar", es:"odiar", cl:"ar", gr:"irreg", c:"o frio",
+   pres:["odeio","odeia","odiamos","odeiam"],
+   n:"Donde cae el acento en el radical, la i se vuelve ei: odeio, odeia, odeiam. Nós odiamos la conserva, y el pasado es regular: odiei."},
+  {v:"passear", es:"pasear", cl:"ar", gr:"irreg", c:"com o cachorro",
+   pres:["passeio","passeia","passeamos","passeiam"],
+   n:"La e del radical se vuelve ei donde cae el acento: passeio, passeia, passeiam. El pasado es regular, con dos e: passeei."},
+  {v:"ansiar", es:"ansiar, anhelar", cl:"ar", gr:"irreg", c:"pelas férias",
+   pres:["anseio","anseia","ansiamos","anseiam"],
+   n:"Se conjuga como odiar: anseio, anseia, ansiamos, anseiam. El pasado es regular: ansiei."},
+  {v:"caber", es:"caber", cl:"er", gr:"irreg", c:"no carro",
+   pres:["caibo","cabe","cabemos","cabem"], pret:["coube","coube","coubemos","couberam"],
+   n:"Eu caibo, con i. El pasado cambia de radical como saber: coube, soube. Y eu y ele vuelven a coincidir."},
+  {v:"agredir", es:"agredir", cl:"ir", gr:"irreg", c:"o adversário",
+   pres:["agrido","agride","agredimos","agridem"],
+   n:"La e del radical se cierra en i en tres casillas: agrido, agride, agridem. Solo nós la conserva. El pasado es regular: agredi."},
+  {v:"rir", es:"reír", cl:"ir", gr:"irreg", c:"da piada",
+   pres:["rio","ri","rimos","riem"],
+   n:"Eu rio, ele ri, eles riem. El pasado sale de las terminaciones: ri, riu, rimos, riram."},
+  {v:"compor", es:"componer", cl:"or", gr:"irreg", c:"uma música", gx:"componendo", pp:"composto",
+   pres:["componho","compõe","compomos","compõem"], pret:["compus","compôs","compusemos","compuseram"],
+   n:"Se conjuga igual que pôr, con com- delante: compus, compôs. El participio es composto."},
+  {v:"dispor", es:"disponer", cl:"or", gr:"irreg", c:"as cadeiras", gx:"disponendo", pp:"disposto",
+   pres:["disponho","dispõe","dispomos","dispõem"], pret:["dispus","dispôs","dispusemos","dispuseram"],
+   n:"Se conjuga igual que pôr, con dis- delante: dispus, dispôs. El participio es disposto."},
+  {v:"supor", es:"suponer", cl:"or", gr:"irreg", c:"o pior", gx:"suponendo", pp:"suposto",
+   pres:["suponho","supõe","supomos","supõem"], pret:["supus","supôs","supusemos","supuseram"],
+   n:"Se conjuga igual que pôr, con su- delante: supus, supôs. El participio es suposto."},
+  {v:"impor", es:"imponer", cl:"or", gr:"irreg", c:"uma multa", gx:"imponendo", pp:"imposto",
+   pres:["imponho","impõe","impomos","impõem"], pret:["impus","impôs","impusemos","impuseram"],
+   n:"Se conjuga igual que pôr, con im- delante: impus, impôs. El participio es imposto."},
+  {v:"propor", es:"proponer", cl:"or", gr:"irreg", c:"um acordo", gx:"proponendo", pp:"proposto",
+   pres:["proponho","propõe","propomos","propõem"], pret:["propus","propôs","propusemos","propuseram"],
+   n:"Se conjuga igual que pôr, con pro- delante: propus, propôs. El participio es proposto."},
+  {v:"antepor", es:"anteponer", cl:"or", gr:"irreg", c:"o adjetivo", gx:"anteponendo", pp:"anteposto",
+   pres:["anteponho","antepõe","antepomos","antepõem"], pret:["antepus","antepôs","antepusemos","antepuseram"],
+   n:"Se conjuga igual que pôr, con ante- delante: antepus, antepôs. El participio es anteposto."},
+  {v:"expor", es:"exponer", cl:"or", gr:"irreg", c:"as fotos", gx:"exponendo", pp:"exposto",
+   pres:["exponho","expõe","expomos","expõem"], pret:["expus","expôs","expusemos","expuseram"],
+   n:"Se conjuga igual que pôr, con ex- delante: expus, expôs. El participio es exposto."}
 ];
 
 var VGRUPOS = [
