@@ -3958,18 +3958,19 @@ function tabTreinar(fl, pend){
   h += '</div>';
 
   h += installCard();
+  h += falhas(fl, pend);
 
   h += '<div class="foot">'
      + (isDev() ? '<button class="link" data-packs="1">Material adicional'
                   + (PACKS.length ? ' (' + PACKS.length + ')' : '') + '</button>' : '')
      + (instDismissed() && !env().installed ? '<button class="link" data-showinstall="1">Instalar</button>' : '')
      + '<button class="link" data-reset="1">Apagar progresso</button></div>';
-  h += falhas(fl, pend);
   return h + '</div>';
 }
 
-/* Falhas used to be its own tab. It now sits on Treinar, below the foot,
-   which is where it was asked for. The heading keeps the name Falhas because
+/* Falhas used to be its own tab. It now sits on Treinar, above the foot:
+   below it, the review list sat under the one link nobody should tap by
+   accident. The heading keeps the name Falhas because
    lesson text points learners at it by that name. */
 function falhas(fl, pend){
   /* Bounded by design: these come from slips you actually make, not from how

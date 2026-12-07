@@ -31,7 +31,7 @@ material rather than reproducing it.
 
 ## How the app is put together
 
-**Four tabs, not one stacked screen** — `Treinar` (the round, and below its
+**Four tabs, not one stacked screen** — `Treinar` (the round, and above its
 footer links the Falhas list: misses grouped by the kind of error; it was its
 own tab until 2026-12), `Assuntos` (the material, browsable), `Verbos`
 (one verb at a time, conjugated) and `Exame` (the provas). The home screen used
