@@ -93,6 +93,7 @@
   .t-plurais    {--hue:#A14F3C}
   .t-diminutivos{--hue:#2E7A5C}
   .t-indefinidos{--hue:#A04A80}
+  .t-contrdem   {--hue:#4A6A8A}
   .t-horas      {--hue:#A8761F}
   .t-familia    {--hue:#6E57A3}
   .t-roupas     {--hue:#46833F}
@@ -562,6 +563,7 @@ var TOPICS = [
   {id:"plurais", name:"O plural"},
   {id:"diminutivos", name:"O diminutivo"},
   {id:"indefinidos", name:"Pronomes indefinidos"},
+  {id:"contrdem", name:"Contrações com este, aquele e um"},
   {id:"horas", name:"Que horas são"},
   {id:"familia", name:"A família"},
   {id:"roupas", name:"Roupas e acessórios"},
@@ -927,6 +929,24 @@ var LESSONS = [
          ["Empezó a llover.","Começou a chover."]],
   rule:"La crase es la preposición a chocando con el artículo a. Si el destino es femenino y lleva artículo, las dos se funden en à. Si es masculino no hay crase, hay ao: vou ao cinema, vou à praia. Con las horas es obligatoria — às duas, às oito — y su acento es el grave, que no marca ninguna fuerza.",
   trap:"Delante de un verbo nunca hay crase, por mucho que suene igual: começou a chover, sin acento. Y ontem à tarde nombra un día concreto, mientras que de tarde describe una costumbre, sin día ninguno."
+},
+{
+  id:"contrdem", name:"Neste, naquele, disso, numa", pick:{topic:"contrdem"},
+  hook:"Las mismas preposiciones que se funden con el artículo también se funden con este, esse, aquele, isso y con um. Recorre la tabla y fíjate en qué letra pierde cada preposición.",
+  pairs:[["em + este, esta","neste, nesta"],
+         ["em + esse, essa","nesse, nessa"],
+         ["em + aquele, aquela","naquele, naquela"],
+         ["em + isso, isto, aquilo","nisso, nisto, naquilo"],
+         ["de + este, esta","deste, desta"],
+         ["de + esse, essa","desse, dessa"],
+         ["de + aquele, aquela","daquele, daquela"],
+         ["de + isso, isto, aquilo","disso, disto, daquilo"],
+         ["a + aquele, aquela","àquele, àquela"],
+         ["em + um, uma","num, numa"],
+         ["Vivo en esta casa.","Eu moro nesta casa."],
+         ["No hablo de eso.","Eu não falo disso."]],
+  rule:"Em se vuelve n y de se vuelve d, pegadas al demostrativo: nesta, daquele, disso. A se funde solo con aquele y sus formas, y lleva crase: àquele, àquela. Con el artículo indefinido, em da num y numa, que es lo normal al hablar; em um y em uma también son correctos.",
+  trap:"El género lo pone el sustantivo portugués, no el español: gostei desse filme, aunque película sea femenino. Y este tema no viene en el material de clase: practícalo, pero no cuenta para la prova."
 },
 {
   id:"possessivos", name:"Meu, minha, nosso, nossa", pick:{topic:"possessivos"},
@@ -1577,6 +1597,25 @@ var B = [
 {id:"artigos-74",t:"artigos",k:"mc",q:"O sinal da crase é:",g:"¿Cuál es el signo de la crase?",c:["acento grave (`)","acento agudo (´)","circunflexo (^)","til (~)"],a:"acento grave (`)",h:"¿Qué acento se inclina al revés?",e:"La crase se escribe con acento grave: à.",w:[]},
 {id:"artigos-75",t:"artigos",k:"mc",q:"O til (~) é:",g:"¿Qué es la virgulilla (~)?",c:["um sinal de nasalização","um acento tônico","uma letra","um sinal gráfico de pausa"],a:"um sinal de nasalização",h:"¿Te dice dónde cae la fuerza de la palabra?",e:"El til nasaliza; no es un acento.",w:[]},
 {id:"artigos-76",t:"artigos",k:"mc",q:"Ele entrou ___ porta dos fundos.",g:"Entró por la puerta...",c:["pela","para a","na","da"],a:"pela",h:"¿Se quedó en la puerta, o pasó a través de ella?",e:"por + a = pela, movimiento a través.",w:["contr"]},
+{id:"art-0",t:"artigos",k:"mc",q:"Hoje de manhã ele caminhou ___ parque.",g:"Hoy en la mañana caminó por el parque.",c:["pelo","pela","por o","no"],a:"pelo",h:"Parque es masculino. ¿Qué sale de por + o?",e:"Por + o = pelo. Pelo y pela marcan un recorrido por un lugar.",w:["contr"]},
+{id:"art-1",t:"artigos",k:"mc",q:"Ontem à tarde eu andei ___ orla da praia.",g:"Ayer en la tarde caminé por la orilla de la playa.",c:["pela","pelo","por a","na"],a:"pela",h:"Orla es femenino. ¿Qué sale de por + a?",e:"Por + a = pela. No existe por a: la fusión es obligatoria.",w:["contr"]},
+{id:"art-2",t:"artigos",k:"mc",q:"O ônibus passa ___ bairros mais antigos.",g:"El bus pasa por los barrios más antiguos.",c:["pelos","pelas","pelo","por os"],a:"pelos",h:"Bairros es masculino y plural. ¿Qué sale de por + os?",e:"Por + os = pelos.",w:["contr"]},
+{id:"art-3",t:"artigos",k:"mc",q:"Os livros estão ___ caixas.",g:"Los libros están en las cajas.",c:["nas","nos","na","em as"],a:"nas",h:"Caixas es femenino y plural. ¿Qué sale de em + as?",e:"Em + as = nas.",w:["contr"]},
+{id:"art-4",t:"artigos",k:"mc",q:"Esse é o quarto ___ meninas.",g:"Ese es el cuarto de las niñas.",c:["das","dos","da","de as"],a:"das",h:"Meninas es femenino y plural. ¿Qué sale de de + as?",e:"De + as = das.",w:["contr"]},
+{id:"art-5",t:"artigos",k:"mc",q:"Amanhã vou ___ praia. (informal)",g:"Mañana voy a la playa.",c:["pra","pro","pras","pros"],a:"pra",h:"Praia es femenino y singular. ¿Cuál es la forma corta de para + a?",e:"Para + a = pra, solo al hablar o en escritura informal. Por escrito formal: para a praia.",w:["contr"]},
+{id:"art-6",t:"artigos",k:"mc",q:"Comprei um presente ___ meninos. (informal)",g:"Compré un regalo para los niños.",c:["pros","pras","pro","pra"],a:"pros",h:"Meninos es masculino y plural. ¿Cuál es la forma corta de para + os?",e:"Para + os = pros. En la escritura formal: para os meninos.",w:["contr"]},
+{id:"art-7",t:"artigos",k:"w",q:"Escríbelo en portugués: “Ella vive en la ciudad.”",g:"",a:"ela mora na cidade",alt:["ela vive na cidade","mora na cidade"],h:"Cidade es femenino. ¿Qué sale de em + a?",e:"Ela mora na cidade. Em + a = na.",w:["contr"]},
+{id:"dem-0",t:"contrdem",k:"mc",q:"Eu moro ___ casa. (em + esta)",g:"Vivo en esta casa.",c:["nesta","neste","em esta","desta"],a:"nesta",h:"Em se funde con el demostrativo igual que con el artículo. ¿Y qué género pide casa?",e:"Em + esta = nesta.",w:[]},
+{id:"dem-1",t:"contrdem",k:"mc",q:"O livro está ___ mesa. (em + essa)",g:"El libro está en esa mesa.",c:["nessa","nesse","em essa","dessa"],a:"nessa",h:"Mesa es femenino. ¿Qué queda al juntar em con essa?",e:"Em + essa = nessa.",w:[]},
+{id:"dem-2",t:"contrdem",k:"mc",q:"Ele trabalha ___ prédio ali. (em + aquele)",g:"Trabaja en aquel edificio de allá.",c:["naquele","naquela","em aquele","daquele"],a:"naquele",h:"Prédio es masculino. ¿Qué sale de em + aquele?",e:"Em + aquele = naquele.",w:[]},
+{id:"dem-3",t:"contrdem",k:"mc",q:"Gostei muito ___ filme. (de + esse)",g:"Me gustó mucho esa película.",c:["desse","dessa","de esse","nesse"],a:"desse",h:"En español es la película, pero ¿qué género tiene filme en portugués?",e:"De + esse = desse. Filme es masculino aunque película sea femenino.",w:[]},
+{id:"dem-4",t:"contrdem",k:"mc",q:"Não quero falar ___. (de + isso)",g:"No quiero hablar de eso.",c:["disso","desso","de isso","nisso"],a:"disso",h:"Isso no tiene género. ¿Qué vocal queda al fundirlo con de?",e:"De + isso = disso. Con em sale nisso.",w:[]},
+{id:"dem-5",t:"contrdem",k:"mc",q:"Eu nunca pensei ___. (em + isso)",g:"Nunca pensé en eso.",c:["nisso","nesso","em isso","disso"],a:"nisso",h:"Pensar pide em. ¿Qué sale de em + isso?",e:"Em + isso = nisso.",w:[]},
+{id:"dem-6",t:"contrdem",k:"mc",q:"Entreguei o livro ___ aluno. (a + aquele)",g:"Le entregué el libro a aquel alumno.",c:["àquele","aquele","a aquele","naquele"],a:"àquele",h:"Se juntan dos a: la preposición y la primera letra de aquele. ¿Qué signo marca esa fusión?",e:"A + aquele = àquele, con crase, igual que a + a = à.",w:[]},
+{id:"dem-7",t:"contrdem",k:"mc",q:"Ela mora ___ cidade pequena. (em + uma)",g:"Vive en una ciudad pequeña.",c:["numa","num","duma","na"],a:"numa",h:"Em también se funde con el artículo indefinido. ¿Y qué género tiene cidade?",e:"Em + uma = numa. Em uma también es correcto y se ve mucho por escrito.",w:[]},
+{id:"dem-8",t:"contrdem",k:"mc",q:"Estamos ___ restaurante novo. (em + um)",g:"Estamos en un restaurante nuevo.",c:["num","numa","no","dum"],a:"num",h:"Restaurante es masculino. ¿Qué sale de em + um?",e:"Em + um = num. No sería en el restaurante, no en un restaurante.",w:[]},
+{id:"dem-9",t:"contrdem",k:"w",q:"Escríbelo en portugués: “Vivo en aquella casa.”",g:"",a:"eu moro naquela casa",alt:["moro naquela casa","eu vivo naquela casa","vivo naquela casa"],h:"Casa es femenino. ¿Qué sale de em + aquela?",e:"Eu moro naquela casa. Em + aquela = naquela.",w:[]},
+{id:"dem-10",t:"contrdem",k:"w",q:"Escríbelo en portugués: “No hablo de eso.”",g:"",a:"eu não falo disso",alt:["não falo disso"],h:"¿Qué sale de de + isso?",e:"Eu não falo disso.",w:[]},
 {id:"prep-77",t:"prep",k:"mc",q:"Podemos caminhar ___ aqui.",g:"Podemos caminar hasta aquí.",c:["até","para","entre","desde"],a:"até",h:"¿Qué preposición marca un límite que no pasas?",e:"Até marca un límite, en el espacio o en el tiempo.",w:[]},
 {id:"prep-78",t:"prep",k:"mc",q:"O gato está ___ da cadeira.",g:"...debajo de la silla.",c:["embaixo","em cima","sobre","entre"],a:"embaixo",h:"¿El gato está encima de la silla o debajo?",e:"embaixo de / debaixo de = debajo de.",w:[]},
 {id:"prep-79",t:"prep",k:"mc",q:"O livro está ___ da mesa.",g:"...encima de la mesa.",c:["em cima","embaixo","sob","entre"],a:"em cima",h:"¿Y este: encima o debajo?",e:"em cima de = encima de.",w:[]},
@@ -3259,7 +3298,7 @@ var CATS = [
            "presente","preterito","participio","continuo","futuroim"]},
   {id:"palavras", name:"Palavras pequenas",
    topics:["interrog","artigos","prep","possessivos","paises",
-           "plurais","diminutivos","indefinidos"]},
+           "plurais","diminutivos","indefinidos","contrdem"]},
   {id:"som",      name:"Som e letras",
    topics:["fonetica","alfabeto"]},
   {id:"vocab",    name:"Vocabul\u00e1rio",
@@ -4065,7 +4104,7 @@ function vwire(){
 var PROVAS = [
 {
   id:"final-dez", name:"Exame final", date:"2026-12-12", size:20,
-  note:"Os sete pontos ditados na aula. A simulação são 20 itens, pelo menos dois de cada ponto, sem dicas e sem segunda tentativa.",
+  note:"Os sete pontos ditados na aula, mais um que eu acrescentei: o pretérito perfeito. A simulação são 20 itens, pelo menos dois de cada ponto, sem dicas e sem segunda tentativa.",
   points:[
     ["Verbos em presente e particípio passado",  ["presente","participio"]],
     ["Presente contínuo",                       ["continuo"]],
@@ -4073,7 +4112,8 @@ var PROVAS = [
     ["Plurais",                                   ["plurais"]],
     ["Diminutivos",                               ["diminutivos"]],
     ["Contrações",                             ["artigos"]],
-    ["Pronomes indefinidos",                      ["indefinidos"]]
+    ["Pronomes indefinidos",                      ["indefinidos"]],
+    ["Extra, meu: pretérito perfeito",            ["preterito"]]
   ]
 }
 ];
