@@ -18,7 +18,7 @@ const drawn = GEN.map(g => ({
   id: g.id,
   items: Array.from({ length: RUNS }, () => {
     const it = g.make();
-    it.id = g.id; it.t = g.t; it.w = g.w; it.k = 'mc';
+    it.id = g.id; it.t = g.t; it.w = g.w; it.k = g.k || 'mc';
     return it;
   }),
 }));
@@ -40,13 +40,14 @@ test('every maker produces, and none has been lost', () => {
 
 test('the answer is always among the options', () => {
   const bad = [];
-  each((it, where) => { if (!it.c.includes(it.a)) bad.push(`${where}: ${it.a} not in [${it.c}]`); });
+  each((it, where) => { if (it.k === 'mc' && !it.c.includes(it.a)) bad.push(`${where}: ${it.a} not in [${it.c}]`); });
   assert.deepStrictEqual(bad.slice(0, 5), []);
 });
 
 test('there are always four distinct options', () => {
   const bad = [];
   each((it, where) => {
+    if (it.k !== 'mc') return;   // a written item has no options
     if (it.c.length !== 4) bad.push(`${where}: ${it.c.length} options`);
     else if (new Set(it.c).size !== 4) bad.push(`${where}: repeated options [${it.c}]`);
   });
