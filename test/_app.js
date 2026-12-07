@@ -76,7 +76,7 @@ const lessons = new Function('LESS', [
    lowercaser, and estar/ir/ter/the past markers — so those come along, and state
    is the empty one a fresh install starts with. */
 const verbs = new Function([
-  'var state = {xp:0, days:0, last:"", items:{}};',
+  'var state = {errs:0, days:0, last:"", items:{}};',
   fnSource('r'), fnSource('lowerFirst'),
   'var ESTARP = ' + arrayAfter('var ESTARP = [') + ';',
   'var IRP = ' + arrayAfter('var IRP = [') + ';',
