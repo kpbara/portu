@@ -72,7 +72,7 @@ test('a group id is safe to drop into a class attribute', () => {
 test('a regular verb overrides nothing at all', () => {
   // that is the whole claim the group makes: the endings and nothing else
   const bad = byGroup('reg')
-    .filter(v => v.pres || v.pret || v.fut || v.gx || v.nocont)
+    .filter(v => v.pres || v.pret || v.fut || v.gx || v.nocont || (v.pp && !/^(abrir|escrever)$/.test(v.v)))
     .map(v => v.v);
   assert.deepStrictEqual(bad, [],
     'these are filed as regular but carry an exception: ' + bad.join(', '));
@@ -290,7 +290,7 @@ test('the wrong options are the slips the lessons name, not invented words', () 
 test('an id is a verb, a tense and a box — so progress is filed per form', () => {
   const seen = new Map();
   ALL.forEach(it => {
-    assert.match(it.id, /^vb:.+:(pres|pret|cont|fut):[0-3]$/, it.id);
+    assert.match(it.id, /^vb:.+:(pres|pret|cont|fut|part):[0-3]$/, it.id);
     assert.ok(!seen.has(it.id), 'two questions share ' + it.id);
     seen.set(it.id, it);
   });
@@ -326,9 +326,9 @@ test('a scope narrows the drill to exactly what the screen was showing', () => {
   assert.ok(verbs.vitems({ gr: 'reg' }).every(it => it.id.split(':')[1] !== 'ser'));
   assert.ok(verbs.vitems({ t: 'pret' }).every(it => it.t === 'preterito'));
   const one = verbs.vitems({ v: 'dizer' });
-  assert.strictEqual(one.length, 16, 'dizer has four tenses of four boxes');
+  assert.strictEqual(one.length, 20, 'dizer has five tenses of four boxes');
   assert.ok(one.every(it => it.id.indexOf('vb:dizer:') === 0));
-  assert.strictEqual(verbs.vitems({ v: 'ir' }).length, 12, 'ir has no futuro of its own');
+  assert.strictEqual(verbs.vitems({ v: 'ir' }).length, 16, 'ir has no futuro of its own');
 });
 
 test('a verb that collapses two boxes still gets four buttons', () => {
@@ -407,4 +407,19 @@ test('another round of the same thing comes back scoped', () => {
   // "Outra rodada" after a verb round would have thrown the scope away
   assert.ok(HTML.includes('V0 = ses.verbos'), 'the result screen forgets the scope');
   assert.ok(HTML.includes('if(V0) return startVerbos(V0);'), 'and cannot start another');
+});
+
+test('the participle is the rule, except where the verb says otherwise', () => {
+  // -ado on -ar, -ido on -er and -ir: whoever carries pp has to differ from that
+  const bad = [];
+  VERBS.forEach(v => {
+    const rule = verbs.vstem(v) + VEND[v.cl].pp;
+    if (v.pp && v.pp === rule) bad.push(`${v.v}: pp repeats the rule`);
+    if (verbs.vpartx(v) === verbs.vpart(v)) bad.push(`${v.v}: the wrong participle is the right one`);
+  });
+  assert.deepStrictEqual(bad, []);
+  const got = n => verbs.vpart(verbs.verbById(n));
+  assert.deepStrictEqual(
+    ['falar', 'comer', 'partir', 'abrir', 'escrever', 'ver', 'vir', 'pôr', 'dizer', 'fazer', 'ser', 'ir', 'sair'].map(got),
+    ['falado', 'comido', 'partido', 'aberto', 'escrito', 'visto', 'vindo', 'posto', 'dito', 'feito', 'sido', 'ido', 'saído']);
 });
