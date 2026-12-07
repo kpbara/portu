@@ -10,13 +10,18 @@ entry when it is done, and the file when it is empty.
 is "blazer". Check the clothing handout in the owner's Drive folder before
 changing it: it may be copied from there on purpose.
 
-## 2. Nobody has looked at the rewrite on a screen
+## 2. Two things seen on screen, not yet fixed
 
-PRs #4 to #8 changed most of the Spanish text in the app (lessons, hints,
-explanations, Repare notes in Verbos). Tests pass, but the session could not
-take screenshots. Open the app and read a few explanations per topic,
-especially the generated ones: Verbos drills (each tense), números, dias,
-horas, plurais, diminutivos.
+A screenshot pass on 2026-12-07 (eight lessons, wrong-answer cards in números,
+horas, plurais, diminutivos, rotina and Verbos) read cleanly. It found:
+
+- **"escreve-se" in the números prompts** (`index.html` around lines 1769 to
+  1775, plus "chama-se:" near 1911). That is European word order; Brazil says
+  "se escreve", "se chama". Ask the owner before changing: the prompts may
+  copy the handout.
+- **The 500 item offers the wrong lesson.** "O número 500 escreve-se:" shows
+  "Rever a regra: Do zero ao dez" instead of the centenas lesson. Check its
+  tags against `lessonsFor`.
 
 ## 3. Branches to delete (the session cannot)
 
