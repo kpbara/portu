@@ -435,3 +435,10 @@ test('every verb ends in one of the endings the group screen lists it under', ()
 test('the tenses read in time order: present, past, future', () => {
   assert.deepStrictEqual(TENSES, ['pres', 'cont', 'pret', 'part', 'fut']);
 });
+
+test('every -or verb sits in one group, the one the other screens point to', () => {
+  // grupoVerbos tells the other groups where the -or verbs went; that note
+  // names a single group, so they must not be split across two
+  const groups = new Set(VERBS.filter(v => v.cl === 'or').map(v => v.gr));
+  assert.deepStrictEqual([...groups], ['irreg']);
+});

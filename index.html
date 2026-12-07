@@ -4107,6 +4107,16 @@ function grupoVerbos(id){
             + '<span class="chip">' + vmastery({gr:G.id}) + '%</span>')
         + '<div class="wrap screen">';
   h += '<p class="hook">' + esc(G.desc) + '</p>';
+  /* -or verbs exist in one group only (pôr and its family), so a group
+     without them says where they went rather than leaving the learner to
+     wonder why the -or list is missing */
+  var orG = null;
+  VERBS.forEach(function(v){ if(v.cl === "or" && !orG) orG = vgrupo(v.gr); });
+  if(orG && orG.id !== G.id){
+    h += '<p class="mark hint"><span class="lead">Repare</span>'
+       + 'Los verbos en -or (pôr y su familia: compor, propor, supor...) son todos '
+       + esc(orG.name.toLowerCase()) + ': están en ' + esc(orG.name) + '.</p>';
+  }
   /* inside the group, one list per ending, in the order the endings table
      keeps them: -ar, -er, -ir, then pôr on its own */
   Object.keys(VEND).forEach(function(cl){
