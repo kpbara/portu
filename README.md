@@ -65,7 +65,7 @@ Queda con ícono propio, se abre en pantalla completa y funciona sin internet.
 Después puedes cerrar el navegador; la app abre sola desde el ícono.
 
 > Si actualizamos el contenido, tu app se actualiza sola la próxima vez que la
-> abras — **sin perder tus puntos**.
+> abras — **sin perder tu progreso**.
 
 ---
 
@@ -115,12 +115,15 @@ de assuntos, así que ahí caben también las nuestras.
 
 Y dentro de una ronda:
 
-- **10 preguntas**, sacadas del banco y cargadas hacia lo que *tú* fallaste. Dos
+- **20 preguntas**, sacadas del banco y cargadas hacia lo que *tú* fallaste. Dos
   personas no reciben la misma ronda.
 - **Una respuesta equivocada te da una pregunta, no la respuesta.** Tienes un
-  segundo intento que vale la mitad; ahí sí se revela.
-- **Lo que fallaste vuelve** al final de la ronda. El puntaje se sigue contando
-  sobre las diez originales, como una hoja calificada: *8 de 10*.
+  segundo intento; si también fallas, ahí sí se revela la respuesta. Cuenta como error igual:
+  lo que vale es la primera respuesta.
+- **Lo que fallaste vuelve** al final de la ronda. La nota se sigue contando
+  sobre las veinte originales, como una hoja calificada: *16 de 20*.
+- **No hay puntos.** La app lleva tu porcentaje de error en las últimas cinco
+  rondas y lo compara con las cinco anteriores, así ves si baja.
 - Las mini-lecciones se abren desde la lista de assuntos, desde una respuesta
   equivocada y desde el resumen final.
 

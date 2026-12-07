@@ -76,7 +76,7 @@ const lessons = new Function('LESS', [
    lowercaser, and estar/ir/ter/the past markers — so those come along, and state
    is the empty one a fresh install starts with. */
 const verbs = new Function([
-  'var state = {errs:0, days:0, last:"", items:{}};',
+  'var state = {days:0, last:"", items:{}, rounds:[]};',
   fnSource('r'), fnSource('lowerFirst'),
   'var ESTARP = ' + arrayAfter('var ESTARP = [') + ';',
   'var IRP = ' + arrayAfter('var IRP = [') + ';',
@@ -90,4 +90,4 @@ const verbs = new Function([
   ' veach:veach, vopts:vopts, vitem:vitem, vitems:vitems, vmastery:vmastery,' +
   ' vcount:vcount, vscope:vscope};')();
 
-module.exports = { HTML, B, LESSONS, TOPICS, WEAK, GEN, answers, validate, lessons, verbs };
+module.exports = { fnSource, HTML, B, LESSONS, TOPICS, WEAK, GEN, answers, validate, lessons, verbs };

@@ -3195,7 +3195,7 @@ function startVerbos(scope, n){
   var pool = vitems(scope);
   if(!pool.length) return;
   ses = {items: pick(pool, Math.min(n || SIZE, pool.length)), i:0, marks:[], tries:0,
-         topic:"all", verbos:scope, errs:0};
+         topic:"all", verbos:scope};
   ses.base = ses.items.length;
   var d = today();
   if(state.last !== d){ state.days = (state.days || 0) + 1; state.last = d; }
@@ -3279,7 +3279,32 @@ function save(){
   PortuStore.set("portu-state", JSON.stringify(state));
 }
 
-var state = {errs:0, days:0, last:"", items:{}};
+var state = {days:0, last:"", items:{}, rounds:[]};
+
+/* The mistake rate. A running total of mistakes only ever grows, so it says
+   nothing about progress; a rate over recent rounds does. Each finished round
+   files [questions, mistakes], mistakes being the questions not right on the
+   first answer. Only ordinary rounds count: a lesson drills the one rule you
+   keep missing and a prova takes away the hints, so either would move the
+   rate for reasons that are not progress. RATE_N rounds make the window, and
+   the window before it is the comparison, shown only once it is full. */
+var RATE_N = 5;
+function errRate(rounds){
+  function pct(rs){
+    var q = 0, m = 0;
+    rs.forEach(function(r){ q += r[0]; m += r[1]; });
+    return q ? Math.round(m / q * 100) : null;   // a round of zero questions says nothing
+  }
+  var now = rounds.slice(-RATE_N), prev = rounds.slice(-2 * RATE_N, -RATE_N);
+  return {n: now.length, pct: pct(now), prev: prev.length === RATE_N ? pct(prev) : null};
+}
+function rateText(){
+  var r = errRate(state.rounds || []);
+  if(!r.n || r.pct === null) return "";
+  return '<b>' + r.pct + '%</b> de erro '
+       + (r.n === 1 ? 'na \u00faltima rodada' : 'nas \u00faltimas ' + r.n + ' rodadas')
+       + (r.prev !== null ? ' (antes ' + r.prev + '%)' : '');
+}
 
 /* ---------------- helpers ---------------- */
 /* Typed answers have to be exact, accents included — the course is graded on
@@ -3377,7 +3402,7 @@ function line(q){ return esc(q).replace(/___/g,'<span class="blank">&nbsp;</span
 /* ---------------- session ---------------- */
 var app = document.getElementById("app");
 var ses = null;
-var SIZE = 10;
+var SIZE = 20;
 
 function tagHit(p, x){
   if(p.tag) return (x.w||[]).indexOf(p.tag) > -1;
@@ -3509,7 +3534,7 @@ function roundPool(topic){
 function start(topic, n){
   var pool = roundPool(topic);
   var size = n || SIZE;
-  ses = {items: pick(pool, Math.min(size, pool.length)), i:0, marks:[], tries:0, topic:topic, errs:0};
+  ses = {items: pick(pool, Math.min(size, pool.length)), i:0, marks:[], tries:0, topic:topic};
   ses.base = ses.items.length;
   var d = today();
   if(state.last !== d){ state.days = (state.days||0)+1; state.last = d; }
@@ -3518,7 +3543,7 @@ function start(topic, n){
 
 function startLesson(L, n){
   var pool = roundPool("all").filter(function(x){ return matches(L,x); });
-  ses = {items: pick(pool, Math.min(n||6, pool.length)), i:0, marks:[], tries:0, topic:"all", lesson:L, errs:0};
+  ses = {items: pick(pool, Math.min(n||6, pool.length)), i:0, marks:[], tries:0, topic:"all", lesson:L};
   ses.base = ses.items.length;
   var d = today();
   if(state.last !== d){ state.days = (state.days||0)+1; state.last = d; }
@@ -3961,9 +3986,9 @@ function tabTreinar(fl, pend){
   h += '<div class="hero">';
   h += '<h1>' + (first ? 'Comece por aqui' : 'Continue') + '</h1>';
   h += '<p class="meta">' + (first
-        ? 'Dez itens por rodada, do material do IGR.'
-        : '<b>' + (state.errs||0) + '</b> erro' + (state.errs === 1 ? '' : 's')
-          + ' \u00b7 <b>' + state.days + '</b> dia'
+        ? 'Vinte itens por rodada, do material do IGR.'
+        : (rateText() ? rateText() + ' \u00b7 ' : '')
+          + '<b>' + state.days + '</b> dia'
           + (state.days > 1 ? 's' : '') + ' de estudo'
           + (pend ? ' \u00b7 <b>' + pend + '</b> para revisar' : '')) + '</p>';
   h += '<button class="cta go" data-go="all">Come\u00e7ar uma rodada</button>';
@@ -4322,14 +4347,14 @@ function provaDraw(p, n){
 }
 
 /* The simulation is deliberately harder than a round: no hint, no second
-   try at half marks, and nothing comes back at the end. A round is for
+   try, and nothing comes back at the end. A round is for
    learning and forgives you twice; this one has to produce the mark the real
    prova would, or it is worth nothing as a warning. ses.prova is the flag —
    answer() and done() both read it. */
 function startProva(p, n){
   var items = provaDraw(p, n || p.size || SIZE);
   if(!items.length) return home();
-  ses = {items: items, i:0, marks:[], tries:0, topic:"all", prova:p, errs:0};
+  ses = {items: items, i:0, marks:[], tries:0, topic:"all", prova:p};
   ses.base = ses.items.length;
   var d = today();
   if(state.last !== d){ state.days = (state.days||0)+1; state.last = d; }
@@ -4454,7 +4479,7 @@ function home(){
   var rs = app.querySelector("[data-reset]");
   if(rs) rs.onclick = function(){
     if(!confirm("Apagar todo o progresso?")) return;
-    state = {errs:0, days:0, last:"", items:{}};
+    state = {days:0, last:"", items:{}, rounds:[]};
     save(); home();
   };
 }
@@ -4516,8 +4541,6 @@ function answer(v, btn){
   if(ok){
     if(btn) btn.classList.add("right","stamp");
     lock();
-    /* right on the second try still counts as a mistake: the first answer was wrong */
-    if(ses.tries > 0) miss1();
     var r = rec(it.id); r.s++; if(ses.tries===0){ r.r++; r.miss = 0; }
     ses.marks[ses.i] = ses.tries === 0;
     fb.innerHTML = '<div class="mark ok stamp"><span class="lead">Certo</span>'+esc(it.e)+'</div>'
@@ -4546,7 +4569,6 @@ function answer(v, btn){
   if(btn){ btn.classList.add("wrong","stamp"); }
   lock(it.a);
   var r2 = rec(it.id); r2.s++; r2.miss++;
-  miss1();
   ses.marks[ses.i] = false;
   ses.items[ses.i].gave = it.k === "mc" ? v : (v||"—");
 
@@ -4569,9 +4591,6 @@ function answer(v, btn){
   save();
 }
 
-/* one mistake, in this round and in the running total */
-function miss1(){ ses.errs = (ses.errs||0) + 1; state.errs = (state.errs||0) + 1; }
-
 function lock(showA){
   app.querySelectorAll(".opt").forEach(function(b){
     b.disabled = true;
@@ -4589,15 +4608,19 @@ function next(){
 
 function done(){
   var base = ses.marks.slice(0, ses.base);
-  var right = base.filter(Boolean).length;
-  var h = bar('<div class="brand"><img src="icons/icon-192.png" alt=""><span>Resultado</span></div>'
-            + '<span class="chip">' + (state.errs||0) + ' erro' + (state.errs === 1 ? '' : 's') + '</span>')
+  var right = base.filter(Boolean).length, wrong = ses.base - right;
+  var counts = !ses.prova && !ses.lesson && ses.base > 0;
+  if(counts){
+    state.rounds = (state.rounds || []).concat([[ses.base, wrong]]).slice(-2 * RATE_N);
+  }
+  var h = bar('<div class="brand"><img src="icons/icon-192.png" alt=""><span>Resultado</span></div>')
         + '<div class="wrap screen"><div class="card">';
   h += '<p class="score">'+right+' <em>de '+ses.base+'</em></p>';
   h += '<p class="sub">' + (ses.prova
         ? 'Sem dicas e sem segunda tentativa \u2014 \u00e9 a nota que a prova daria hoje.'
-        : (ses.errs ? ses.errs + ' erro' + (ses.errs > 1 ? 's' : '') + ' nesta rodada.'
-                   : 'Nenhum erro nesta rodada.')) + '</p>';
+        : (wrong ? wrong + ' erro' + (wrong > 1 ? 's' : '') + ' nesta rodada.'
+                 : 'Nenhum erro nesta rodada.')
+          + (counts && rateText() ? '<br>' + rateText() + '.' : '')) + '</p>';
   if(ses.prova) h += provaReport(ses);
 
   var miss = ses.items.filter(function(x,i){ return i < ses.base && ses.marks[i] === false; });
@@ -4653,11 +4676,15 @@ function loadPacks(){
   }).catch(function(){});
 }
 
-/* Saves from before 2026-12 carry xp, the old points total. Points are gone:
-   the app counts mistakes, not answers, so the field is dropped and the error
-   count starts from zero rather than being guessed from per-item history. */
+/* Older saves carry xp (the points total) or errs (the running mistake count
+   that briefly replaced it). Both are gone in favour of the rate, so they are
+   dropped; rounds starts empty rather than being guessed from per-item history. */
 load().then(function(s){
-  if(s){ delete s.xp; if(typeof s.errs !== "number") s.errs = 0; state = s; }
+  if(s){
+    delete s.xp; delete s.errs;
+    if(!Array.isArray(s.rounds)) s.rounds = [];
+    state = s;
+  }
   return loadPacks();
 }).then(home);
 })();
