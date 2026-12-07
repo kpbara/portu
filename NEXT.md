@@ -4,26 +4,7 @@ Left by the session that rewrote the lessons, hints and explanations
 (PRs #1 to #8, ending 2026-12-07). Each entry is self-contained. Delete an
 entry when it is done, and the file when it is empty.
 
-## 1. "o blaiser" in the roupas items
-
-`rou-3` and the roupas lesson spell it "blaiser"; the usual Brazilian spelling
-is "blazer". Check the clothing handout in the owner's Drive folder before
-changing it: it may be copied from there on purpose.
-
-## 2. Two things seen on screen, not yet fixed
-
-A screenshot pass on 2026-12-07 (eight lessons, wrong-answer cards in números,
-horas, plurais, diminutivos, rotina and Verbos) read cleanly. It found:
-
-- **"escreve-se" in the números prompts** (`index.html` around lines 1769 to
-  1775, plus "chama-se:" near 1911). That is European word order; Brazil says
-  "se escreve", "se chama". Ask the owner before changing: the prompts may
-  copy the handout.
-- **The 500 item offers the wrong lesson.** "O número 500 escreve-se:" shows
-  "Rever a regra: Do zero ao dez" instead of the centenas lesson. Check its
-  tags against `lessonsFor`.
-
-## 3. Branches to delete (the session cannot)
+## 1. Branches to delete (the session cannot)
 
 The proxy blocks branch deletion from cloud sessions; the owner deletes them at
 https://github.com/kpbara/portu/branches. Merged, safe to delete:
@@ -36,6 +17,7 @@ https://github.com/kpbara/portu/branches. Merged, safe to delete:
 - `claude/pistas-diretas-179661625324435` (#6)
 - `claude/project-thread-cz5nzr` (#7)
 - `claude/explicacoes-diretas-1796616918` (#8)
+- `claude/project-thread-lvfkda` (#9 and the next one)
 - `claude/mistake-rate-1796616629` (its commit is already on `main`, 46f8c4e)
 
 Not from this session, not merged as branches; check with whoever owns them
