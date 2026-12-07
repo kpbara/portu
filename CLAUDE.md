@@ -5,6 +5,9 @@ PWA. No build step: `index.html` is the whole app, and GitHub Pages serves
 `main` straight to https://kpbara.github.io/portu/. What is on `main` is what
 learners have on their phones.
 
+Open work left by earlier sessions is listed in `NEXT.md`. Read it before
+starting, and remove an entry when you finish it.
+
 ## Several agents work here at once
 
 This repo is usually being edited by more than one Claude session, and they all
@@ -39,7 +42,7 @@ to catch early — not something to merge around.
 
 ## Before you push
 
-Run `npm test` (60 tests, `node --test`). They are not only about data — several
+Run `npm test` (`node --test`, over a hundred tests). They are not only about data — several
 guard decisions that are easy to undo by accident:
 
 - every colour lives in the palette block; a hex anywhere else fails
