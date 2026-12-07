@@ -64,7 +64,7 @@ numbering is kept rather than flattened into a set of topic ids, so the screen
 can be checked against the paper it came from and a point that takes two
 assuntos (presente *and* pretérito perfeito) still reads as one point.
 **A prova is not a longer round.** `startProva` sets `ses.prova`, and both
-`answer()` and `done()` read it: no hint, no second try at half marks, and
+`answer()` and `done()` read it: no hint, no second try, and
 nothing comes back at the end. A round forgives you twice because it is for
 learning. The simulation has to produce the mark the real prova would, or it
 is worth nothing as a warning.
@@ -136,9 +136,17 @@ about the scale rather than the whole gostar assunto. Without the tag it would
 have had to claim the topic outright, and `weight()` — which favours tagged
 items 2.2× — would have buried its own six under the seventeen tagged ones.
 
-**Rounds are `SIZE = 10`**, drawn from 225 static items plus 18 generators and
+**Rounds are `SIZE = 20`** (10 until 2026-12), drawn from 225 static items plus 18 generators and
 weighted toward what this device got wrong. Every assunto has a maker of its own
 now, so no assunto can run out of fresh questions.
+
+**Progress is a mistake rate, not points.** `state.rounds` keeps the last ten
+ordinary rounds as `[questions, mistakes]`, a mistake being a question not right
+on the first answer. Home and the result screen show the rate over the last
+`RATE_N = 5` rounds, and the five before them once there are ten. Lessons and
+provas file nothing: one drills a rule you keep missing, the other removes the
+hints, and both would move the rate for reasons that are not progress. A points
+total and then a running mistake count came first; both only ever grew.
 
 ## Adding material after a class
 
