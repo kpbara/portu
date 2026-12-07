@@ -69,6 +69,7 @@ const validate = new Function(fnSource('validate') + '; return validate;')();
    LESSONS that packs extend, so it is handed in rather than re-declared. */
 const lessons = new Function('LESS', [
   fnSource('tagHit'), fnSource('matches'), fnSource('fit'), fnSource('lessonsFor'),
+  'var STOPWORDS = ' + arrayAfter('var STOPWORDS = [') + ';', fnSource('wordsOf'), fnSource('shared'),
 ].join('\n') + '; return {matches, fit, lessonsFor};')(LESSONS);
 
 /* the verb tables and the drill that reads them. The engine leans on six

@@ -338,3 +338,24 @@ test('no box wears a coloured bar on one edge', () => {
   assert.deepStrictEqual(bad, [], 'coloured bar on one edge: ' + bad.join(' | ') +
     ' -- if a new component genuinely needs one, that is a decision to make on purpose');
 });
+
+test('an assunto with several lessons sends each item to the one that teaches it', () => {
+  // all four números lessons pick the same topic, so they tie on fit; the 500
+  // item used to offer "Do zero ao dez" because that lesson is declared first
+  const want = {
+    'num-4': 'numeros-centenas',  // quinhentos
+    'num-7': 'numeros-centenas',  // cento e vinte e três
+    'num-9': 'numeros-dezenas',   // dezesseis
+    'num-14': 'numeros',          // sete
+    'num-21': 'numeros-ordinais', // terceiro
+    'plur-5': 'plurais-ao',       // aviões
+    'fam-4': 'familia-politica',  // genro
+  };
+  const got = {};
+  for (const k of Object.keys(want)) {
+    const x = B.find(b => b.id === k);
+    assert.ok(x, k + ' has gone from the bank');
+    got[k] = lessonsFor(x)[0].id;
+  }
+  assert.deepStrictEqual(got, want);
+});

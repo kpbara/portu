@@ -3508,8 +3508,27 @@ function lessonPool(L){
 function lessonsFor(it){
   return LESS.map(function(L, i){ return {L:L, i:i}; })
              .filter(function(r){ return matches(r.L, it); })
-             .sort(function(a, b){ return fit(b.L, it) - fit(a.L, it) || a.i - b.i; })
+             .sort(function(a, b){
+               return fit(b.L, it) - fit(a.L, it)
+                   || shared(b.L, it) - shared(a.L, it)
+                   || a.i - b.i;
+             })
              .map(function(r){ return r.L; });
+}
+/* An assunto with several lessons ties every one of them on fit, so declaration
+   order used to decide, and every item in Os números offered "Do zero ao dez",
+   500 included. The tie now goes to the lesson whose table already holds the
+   answer's words: quinhentos sits in the centenas table, terceiro in the
+   ordinais. Articles and the like are skipped, since every table has them. */
+var STOPWORDS = ["o","a","os","as","um","uma","uns","umas","de","da","do","das","dos","em","no","na","nos","nas","e","que","se"];
+function wordsOf(s){
+  return String(s == null ? "" : s).toLowerCase().split(/[^a-z\u00e0-\u00ff-]+/)
+    .filter(function(w){ return w && STOPWORDS.indexOf(w) < 0; });
+}
+function shared(L, it){
+  var table = {};
+  (L.pairs || []).forEach(function(p){ wordsOf(p[1]).forEach(function(w){ table[w] = 1; }); });
+  return wordsOf(it.a).filter(function(w){ return table[w]; }).length;
 }
 /* lessons with unresolved misses on record */
 function flagged(){
