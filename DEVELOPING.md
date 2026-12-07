@@ -31,8 +31,9 @@ material rather than reproducing it.
 
 ## How the app is put together
 
-**Five tabs, not one stacked screen** — `Treinar` (the round), `Falhas` (misses
-grouped by the kind of error), `Assuntos` (the material, browsable), `Verbos`
+**Four tabs, not one stacked screen** — `Treinar` (the round, and above its
+footer links the Falhas list: misses grouped by the kind of error; it was its
+own tab until 2026-12), `Assuntos` (the material, browsable), `Verbos`
 (one verb at a time, conjugated) and `Exame` (the provas). The home screen used
 to grow by one row per class; the tabs exist to stop that. `Exame` went on the
 end rather than anywhere more prominent: the app is already installed on phones,
@@ -99,7 +100,7 @@ with no hue renders grey.
 **Lessons are two kinds, and the UI depends on the difference.** A lesson whose
 `pick` has only a `topic` teaches that one assunto and lives inside it. A lesson
 with `pick.tag` or `pick.tags` describes a slip that cuts across assuntos, and
-lives in the Falhas tab. Currently twenty-four of the first kind and eight of
+lives in the Falhas list on the Treinar tab. Currently twenty-four of the first kind and eight of
 the second. Every assunto has at least one of the first kind, so no screen opens
 straight onto the drill button any more.
 
