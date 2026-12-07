@@ -116,11 +116,11 @@ test('the gerúndio needs no override from anybody', () => {
 });
 
 test('the irregulares are the ones the class dictated, no more and no less', () => {
-  // the two irregular lessons list them by their Spanish infinitive, which is
+  // the three irregular lessons list them by their Spanish infinitive, which is
   // the only list of record there is. If a verb is added to this tab as
   // irregular without appearing in a lesson, the tab has outrun the course.
   const dictated = new Set();
-  LESSONS.filter(L => L.id === 'presente-irregulares' || L.id === 'preterito-irregulares')
+  LESSONS.filter(L => ['presente-irregulares', 'preterito-irregulares', 'irregulares-apostila'].includes(L.id))
     .forEach(L => L.pairs.forEach(p => p[0].split(' y ').forEach(x => dictated.add(x.trim()))));
   const listed = new Set(byGroup('irreg').map(v => v.es));
   assert.deepStrictEqual([...dictated].filter(x => !listed.has(x)), [],
@@ -427,7 +427,7 @@ test('the participle is the rule, except where the verb says otherwise', () => {
 test('every verb ends in one of the endings the group screen lists it under', () => {
   // the group screen makes one list per key of VEND; a verb whose class is not
   // a key would vanish from it without an error
-  const bad = VERBS.filter(v => !(v.cl in VEND) || !v.v.endsWith(v.cl === 'or' ? 'ôr' : v.cl))
+  const bad = VERBS.filter(v => !(v.cl in VEND) || !(v.cl === 'or' ? /[oô]r$/.test(v.v) : v.v.endsWith(v.cl)))
     .map(v => v.v + ' (' + v.cl + ')');
   assert.deepStrictEqual(bad, []);
 });
