@@ -423,3 +423,15 @@ test('the participle is the rule, except where the verb says otherwise', () => {
     ['falar', 'comer', 'partir', 'abrir', 'escrever', 'ver', 'vir', 'pôr', 'dizer', 'fazer', 'ser', 'ir', 'sair'].map(got),
     ['falado', 'comido', 'partido', 'aberto', 'escrito', 'visto', 'vindo', 'posto', 'dito', 'feito', 'sido', 'ido', 'saído']);
 });
+
+test('every verb ends in one of the endings the group screen lists it under', () => {
+  // the group screen makes one list per key of VEND; a verb whose class is not
+  // a key would vanish from it without an error
+  const bad = VERBS.filter(v => !(v.cl in VEND) || !v.v.endsWith(v.cl === 'or' ? 'ôr' : v.cl))
+    .map(v => v.v + ' (' + v.cl + ')');
+  assert.deepStrictEqual(bad, []);
+});
+
+test('the tenses read in time order: present, past, future', () => {
+  assert.deepStrictEqual(TENSES, ['pres', 'cont', 'pret', 'part', 'fut']);
+});
