@@ -581,25 +581,25 @@ var WEAK = ["p1sg","onde-aonde","que-oque","de-inf","contr","porque","posse","es
 var LESSONS = [
 {
   id:"p1sg", name:"Eu gosto, nunca eu gosta", pick:{tag:"p1sg"},
-  hook:"El gustar del español nunca cambia según quién habla: me gusta, te gusta, le gusta, siempre gusta. Al pasar al portugués, ¿qué es lo único que ahora sí tiene que moverse?",
+  hook:"En español gustar no cambia según la persona: me gusta, te gusta, le gusta. En portugués el verbo se conjuga según quien habla: eu gosto.",
   pairs:[["Me gusta el café.","Eu gosto do café."],
          ["Me gustan los coches.","Eu gosto dos carros."],
          ["Estoy de vacaciones.","Eu estou de férias."]],
-  rule:"Tú eres el sujeto, así que el verbo lleva la terminación de eu: gosto, estou, sou, tenho. El español esconde al hablante dentro de ese me; el portugués te pone delante y conjuga a tu alrededor.",
-  trap:"En el cuaderno: “Eu gosta dos carros japoneses”, “Eu não gostam da Letícia”, “Porque está de férias”. El mismo desliz tres veces."
+  rule:"El sujeto es quien habla, así que el verbo lleva la terminación de eu: gosto, estou, sou, tenho. El español pone a la persona en el pronombre me; el portugués la pone como sujeto y conjuga el verbo con ella.",
+  trap:"En el cuaderno: “Eu gosta dos carros japoneses”, “Eu não gostam da Letícia”, “Porque está de férias”. El mismo error tres veces: el verbo no lleva la terminación de eu."
 },
 {
   id:"gostar-de", name:"Gostar precisa de", pick:{tags:["de-inf","contr"],topic:"gostar"},
-  hook:"Gostar nunca puede tocar directamente aquello que te gusta. Mira estos tres ejemplos y pregúntate qué hay siempre entre el verbo y lo que viene después.",
+  hook:"Gostar siempre lleva de antes de lo que gusta: gosto de viajar, gosto do café.",
   pairs:[["Me gusta viajar.","Eu gosto de viajar."],
          ["Le gusta hacer pastel.","Ela gosta de fazer bolo."],
          ["Nos gusta la música pop.","Nós gostamos da música pop."]],
   rule:"Siempre gostar + de. Delante de un infinitivo va suelto: de viajar. Delante de un sustantivo se funde con el artículo: de + o = do, de + a = da, de + os = dos, de + as = das. Delante de un pronombre: dele, dela, deles, delas.",
-  trap:"Olvidar el de delante de un infinitivo, y equivocarse de género en la contracción, son dos errores distintos. Revísalos por separado: primero, ¿hay un de? Después, ¿qué artículo lleva el sustantivo?"
+  trap:"Son dos errores distintos: olvidar el de delante de un infinitivo y equivocarse de género en la contracción. Primero se comprueba si hay de; después, qué artículo lleva el sustantivo."
 },
 {
   id:"escala", name:"Quanto você gosta", pick:{topic:"gostar",tag:"escala"},
-  hook:"El español gradúa esto con un poco, mucho y demasiado. Mira las tres parejas: una de ellas traduce con una palabra que en español sería una queja. ¿Cuál es, y qué quiere decir de verdad en portugués?",
+  hook:"La escala del gusto en portugués, de menos a más. Demais no significa demasiado: es un elogio.",
   pairs:[["Me gusta un poco.","Gosto um pouco."],
          ["Me gusta muchísimo.","Gosto demais."],
          ["Me encanta el pan de queso.","Adoro pão de queijo."]],
@@ -608,44 +608,44 @@ var LESSONS = [
 },
 {
   id:"onde-aonde", name:"Onde ou aonde", pick:{tag:"onde-aonde"},
-  hook:"Aonde no es un onde más elegante. Parte la palabra en dos: a + onde. ¿Qué suele hacer esa a pequeña delante de un lugar?",
+  hook:"Onde indica dónde está algo; aonde, hacia dónde va. Aonde es a + onde.",
   pairs:[["¿Dónde viven?","Onde eles moram?"],
          ["¿Adónde van?","Aonde vocês vão?"],
          ["¿De dónde eres?","De onde você é?"]],
-  rule:"Onde pregunta em que lugar: quedarse. Va con morar, ficar, estar, trabalhar. Aonde lleva la a de movimiento hacia, así que va con ir, chegar, viajar, levar.",
-  trap:"Fíjate en lo que hace el verbo, no en cómo te suena la frase. Morar nunca se mueve, así que siempre es onde."
+  rule:"Onde pregunta por el lugar donde algo está: va con morar, ficar, estar, trabalhar. Aonde lleva la a de movimiento (hacia), así que va con ir, chegar, viajar, levar.",
+  trap:"Lo decide el verbo: si hay movimiento, aonde; si no, onde. Morar no implica movimiento, así que siempre es onde."
 },
 {
   id:"que-oque", name:"Que, o que, qual, quem", pick:{tag:"que-oque"},
-  hook:"Tres de las cuatro sirven para preguntar por cosas. Lo que decide entre ellas no es el significado, sino qué palabra viene justo después del espacio. Mira eso primero.",
+  hook:"Que, o que, qual y quem sirven para preguntar. La elección depende de la palabra que viene después y de si se pregunta por una persona o por una cosa.",
   pairs:[["¿Qué día llega?","Que dia ela vai chegar?"],
          ["¿Qué pasó?","O que aconteceu?"],
          ["¿Cuál prefieres, el azul o el verde?","Qual você prefere, o azul ou o verde?"]],
-  rule:"Que se pega directamente a un sustantivo: que dia, que horas, que língua. Si no sigue un sustantivo — sino un pronombre, un verbo, o nada — necesitas o que, donde esa o es una partícula de énfasis sin significado propio. Qual/quais elige dentro de un grupo ya nombrado. Quem es solo para personas.",
-  trap:"En el cuaderno se usó quem dos veces cuando la respuesta era una cosa. Si la respuesta no es una persona, quem ya queda descartada."
+  rule:"Que va pegado a un sustantivo: que dia, que horas, que língua. Si después no hay sustantivo (sino un pronombre, un verbo o nada), se usa o que; esa o es una partícula de énfasis sin significado propio. Qual/quais elige dentro de un grupo ya nombrado. Quem es solo para personas.",
+  trap:"En el cuaderno se usó quem dos veces cuando la respuesta era una cosa. Quem es solo para personas."
 },
 {
   id:"porque", name:"Os quatro porquês", pick:{tag:"porque"},
-  hook:"Cuatro formas de escribirlo, y solo dos preguntas deciden cuál toca: ¿esto es la pregunta o la respuesta?, y ¿dónde cae la palabra dentro de la frase?",
+  hook:"Hay cuatro formas: por que, porque, por quê y porquê. La elección depende de si es pregunta o respuesta y de su lugar en la frase.",
   pairs:[["¿Por qué no fuiste?","Por que você não foi?"],
          ["Porque estoy con gripe.","Porque estou com gripe."],
          ["No fuiste, ¿por qué?","Você não foi, por quê?"],
          ["Nadie sabe el porqué.","Ninguém sabe o porquê."]],
   rule:"Por que — pregunta, dos palabras, al inicio o en medio. Porque — respuesta, una sola palabra. Por quê — pregunta, pero justo al final, por eso lleva circunflejo. Porquê — sustantivo, con artículo delante: o porquê, os porquês.",
-  trap:"Un artículo delante delata al sustantivo. Un punto justo después delata al circunflejo."
+  trap:"Con artículo delante es sustantivo: o porquê. Al final de la pregunta, justo antes del signo, lleva circunflejo: por quê."
 },
 {
   id:"contr", name:"Preposição + artigo", pick:{tag:"contr"},
-  hook:"El portugués funde mucho más que el español. El español solo tiene al y del. ¿Cuántas de estas fusiones puedes adivinar antes de mirar?",
+  hook:"El español solo tiene dos contracciones: al y del. El portugués contrae em, de, a, por y para con el artículo.",
   pairs:[["en el / en la","no / na  (em + o, em + a)"],
          ["del / de la","do / da  (de + o, de + a)"],
          ["a las dos","às duas horas  (a + as)"]],
   rule:"em → no, na, nos, nas. de → do, da, dos, das. a → ao, aos, y à, às con acento grave, que es la crase. por → pelo, pela, pelos, pelas. para → pro, pra, pros, pras, solo al hablar.",
-  trap:"La fusión sale sola en cuanto sabes el género del sustantivo, así que el trabajo de verdad es el género. Música es femenino, así que da música, no do."
+  trap:"Para elegir la contracción hay que saber el género del sustantivo en portugués, que no siempre coincide con el español. Música es femenino: da música, no do música."
 },
 {
   id:"estarcom", name:"O que se sente com estar com", pick:{topic:"estarcom"},
-  hook:"El español usa tener para casi todo lo que sientes: tengo hambre, tengo frío, tengo prisa. El portugués de Brasil usa otro verbo. Mira la lista y busca lo que se repite en las quince.",
+  hook:"Lo que en español se dice con tener (hambre, frío, prisa) en Brasil se dice con estar com: estou com fome.",
   pairs:[["hambre","estou com fome"],
          ["sed","estou com sede"],
          ["frío","estou com frio"],
@@ -661,12 +661,12 @@ var LESSONS = [
          ["vergüenza","estou com vergonha"],
          ["celos","estou com ciúmes"],
          ["ganas de bailar","estou com vontade de dançar"]],
-  rule:"estar + com + sustantivo, para todo lo que sientes ahora mismo. El verbo se conjuga y el sustantivo no se mueve: ela está com pressa, nós estamos com sono, eles estão com febre. Ter fome existe, pero suena formal y europeo; en Brasil lo natural es estar com.",
+  rule:"estar + com + sustantivo, para lo que se siente en ese momento. El verbo se conjuga y el sustantivo no cambia: ela está com pressa, nós estamos com sono, eles estão com febre. Ter fome existe, pero suena formal y europeo; en Brasil lo normal es estar com.",
   trap:"El sustantivo va desnudo, sin artículo: estou com fome, nunca estou com a fome. Y saudade y vontade arrastran un de detrás — estou com saudade de você, estou com vontade de dançar."
 },
 {
   id:"estarcom-excecoes", name:"Os três grupos que fogem", pick:{topic:"estarcom"},
-  hook:"Estou com fome, pero estou cansado, y además tenho trinta anos. Tres patrones distintos para cosas que en español empiezan todas por tengo. Mira la lista y busca qué tienen en común las tres primeras.",
+  hook:"Estou com fome, estou cansado y tenho trinta anos: tres estructuras distintas para lo que en español empieza por tengo o estoy.",
   pairs:[["cansado","estou cansado"],
          ["enamorado","estou apaixonado"],
          ["embarazada","estou grávida"],
@@ -678,11 +678,11 @@ var LESSONS = [
          ["tengo treinta años","tenho trinta anos"],
          ["tengo dos hermanos","tenho dois irmãos"]],
   rule:"La frontera es la clase de palabra. Si es un sustantivo, va con com: fome, sono, pressa. Si es un adjetivo, va con estar a secas, sin com: estou cansado, apaixonado, grávida. Unos pocos estados pasajeros van con estar de — de férias, de folga, de ressaca — y la ropa puesta también: estou de vestido.",
-  trap:"Lo que no se siente sino que se posee mantiene ter: tenho fobia, tenho trinta anos, tenho dois irmãos. La edad es siempre ter, nunca ser ni estar. Y hay una que engaña del todo: estar com dor de cotovelo no es un dolor, es sufrir por amor."
+  trap:"Lo que no se siente sino que se tiene mantiene ter: tenho fobia, tenho trinta anos, tenho dois irmãos. La edad va siempre con ter, nunca con ser ni con estar. Estar com dor de cotovelo no es un dolor: significa sufrir por amor."
 },
 {
   id:"serestar", name:"Ser e estar", pick:{topic:"serestar"},
-  hook:"La división es casi la misma que en español, y por eso el único sitio donde no coincide se lleva todos los errores. Mira la tabla y busca la fila que en español dirías con el otro verbo.",
+  hook:"Ser y estar se reparten casi igual que en español. La diferencia principal es la ubicación permanente, que va con ser.",
   pairs:[["origen","ser — Eles são da Colômbia."],
          ["profesión","ser — Eu sou professor."],
          ["material","ser — A mesa é de madeira."],
@@ -697,11 +697,11 @@ var LESSONS = [
          ["ubicación pasajera","estar — Onde está o meu celular?"],
          ["muerto","estar — Meu avô está morto."]],
   rule:"Ser se queda con lo que no cambia: origen, profesión, material, estado civil, días, hora y cómo es alguien siempre. Estar se queda con lo que sí cambia: ánimo, salud, postura, ropa y dónde está algo ahora. Ela é bonita dice cómo es; ela está bonita hoje dice cómo está hoy.",
-  trap:"La ubicación permanente es la que atrapa a los hispanohablantes: una ciudad, una playa o un edificio é en algún sitio, con ser, aunque el español diga está. Ipanema é no Rio. Y morto va con estar, porque la muerte es un cambio de estado y no un rasgo de nacimiento."
+  trap:"Una ciudad, una playa o un edificio é en algún sitio, con ser, aunque el español diga está: Ipanema é no Rio. Morto va con estar, porque la muerte es un cambio de estado."
 },
 {
   id:"paises", name:"Que artigo leva cada país", pick:{topic:"paises"},
-  hook:"Sou da Nicarágua, pero sou de Portugal. La diferencia no está en el país sino en cómo suena su nombre al acabar. Mira la lista y busca la regla antes de leerla.",
+  hook:"El género de un país depende de cómo termina su nombre, y el género decide la contracción: sou da Nicarágua, sou do Brasil.",
   pairs:[["Nicarágua (f)","sou da · moro na"],
          ["França (f)","sou da · moro na"],
          ["Alemanha (f)","sou da · moro na"],
@@ -724,7 +724,7 @@ var LESSONS = [
 },
 {
   id:"prep", name:"As preposições de lugar e tempo", pick:{topic:"prep"},
-  hook:"Casi todas se parecen a las del español, y por eso las que no se parecen pasan desapercibidas. Mira la lista y busca las tres que dirías mal si tradujeras palabra por palabra.",
+  hook:"La mayoría de las preposiciones coinciden con el español. Tres no: segundo, sem y las de posición, que llevan de.",
   pairs:[["hasta","até"],
          ["desde","desde"],
          ["durante","durante"],
@@ -740,12 +740,12 @@ var LESSONS = [
          ["delante de","na frente de"],
          ["dentro de","dentro de"],
          ["enfrente de","em frente a"]],
-  rule:"La mayoría son gemelas del español y no dan trabajo. Las tres que sí: segundo no es el número, quiere decir según — segundo o professor, a prova é fácil. Sem es sin, con m final, no con n. Y las de posición piden un de detrás: embaixo da cadeira, em cima da mesa, ao lado do banco, y ese de se contrae con el artículo.",
+  rule:"La mayoría son iguales al español. Las tres que cambian: segundo significa según, no es el número (segundo o professor, a prova é fácil). Sem es sin, con m final. Y las de posición llevan de detrás, que se contrae con el artículo: embaixo da cadeira, em cima da mesa, ao lado do banco.",
   trap:"Embaixo y em cima nunca van solos delante de un sustantivo: es embaixo da cadeira, no embaixo a cadeira. Y até sirve igual para el espacio y para el tiempo — caminhar até aqui, ficar até domingo."
 },
 {
   id:"prep-de", name:"O de que o espanhol não pede", pick:{topic:"prep"},
-  hook:"El español dice voy en avión y necesito ayuda. El portugués mete un de en los dos sitios. Mira la lista y busca el único caso donde el portugués no lo pone.",
+  hook:"El portugués usa de en casos donde el español usa en o no usa nada: vou de avião, preciso de ajuda.",
   pairs:[["en avión","de avião"],
          ["en autobús","de ônibus"],
          ["en carro","de carro"],
@@ -758,12 +758,12 @@ var LESSONS = [
          ["necesito ayuda","preciso de ajuda"],
          ["me gusta el café","gosto do café"],
          ["acuérdate de mí","lembre de mim"]],
-  rule:"El transporte va con de: de avião, de ônibus, de carro, de trem. La única excepción es cuando no hay vehículo — ahí es a: a pé, a cavalo. Y un grupo de verbos arrastra un de que el español no pide, o que uno se come al hablar: gostar de, precisar de, cuidar de, morrer de, lembrar de, depender de.",
-  trap:"Precisar de es el que más se escapa, porque necesitar en español no lleva nada detrás: preciso de ajuda, nunca preciso ajuda. Y ese de se contrae con el artículo cuando hay uno: cuida das crianças, gosto do café."
+  rule:"El transporte va con de: de avião, de ônibus, de carro, de trem. La excepción es cuando no hay vehículo, que va con a: a pé, a cavalo. Además, varios verbos llevan de: gostar de, precisar de, cuidar de, morrer de, lembrar de, depender de.",
+  trap:"Precisar de es el que más se olvida, porque necesitar no lleva preposición en español: preciso de ajuda, nunca preciso ajuda. Ese de se contrae con el artículo: cuida das crianças, gosto do café."
 },
 {
   id:"fonetica", name:"As consoantes que mudam", pick:{topic:"fonetica"},
-  hook:"Las letras son casi las mismas que en español, pero una docena de ellas suena distinto según dónde caiga. Mira la lista y fíjate en cuántas de esas diferencias no existen en español.",
+  hook:"Las letras son casi las mismas que en español, pero una docena suena distinto según su posición en la palabra.",
   pairs:[["d + i, e","dia, verdade — suena dj"],
          ["t + i, e","tio, tomate — suena tch"],
          ["s entre vocales","Brasil, música — suena z"],
@@ -779,11 +779,11 @@ var LESSONS = [
          ["e final átona","leite, verde — suena i"],
          ["o final átono","livro, gato — suena u"]],
   rule:"Casi todo el bloque se resume en tres movimientos: la d y la t se ablandan delante de i o de e final, la s se sonoriza entre vocales, y las vocales átonas del final se cierran — la e se vuelve i y la o se vuelve u. Por eso leite suena leitchi y livro suena livru.",
-  trap:"La b y la v nunca se confunden, al contrario que en español: beber y viver empiezan distinto y hay que oírlo. Y la l final es la que más cuesta: Brasil no acaba en l sino en u."
+  trap:"La b y la v se pronuncian distinto, al contrario que en español: beber y viver empiezan con sonidos diferentes. La l final suena como u: Brasil se pronuncia Brasiu."
 },
 {
   id:"fonetica-x", name:"O x e as vogais nasais", pick:{topic:"fonetica"},
-  hook:"La x es la letra más tramposa del portugués: tiene cuatro sonidos distintos y no hay regla que los ordene. Mira los cuatro ejemplos y di cuál de ellos suena como en español.",
+  hook:"La x tiene cuatro sonidos y ninguna regla los ordena. Las vocales nasales se marcan con til, o con m y n al final de sílaba.",
   pairs:[["x como ch","peixe, xícara, caixa"],
          ["x como cs","táxi, fixo"],
          ["x como s","máximo, próximo"],
@@ -792,12 +792,12 @@ var LESSONS = [
          ["ãe","mãe, pães"],
          ["õe","põe, limões"],
          ["m, n al final","bom, bem, sim, um"]],
-  rule:"Las cuatro x hay que aprenderlas palabra por palabra; la más frecuente con diferencia es la de peixe. Las vocales nasales son otra cosa: el til las nasaliza, y la m y la n al final de sílaba hacen lo mismo sin til — bom y sim se dicen por la nariz, y esa m final no se pronuncia como m.",
-  trap:"La única x que coincide con el español es la de táxi. Y não no rima con nao: la vocal sale nasal, que es el sonido que el español no tiene y el que más delata a un hispanohablante."
+  rule:"Las cuatro x se aprenden palabra por palabra; la más frecuente es la de peixe. Las vocales nasales son otra cosa: el til las nasaliza, y la m y la n al final de sílaba hacen lo mismo sin til. Bom y sim se dicen por la nariz, y esa m final no se pronuncia como m.",
+  trap:"Solo la x de táxi suena como en español. Não no se pronuncia como nao: la vocal es nasal, un sonido que el español no tiene."
 },
 {
   id:"nosagente", name:"Nós, a gente, agente", pick:{topic:"nosagente"},
-  hook:"A gente quiere decir nosotros, pero el verbo que lleva detrás no es el de nosotros. Mira las cuatro primeras filas y busca de quién es la forma que le toca.",
+  hook:"A gente significa nosotros, pero el verbo va en la forma de ele/ela: a gente vai, a gente gosta.",
   pairs:[["nosotros vamos","nós vamos · a gente vai"],
          ["nosotros gustamos","nós gostamos · a gente gosta"],
          ["nosotros somos","nós somos · a gente é"],
@@ -806,20 +806,20 @@ var LESSONS = [
          ["El agente no cumplió su misión.","O agente não completou sua missão."],
          ["Hay demasiada gente aquí.","Há gente demais aqui."]],
   rule:"A gente quiere decir nós pero lleva el verbo en la forma de ele/ela: a gente vai, a gente gosta, a gente é. Es solo para hablar informal. Nós lleva la primera persona del plural — nós vamos, nós gostamos — y vale igual en formal y en informal. Agente, todo junto, es un sustantivo: quien ejerce una función, como agente de saúde, de viagem o de trânsito. Y há gente es el verbo haver: hay gente.",
-  trap:"El resbalón fácil es conjugar a gente como si fuera nós: «a gente vamos». Lleva siempre la forma de ele/ela, aunque signifique nosotros. El otro es escribir a gente separado donde hacía falta el sustantivo agente, o el verbo há."
+  trap:"El error típico es conjugar a gente como nós: «a gente vamos». Lleva siempre la forma de ele/ela. El otro es escribir a gente donde corresponde el sustantivo agente o el verbo há."
 },
 {
   id:"posse", name:"O possessivo segue a coisa", pick:{tag:"posse"},
-  hook:"En español, sus cosas, sus problemas y sus actividades llevan todas la misma palabra. En portugués las tres son distintas. Entonces, ¿con qué concuerda el posesivo: con quien posee, o con lo poseído?",
+  hook:"En portugués el posesivo concuerda con la cosa poseída, no con el dueño: suas coisas, seus problemas, nossas atividades.",
   pairs:[["tus cosas","suas coisas"],
          ["tus problemas","seus problemas"],
          ["nuestras actividades","nossas atividades"]],
   rule:"El posesivo concuerda en género y número con la cosa poseída, nunca con el dueño: meu livro, minha casa, meus livros, minhas coisas. Lo mismo con seu, sua, seus, suas y con nosso, nossa, nossos, nossas. Para la tercera persona el brasileño prefiere dele, dela, deles y delas, porque seu y sua sirven para demasiadas personas a la vez y dejan la frase ambigua.",
-  trap:"No caderno: «seus coisas», «nossos atividades», «minha costas». Las tres veces el posesivo siguió al dueño en lugar de a la cosa — que es justo lo que hace el español. Y dos trampas sueltas: problemas es masculino aunque acabe en -as, y costas va en plural en portugués aunque la espalda sea singular en español."
+  trap:"En el cuaderno: «seus coisas», «nossos atividades», «minha costas». En los tres casos el posesivo concordó con el dueño en lugar de con la cosa, como en español. Además: problemas es masculino aunque acabe en -as, y costas va en plural aunque la espalda sea singular en español."
 },
 {
   id:"antonimos", name:"Os pares da aula", pick:{topic:"antonimos"},
-  hook:"La lógica de un antónimo es la misma en los dos idiomas; el trabajo está en la palabra. Mira la lista y busca las seis que no habrías adivinado desde el español.",
+  hook:"Pares de contrarios. La mayoría se parecen al español; seis no: careca, cabeludo, lotado, magro, cedo y sujar.",
   pairs:[["alto — bajo","alto — baixo"],
          ["gordo — flaco","gordo — magro"],
          ["calvo — peludo","careca — cabeludo"],
@@ -832,12 +832,12 @@ var LESSONS = [
          ["paz — guerra","paz — guerra"],
          ["caro — barato","caro — barato"],
          ["temprano — tarde","cedo — tarde"]],
-  rule:"La mitad de la lista se adivina sola porque la palabra es casi la misma. Las que no: careca es calvo y cabeludo es peludo, lotado es lleno, magro es flaco, cedo es temprano y sujar es ensuciar. Esas seis hay que aprenderlas, no deducirlas.",
-  trap:"Bravo es el falso amigo de la lista: en portugués no quiere decir valiente sino furioso, y por eso su contrario es manso — um cachorro bravo es un perro que muerde. Y lotado se oye todo el tiempo para un autobús o un bar llenos hasta arriba."
+  rule:"La mitad de la lista se parece al español. Las que no: careca es calvo y cabeludo es peludo, lotado es lleno, magro es flaco, cedo es temprano y sujar es ensuciar. Esas seis se aprenden de memoria.",
+  trap:"Bravo es un falso amigo: en portugués significa furioso, no valiente, y su contrario es manso. Um cachorro bravo es un perro que muerde. Lotado se usa para un autobús o un bar llenos."
 },
 {
   id:"expressoes", name:"O que dizer na aula", pick:{topic:"expressoes"},
-  hook:"Pois não empieza por não y significa que sí. Mira la lista y busca las otras dos donde el español usa una sola palabra y el portugués reparte en dos.",
+  hook:"Expresiones de clase y de cortesía. Pois não empieza con não pero significa sí.",
   pairs:[["Claro, dígame.","Pois não!"],
          ["Con permiso, para pasar.","Com licença."],
          ["Perdón, por algo ya hecho.","Desculpe."],
@@ -856,7 +856,7 @@ var LESSONS = [
 },
 {
   id:"expressoes-dias", name:"Os dias da semana", pick:{topic:"expressoes"},
-  hook:"El lunes en portugués es el segundo día, no el primero. Mira la lista y descubre en qué día empieza la semana para que eso cuadre.",
+  hook:"La semana empieza en domingo, por eso el lunes es segunda-feira.",
   pairs:[["domingo","domingo"],
          ["lunes","segunda-feira"],
          ["martes","terça-feira"],
@@ -870,12 +870,12 @@ var LESSONS = [
          ["mañana","amanhã"],
          ["pasado mañana","depois de amanhã"],
          ["el fin de semana","o fim de semana"]],
-  rule:"La semana empieza en domingo, así que el lunes queda segundo y de ahí salen todos, corridos un número respecto a lo que esperarías. Solo domingo y sábado tienen nombre propio. Al hablar se cae el feira: vejo você na segunda, a prova é na sexta.",
-  trap:"El martes es terça-feira, con terça y no terceira — la única de la serie que cambia de forma, la misma rareza que sale en los ordinales. Y los días van en minúscula, aunque el español también lo haga y se olvide igual."
+  rule:"La semana empieza en domingo, así que el lunes es el segundo día y los demás siguen en orden: segunda, terça, quarta, quinta, sexta. Solo domingo y sábado tienen nombre propio. Al hablar se omite feira: vejo você na segunda, a prova é na sexta.",
+  trap:"El martes es terça-feira, con terça y no terceira: es el único día que cambia de forma respecto al ordinal. Los días se escriben en minúscula, igual que en español."
 },
 {
   id:"gostar", name:"Quem gosta é o sujeito", pick:{topic:"gostar"},
-  hook:"En español manda la cosa: me gusta el café, me gustan los carros, y el verbo se mueve con ella. En portugués manda otra persona. Mira la tabla y di quién es.",
+  hook:"En español el verbo concuerda con lo que gusta: me gusta, me gustan. En portugués concuerda con la persona: eu gosto, nós gostamos.",
   pairs:[["yo","eu gosto"],
          ["você, ele, ela","gosta"],
          ["nós","nós gostamos"],
@@ -884,12 +884,12 @@ var LESSONS = [
          ["Me gustan los carros.","Eu gosto dos carros."],
          ["A ellos les gusta el fútbol.","Eles gostam do futebol."],
          ["No me gusta bailar.","Eu não gosto de dançar."]],
-  rule:"En español el sujeto es la cosa que gusta, y por eso gusta y gustan cambian con ella. En portugués el sujeto eres tú: gosto, gosta, gostamos, gostam siguen a la persona, y la cosa ya no toca el verbo. Por eso eu gosto do café y eu gosto dos carros llevan exactamente la misma forma.",
-  trap:"Gostar nunca va solo: siempre arrastra un de, y ese de se funde con el artículo — do, da, dos, das, dele. Delante de un infinitivo también: gosto de dançar. Esa de, el eu gosta del cuaderno y la escala de adoro a odeio tienen cada una su propia aula en Falhas."
+  rule:"En español el sujeto es la cosa que gusta, y por eso gusta y gustan cambian con ella. En portugués el sujeto es la persona: gosto, gosta, gostamos, gostam cambian con quien siente el gusto, y la cosa no afecta al verbo. Por eso eu gosto do café y eu gosto dos carros llevan la misma forma.",
+  trap:"Gostar siempre lleva de, que se contrae con el artículo: do, da, dos, das, dele. Delante de un infinitivo también: gosto de dançar. El de, el error eu gosta y la escala de adoro a odeio tienen cada uno su propia lección en Falhas."
 },
 {
   id:"interrog", name:"As palavras de pergunta", pick:{topic:"interrog"},
-  hook:"Casi todas tienen gemela en español, y por eso las tres que no la tienen se cuelan sin que te des cuenta. Mira la lista y busca la que el español no sabe decir con una sola palabra.",
+  hook:"Casi todas las palabras interrogativas tienen equivalente en español. Cadê no lo tiene: significa ¿dónde está?",
   pairs:[["¿qué? + sustantivo","que — Que horas são?"],
          ["¿qué? a solas","o que — O que aconteceu?"],
          ["¿cuál? ¿cuáles?","qual, quais — Qual é o seu nome?"],
@@ -903,11 +903,11 @@ var LESSONS = [
          ["¿cuánto? ¿cuántas?","quanto, quantas — Quantas pessoas moram aqui?"],
          ["¿por qué?","por que — Por que ela não foi?"]],
   rule:"Cadê es la que el español no tiene: es un ¿dónde está? con el verbo ya dentro, y solo sirve para preguntar por algo que falta — cadê o papel, cadê você. Aonde es a + onde, con la a de movimiento hacia, así que va con ir, chegar, viajar. Y quanto concuerda con lo que cuenta: quanto custa, quantas pessoas.",
-  trap:"Que y o que se reparten el ¿qué? del español: que se pega a un sustantivo — que horas, que dia, que língua — y o que va solo. Los cuatro porquês se escriben distinto según dónde caigan, y onde y aonde dependen del verbo: las dos cosas tienen su propia aula en Falhas."
+  trap:"Que y o que se reparten el ¿qué? del español: que va pegado a un sustantivo (que horas, que dia, que língua) y o que va solo. Los cuatro porquês y la diferencia entre onde y aonde tienen su propia lección en Falhas."
 },
 {
   id:"artigos", name:"A tabela das contrações", pick:{topic:"artigos"},
-  hook:"El español solo funde dos: del y al. El portugués funde cuatro preposiciones con los cuatro artículos, y ninguna de esas 16 fusiones es opcional. Mira la tabla y cuenta cuántas ya sabías.",
+  hook:"El español solo contrae del y al. El portugués contrae cuatro preposiciones con los cuatro artículos, y ninguna de esas 16 contracciones es opcional.",
   pairs:[["de + o","do"],["de + a","da"],["de + os","dos"],["de + as","das"],
          ["em + o","no"],["em + a","na"],["em + os","nos"],["em + as","nas"],
          ["a + o","ao"],["a + a","à"],["a + os","aos"],["a + as","às"],
@@ -918,7 +918,7 @@ var LESSONS = [
 },
 {
   id:"artigos-crase", name:"A crase", pick:{topic:"artigos"},
-  hook:"La crase asusta más de lo que debería, porque es una sola cosa repetida. Mira estos pares y descubre qué dos letras se están juntando cada vez.",
+  hook:"La crase es la contracción de la preposición a con el artículo a: a + a = à.",
   pairs:[["a + a","à"],
          ["a + as","às"],
          ["Voy al cine.","Vou ao cinema."],
@@ -932,7 +932,7 @@ var LESSONS = [
 },
 {
   id:"contrdem", name:"Neste, naquele, disso, numa", pick:{topic:"contrdem"},
-  hook:"Las mismas preposiciones que se funden con el artículo también se funden con este, esse, aquele, isso y con um. Recorre la tabla y fíjate en qué letra pierde cada preposición.",
+  hook:"Em, de y a también se contraen con los demostrativos (este, esse, aquele, isso), y em con el artículo um.",
   pairs:[["em + este, esta","neste, nesta"],
          ["em + esse, essa","nesse, nessa"],
          ["em + aquele, aquela","naquele, naquela"],
@@ -946,11 +946,11 @@ var LESSONS = [
          ["Vivo en esta casa.","Eu moro nesta casa."],
          ["No hablo de eso.","Eu não falo disso."]],
   rule:"Em se vuelve n y de se vuelve d, pegadas al demostrativo: nesta, daquele, disso. A se funde solo con aquele y sus formas, y lleva crase: àquele, àquela. Con el artículo indefinido, em da num y numa, que es lo normal al hablar; em um y em uma también son correctos.",
-  trap:"El género lo pone el sustantivo portugués, no el español: gostei desse filme, aunque película sea femenino. Y este tema no viene en el material de clase: practícalo, pero no cuenta para la prova."
+  trap:"El género lo pone el sustantivo portugués, no el español: gostei desse filme, aunque película sea femenino. Este tema no está en el material de clase y no cuenta para la prova."
 },
 {
   id:"possessivos", name:"Meu, minha, nosso, nossa", pick:{topic:"possessivos"},
-  hook:"Esta parte funciona casi igual que en español, con una excepción que se oye todo el tiempo en Brasil y que en español suena imposible. Mira los ejemplos y fíjate en lo que aparece delante del posesivo.",
+  hook:"Los posesivos funcionan casi igual que en español. La diferencia: en Brasil suelen llevar artículo delante, a minha família.",
   pairs:[["yo","meu · minha · meus · minhas"],
          ["você, ele, ela","seu · sua · seus · suas"],
          ["nós","nosso · nossa · nossos · nossas"],
@@ -961,11 +961,11 @@ var LESSONS = [
          ["nuestras actividades","nossas atividades"],
          ["mi familia (hablando)","a minha família"]],
   rule:"El posesivo concuerda con la cosa poseída, no con el dueño, igual que en español: minha família, meus livros, nossas atividades. Lo que el español nunca hace es ponerle artículo delante, y el portugués hablado casi siempre lo pone: a minha família, o meu carro, os nossos horários.",
-  trap:"Seu no quiere decir tu a secas. Vale para você, ele, ela, eles y elas — cinco dueños para una sola palabra — y por eso el brasileño lo esquiva casi siempre. De eso va la segunda parte."
+  trap:"Seu no equivale solo a tu: vale para você, ele, ela, eles y elas, y por eso en Brasil se evita casi siempre. La lección siguiente trata la alternativa: dele, dela, deles, delas."
 },
 {
   id:"possessivos-dele", name:"Dele, dela e o problema do seu", pick:{topic:"possessivos"},
-  hook:"A casa dele es la casa de él, aunque casa sea femenino. Mira la lista y descubre con qué concuerda dele, porque no es con lo que el español te tiene acostumbrado.",
+  hook:"Dele, dela, deles y delas concuerdan con el dueño, no con la cosa: a casa dele.",
   pairs:[["de él","dele"],
          ["de ella","dela"],
          ["de ellos","deles"],
@@ -975,23 +975,23 @@ var LESSONS = [
          ["la casa de ellos","a casa deles"],
          ["su supervisor, el de João","o supervisor dele"]],
   rule:"Dele es de + ele, y ahí está todo: concuerda con el dueño, no con la cosa. Van siempre detrás del sustantivo — o carro dela, a casa deles — y resuelven la ambigüedad que seu arrastra. En Brasil se prefieren tanto que seu queda casi solo para você.",
-  trap:"El español hace justo lo contrario con su, que concuerda con la cosa: sus casas. Por eso a casa dele suena raro al principio — casa es femenino y dele es masculino, y aun así es correcto, porque el masculino lo pone él."
+  trap:"El español hace lo contrario con su, que concuerda con la cosa: sus casas. En a casa dele, casa es femenino y dele masculino, y es correcto porque el dueño es él."
 },
 {
   id:"alfabeto", name:"As 26 letras", pick:{topic:"alfabeto"},
-  hook:"Tarde o temprano te toca deletrear tu nombre o tu correo en portugués. Cinco letras no se parecen a nada del español y el resto sigue un patrón. Mira la lista y busca las cinco.",
+  hook:"El alfabeto tiene 26 letras. Cinco tienen nombres que no se parecen al español: agá, cá, dáblio, xis e ípsilon.",
   pairs:[["A","á"],["B","bê"],["C","cê"],["D","dê"],["E","é"],
          ["F","éfe"],["G","gê"],["H","agá"],["I","i"],["J","jóta"],
          ["K","cá"],["L","éle"],["M","ême"],["N","êne"],["O","ó"],
          ["P","pê"],["Q","quê"],["R","érre"],["S","ésse"],["T","tê"],
          ["U","u"],["V","vê"],["W","dáblio"],["X","xis"],["Y","ípsilon"],
          ["Z","zê"]],
-  rule:"Casi todas las consonantes se leen con una ê detrás: bê, cê, dê, gê, pê, tê, vê, zê. Unas pocas la llevan delante: éfe, éle, ême, êne, érre, ésse. Las vocales se leen á, é, i, ó, u. El verbo es soletrar, y la pregunta que vas a usar es Como se soletra?",
-  trap:"Las cinco que hay que memorizar porque no se parecen a nada del español: H es agá, K es cá, W es dáblio, X es xis y Y es ípsilon. Esas tres últimas volvieron al alfabeto en 2009, y por eso ahora son 26 letras y no 23."
+  rule:"Casi todas las consonantes se leen con una ê detrás: bê, cê, dê, gê, pê, tê, vê, zê. Unas pocas la llevan delante: éfe, éle, ême, êne, érre, ésse. Las vocales se leen á, é, i, ó, u. Deletrear es soletrar, y la pregunta es Como se soletra?",
+  trap:"Las cinco con nombre propio: H es agá, K es cá, W es dáblio, X es xis y Y es ípsilon. K, W y Y volvieron al alfabeto en 2009; por eso ahora son 26 letras y no 23."
 },
 {
   id:"alfabeto-sinais", name:"O que não é letra", pick:{topic:"alfabeto"},
-  hook:"El ç, el til y los acentos aparecen por todas partes, pero ninguno es una letra del alfabeto. Uno de ellos no marca la fuerza de la palabra sino que cambia el sonido de la vocal. Mira la lista y di cuál.",
+  hook:"La cedilla, el til y los acentos son signos sobre las letras, no letras del alfabeto.",
   pairs:[["ç","cedilha — criança, açúcar"],
          ["~","til — mãe, pão, irmãs"],
          ["´","acento agudo — café, até"],
@@ -999,14 +999,14 @@ var LESSONS = [
          ["`","acento grave — à, às"],
          ["ü","trema — já não se usa"]],
   rule:"Ninguno entra en el alfabeto: son marcas sobre las letras. La cedilha solo va debajo de la c y solo delante de a, o, u, y suena como la s del español. El til nasaliza la vocal en vez de marcar la fuerza. El agudo y el circunflejo sí marcan la fuerza, y además abren o cierran la vocal: avô es abuelo y avó es abuela.",
-  trap:"El acento grave no marca fuerza ninguna: solo señala la crase, la fusión de a con a. Y el trema desapareció con la reforma de 2009 — cinquenta y linguiça ya no lo llevan, aunque lo veas en textos viejos."
+  trap:"El acento grave no marca la sílaba fuerte: solo señala la crase, la contracción de a con a. El trema desapareció con la reforma de 2009: cinquenta y linguiça ya no lo llevan, aunque aparezca en textos antiguos."
 },
 /* Os números is the one assunto that needs more than one aula: you cannot
    learn to count from three example pairs. Four parts, in order — the first
    opens inside the assunto, the rest hang under Continuação. */
 {
   id:"numeros", name:"Do zero ao dez", pick:{topic:"numeros"},
-  hook:"Siete, nueve, diez, ocho: en español los cuatro llevan un diptongo. Mira cómo quedan en portugués y fíjate en qué le pasa a ese diptongo cada vez.",
+  hook:"Los números del 0 al 10. Varios pierden el diptongo del español: sete, nove, dez.",
   pairs:[["0","zero"],
          ["1","um / uma"],
          ["2","dois / duas"],
@@ -1018,12 +1018,12 @@ var LESSONS = [
          ["8","oito"],
          ["9","nove"],
          ["10","dez"]],
-  rule:"El diptongo del español se deshace: siete es sete, nueve es nove, diez es dez. Y el ch de ocho se vuelve it: oito. Los demás ya te los sabes. Solo el 1 y el 2 cambian de género — um/uma, dois/duas — y concuerdan con lo que cuentan: uma casa, duas casas. Del 3 en adelante el número ya no se mueve nunca.",
+  rule:"El diptongo del español desaparece: siete es sete, nueve es nove, diez es dez. El ch de ocho se vuelve it: oito. Los demás se parecen al español. Solo el 1 y el 2 cambian de género (um/uma, dois/duas) y concuerdan con lo que cuentan: uma casa, duas casas. Del 3 en adelante el número no cambia.",
   trap:"Três lleva acento circunflejo, no agudo. Y al dictar un teléfono en Brasil el 6 casi nunca se dice seis: se dice meia, de meia dúzia, para que no se confunda con três al oírlo."
 },
 {
   id:"numeros-dezenas", name:"Do onze ao cem", pick:{topic:"numeros"},
-  hook:"Del 11 al 15 hay que aprendérselos de memoria, pero del 16 al 19 no: los cuatro se arman solos con una misma receta. Mira dezesseis, dezessete, dezoito y dezenove, y descubre cuál es.",
+  hook:"Del 11 al 15 los números tienen forma propia; del 16 al 19 se forman con dez más la unidad.",
   pairs:[["11","onze"],
          ["12","doze"],
          ["13","treze"],
@@ -1044,11 +1044,11 @@ var LESSONS = [
          ["90","noventa"],
          ["100","cem"]],
   rule:"Del 11 al 15 son propios: onze, doze, treze, catorze, quinze. Del 16 al 19 se arman con dez más la unidad, pegado todo: dezesseis, dezessete, dezoito, dezenove. Las decenas van vinte, trinta, quarenta, cinquenta, sessenta, setenta, oitenta, noventa. Y de 21 en adelante se junta la decena, una e y la unidad: vinte e um, trinta e dois, noventa e nove.",
-  trap:"Quarenta se escribe con qu, no con cu como en español, y cinquenta igual. Sessenta va con doble s. Ojo también con dezesseis: así es en Brasil; dezasseis es de Portugal y no es la forma del curso."
+  trap:"Quarenta y cinquenta se escriben con qu, no con cu como en español. Sessenta va con doble s. Dezesseis es la forma de Brasil; dezasseis es la de Portugal."
 },
 {
   id:"numeros-centenas", name:"Cem, mil e o e", pick:{topic:"numeros"},
-  hook:"En español dices ciento veintitrés de corrido, sin nada en medio. El portugués mete algo entre cada parte del número, y lo mete siempre. Mira el 101 y el 123 y verás qué es.",
+  hook:"En portugués las partes de un número se unen siempre con e: cento e vinte e três.",
   pairs:[["100","cem"],
          ["101","cento e um"],
          ["123","cento e vinte e três"],
@@ -1058,11 +1058,11 @@ var LESSONS = [
          ["900","novecentos / novecentas"],
          ["1000","mil"]],
   rule:"Cem va solo; en cuanto lo acompaña algo se vuelve cento: cento e um, cento e vinte e três. Esa e entre las partes es obligatoria. Las centenas concuerdan en género igual que dois y duas: duzentos reais, pero duzentas pessoas. Mil no lleva nada delante — se dice mil, nunca um mil. Más arriba sí vuelve: um milhão.",
-  trap:"Quinhentos para 500 no se parece a nada del español, y es el que más se escapa. Duzentos tampoco sale de dos: no es doscentos. Y el desliz de siempre es comerse la e, cento vinte e três en lugar de cento e vinte e três."
+  trap:"Quinhentos (500) no se parece al español. Duzentos tampoco: no es doscentos. El error más común es omitir la e: cento vinte e três en lugar de cento e vinte e três."
 },
 {
   id:"numeros-ordinais", name:"Primeiro, segundo, terceiro", pick:{topic:"numeros"},
-  hook:"Segunda-feira, terça-feira, quarta-feira: los días de la semana en portugués son ordinales disfrazados. Mira la lista y busca el único que no encaja con el día que le tocaría.",
+  hook:"Los ordinales concuerdan en género y número. Los días de la semana se forman con ellos.",
   pairs:[["1º","primeiro / primeira"],
          ["2º","segundo / segunda"],
          ["3º","terceiro / terceira"],
@@ -1078,7 +1078,7 @@ var LESSONS = [
 },
 {
   id:"presente", name:"As quatro pessoas do presente", pick:{topic:"presente"},
-  hook:"El español conjuga para seis personas. Esta clase usa cuatro. Mira la columna de la derecha y cuenta cuántas formas distintas tiene de verdad el verbo falar.",
+  hook:"El presente se conjuga en cuatro formas, no seis: você, ele y ela comparten una, y vocês, eles y elas comparten otra.",
   pairs:[["Yo hablo portugués.","Eu falo português."],
          ["Usted habla muy rápido.","Você fala muito rápido."],
          ["Nosotros hablamos en clase.","Nós falamos na aula."],
@@ -1096,7 +1096,7 @@ var LESSONS = [
 },
 {
   id:"presente-irregulares", name:"Os irregulares que a aula pede", pick:{topic:"presente"},
-  hook:"Estos doce no siguen el patrón, y son justo los que más se usan. Recorre la columna portuguesa buscando la casilla de eu: en casi todos aparece una letra que las otras tres no tienen.",
+  hook:"Doce verbos irregulares en presente. En casi todos la forma de eu es la que cambia.",
   pairs:[["ser","sou / é / somos / são"],
          ["estar","estou / está / estamos / estão"],
          ["tener","tenho / tem / temos / têm"],
@@ -1109,12 +1109,12 @@ var LESSONS = [
          ["poder","posso / pode / podemos / podem"],
          ["traer","trago / traz / trazemos / trazem"],
          ["hacer","faço / faz / fazemos / fazem"]],
-  rule:"La casilla de eu es la que se desvía: tenho, venho, ponho, vejo, digo, faço, posso, trago. Las otras tres suelen ser regulares a partir de ahí. Ser, estar e ir no se parecen a nada: hay que saberlas de memoria.",
-  trap:"Tem es uno y têm son varios; vem es uno y vêm son varios. Al hablar suenan casi igual y solo el acento circunflejo los separa por escrito. Y dá con acento es el verbo dar, mientras que da sin acento es de + a."
+  rule:"La forma de eu es la que se desvía: tenho, venho, ponho, vejo, digo, faço, posso, trago. Las otras tres suelen ser regulares a partir de ahí. Ser, estar e ir son irregulares en todas las formas.",
+  trap:"Tem es singular y têm es plural; vem es singular y vêm es plural. Al hablar suenan casi igual, y por escrito solo los separa el circunflejo. Dá con acento es el verbo dar; da sin acento es de + a."
 },
 {
   id:"irregulares-apostila", name:"Os irregulares da apostila", pick:{topic:"presente"},
-  hook:"La hoja del pretérito perfeito dicta más irregulares que los de clase. Unos se desvían en el presente y tienen un pasado regular; otros copian a pôr letra por letra. Después del punto va la casilla de eu en pasado: ¿en cuántas filas podrías haberla adivinado?",
+  hook:"Los irregulares de la hoja del pretérito perfeito. Unos cambian en el presente y tienen el pasado regular; otros se conjugan como pôr.",
   pairs:[["odiar","odeio / odeia / odiamos / odeiam · odiei"],
          ["pasear","passeio / passeia / passeamos / passeiam · passeei"],
          ["ansiar, anhelar","anseio / anseia / ansiamos / anseiam · ansiei"],
@@ -1129,23 +1129,23 @@ var LESSONS = [
          ["anteponer","anteponho / antepõe / antepomos / antepõem · antepus"],
          ["exponer","exponho / expõe / expomos / expõem · expus"]],
   rule:"Odiar, ansiar y passear meten ei donde cae el acento del radical; agredir cierra la e en i; rir se queda corto. Todos hacen el pasado con las terminaciones de siempre. Caber cambia de radical en los dos tiempos: caibo y coube. Y la familia de pôr (compor, dispor, supor, impor, propor, antepor, expor) se conjuga igual que pôr, con el prefijo delante.",
-  trap:"Passear hace passeei en el pasado, con dos e seguidas: no es un error de tipeo. Y la familia de pôr no lleva acento en el infinitivo: compor, no compôr. Solo pôr lo lleva."
+  trap:"Passear hace passeei en el pasado, con dos e seguidas. La familia de pôr no lleva acento en el infinitivo: compor, no compôr. Solo pôr lo lleva."
 },
 {
   id:"preterito", name:"A ação que já terminou", pick:{topic:"preterito"},
-  hook:"Pretérito quiere decir pasado, pero ¿por qué perfeito? Existe el verbo perfazer: completar, concluir, llegar a su totalidad. Compara eu estudei con eu estudava. ¿Cuál de los dos suena acabado?",
+  hook:"El pretérito perfeito expresa una acción terminada en el pasado. Perfeito viene de perfazer: completar, concluir.",
   pairs:[["Compré esta blusa la semana pasada.","Eu comprei esta blusa na semana passada."],
          ["Ellos te esperaron dos horas.","Eles esperaram por você durante duas horas."],
          ["¿Pediste un perro caliente?","Você pediu um cachorro-quente?"],
          ["amar","amei / amou / amamos / amaram"],
          ["comer","comi / comeu / comemos / comeram"],
          ["abrir","abri / abriu / abrimos / abriram"]],
-  rule:"El radical se queda quieto y la terminación cambia. En -ar: -ei, -ou, -amos, -aram. En -er: -i, -eu, -emos, -eram. En -ir: -i, -iu, -imos, -iram. Fíjate en que la casilla de eu termina en -ei solo en los verbos en -ar; en los otros dos es una -i sola.",
+  rule:"El radical no cambia y la terminación sí. En -ar: -ei, -ou, -amos, -aram. En -er: -i, -eu, -emos, -eram. En -ir: -i, -iu, -imos, -iram. La forma de eu termina en -ei solo en los verbos en -ar; en -er y en -ir es una -i.",
   trap:"La casilla de nós no cambia del presente al pasado: nós falamos, nós comemos y nós abrimos sirven para los dos. Nada en el verbo lo aclara, así que lo fija el resto de la frase: hoje nós falamos contra ontem nós falamos."
 },
 {
   id:"preterito-irregulares", name:"Os irregulares do passado", pick:{topic:"preterito"},
-  hook:"Estos cambian de radical entero al pasar al pasado: fazer se vuelve fiz, trazer se vuelve trouxe. Busca en la tabla las dos filas que comparten exactamente las mismas cuatro formas.",
+  hook:"Estos verbos cambian de raíz en el pasado: fazer da fiz, trazer da trouxe. Ser e ir tienen las mismas formas.",
   pairs:[["estar","estive / esteve / estivemos / estiveram"],
          ["tener","tive / teve / tivemos / tiveram"],
          ["hacer","fiz / fez / fizemos / fizeram"],
@@ -1160,11 +1160,11 @@ var LESSONS = [
          ["poner","pus / pôs / pusemos / puseram"],
          ["ser y ir","fui / foi / fomos / foram"]],
   rule:"Casi todos cargan un radical nuevo que se repite en las cuatro casillas: estiv-, tiv-, fiz-, diss-, pud-, quis-, soub-, troux-, pus-. Dizer, querer, saber y trazer además dejan la casilla de eu y la de ele idénticas: disse y disse, quis y quis.",
-  trap:"Ser e ir comparten las cuatro formas: fui, foi, fomos, foram. Eu fui ao banco es ir, y eu fui professor es ser. Solo lo que viene detrás lo decide: un lugar pide ir, una cualidad pide ser."
+  trap:"Ser e ir comparten las cuatro formas: fui, foi, fomos, foram. Eu fui ao banco es ir, y eu fui professor es ser. Lo decide lo que viene después: un lugar indica ir, una cualidad indica ser."
 },
 {
   id:"participio", name:"Falado, comido, partido", pick:{topic:"participio"},
-  hook:"El participio español acaba en -ado o en -ido. El portugués usa casi las mismas terminaciones, pero reparte los verbos distinto. Mira cuántas filas terminan en -ado y cuántas en -ido.",
+  hook:"El participio se forma con -ado en los verbos en -ar y con -ido en los verbos en -er e -ir.",
   pairs:[["hablar","falar / falado"],
          ["comprar","comprar / comprado"],
          ["trabajar","trabalhar / trabalhado"],
@@ -1180,7 +1180,7 @@ var LESSONS = [
 },
 {
   id:"participio-irregulares", name:"Os particípios curtos", pick:{topic:"participio"},
-  hook:"Estos verbos no hacen -ado ni -ido: acortan el participio, casi igual que en español. Busca la fila que se parece a su gerundio.",
+  hook:"Algunos verbos tienen participio corto, casi igual que en español: aberto, escrito, feito, visto.",
   pairs:[["abrir","abrir / aberto"],
          ["cubrir","cobrir / coberto"],
          ["escribir","escrever / escrito"],
@@ -1196,7 +1196,7 @@ var LESSONS = [
 },
 {
   id:"continuo", name:"Estar mais o gerúndio", pick:{topic:"continuo"},
-  hook:"El español también dice estoy comiendo, así que la estructura ya la tienes. Mira la columna portuguesa: ¿qué letra pierde el infinitivo, y qué se le pega en su lugar?",
+  hook:"El presente contínuo se forma igual que en español, con estar más gerundio: eu estou comendo.",
   pairs:[["Estoy componiendo una canción.","Eu estou compondo uma música."],
          ["¿Dónde estás viviendo?","Onde você está morando?"],
          ["¿Qué está haciendo ella?","O que ela está fazendo?"],
@@ -1207,11 +1207,11 @@ var LESSONS = [
          ["poner","pondo"],
          ["ir","indo"]],
   rule:"Presente de estar más el verbo principal sin su -r final más -ndo. Vale igual para las cuatro terminaciones: amar da amando, vender da vendendo, partir da partindo, compor da compondo. Los dos cortos caen en lo mismo: pôr da pondo, ir da indo.",
-  trap:"Estar tiene que concordar con el sujeto, y el gerundio no cambia nunca: eu estou falando, nós estamos falando, eles estão falando. Es la mitad que se olvida, porque en español la carga la misma palabra."
+  trap:"Estar concuerda con el sujeto y el gerundio no cambia: eu estou falando, nós estamos falando, eles estão falando."
 },
 {
   id:"continuo-endo", name:"Comendo, nunca comiendo", pick:{topic:"continuo",tag:"ger-endo"},
-  hook:"Ocho gerundios del español junto a los del portugués. Léelos en voz alta por parejas. Hay una letra que el español pone siempre y el portugués solo a veces.",
+  hook:"El gerundio de los verbos en -er termina en -endo, sin la i del español: comendo, no comiendo.",
   pairs:[["comiendo","comendo"],
          ["bebiendo","bebendo"],
          ["viviendo","vivendo"],
@@ -1225,27 +1225,27 @@ var LESSONS = [
 },
 {
   id:"futuroim", name:"Ir mais o infinitivo", pick:{topic:"futuroim"},
-  hook:"El español dice voy a comer. El portugués usa el mismo verbo ir y el mismo infinitivo. Compara las cuatro parejas palabra por palabra: hay una del español que no aparece ni una vez.",
+  hook:"El futuro inmediato es ir en presente más infinitivo, sin la a del español: vou comer.",
   pairs:[["Voy a almorzar al mediodía.","Eu vou almoçar ao meio-dia."],
          ["Ella va a llegar en cualquier momento.","Ela vai chegar a qualquer momento."],
          ["Vamos a viajar este fin de semana.","Nós vamos viajar neste final de semana."],
          ["Ellos van a bailar esta noche.","Eles vão dançar esta noite."]],
   rule:"Presente de ir más el infinitivo, pegados: vou, vai, vamos, vão. El verbo principal no se toca. Es la manera normal de hablar del futuro en Brasil, mucho más que el futuro en -arei.",
-  trap:"Eu vou ir à igreja no se dice: vou ya es el verbo ir, así que sobra. Basta eu vou à igreja. El español sí admite voy a ir, y de ahí viene la copia."
+  trap:"Eu vou ir à igreja es incorrecto: vou ya es el verbo ir. Se dice eu vou à igreja. El español sí admite voy a ir, y de ahí viene el error."
 },
 {
   id:"futuroim-a", name:"O a que sobra", pick:{topic:"futuroim",tag:"vou-a"},
-  hook:"Cuatro frases cortas y su traducción. Cuenta las palabras de cada lado. ¿Por qué el portugués siempre tiene una menos?",
+  hook:"Entre ir y el infinitivo no va preposición: vou comer, no vou a comer.",
   pairs:[["Voy a comer.","Vou comer."],
          ["Vas a ver.","Você vai ver."],
          ["Vamos a estudiar.","Vamos estudar."],
          ["Van a dormir.","Vão dormir."]],
   rule:"Entre ir y el infinitivo no va ninguna preposición. Vou comer, vai ver, vamos estudar, vão dormir. El español necesita esa a y el portugués la rechaza.",
-  trap:"Es el desliz que más delata a un hispanohablante, porque se cuela sola al hablar rápido y la frase sigue entendiéndose. Si te oyes decir vou a comer, lo único que falta es borrar la a."
+  trap:"Es el error más típico del hispanohablante, porque la frase se sigue entendiendo con la a. La forma correcta es vou comer."
 },
 {
   id:"voce-2p", name:"Você não é tu", pick:{tag:"voce-2p"},
-  hook:"Cuatro frases con você. En español las dirías con tú, y el verbo llevaría una -s al final. Busca esa -s en la columna portuguesa.",
+  hook:"Você significa tú, pero el verbo va en la forma de ele/ela, sin la -s del español.",
   pairs:[["Tú hablas muy bien.","Você fala muito bem."],
          ["¿Tú comes carne?","Você come carne?"],
          ["Tú fuiste al banco.","Você foi ao banco."],
@@ -1256,7 +1256,7 @@ var LESSONS = [
 },
 {
   id:"plurais", name:"Vogal, R, Z e M", pick:{topic:"plurais"},
-  hook:"El plural portugués no se decide por el significado sino por la última letra de la palabra. Recorre la columna de la derecha y agrupa las filas por cómo terminan en singular.",
+  hook:"El plural depende de la última letra de la palabra en singular.",
   pairs:[["la casa","a casa / as casas"],
          ["el pie","o pé / os pés"],
          ["el cuerpo","o corpo / os corpos"],
@@ -1269,11 +1269,11 @@ var LESSONS = [
          ["la imagen","a imagem / as imagens"],
          ["el mesero","o garçom / os garçons"]],
   rule:"Cuatro finales, cuatro reglas. Vocal: se añade una -s, igual que en español. En -r: se añade -es, así que professor da professores. En -z: también -es, y rapaz da rapazes. En -m: la m se cambia por -ns.",
-  trap:"La -m es la que delata al hispanohablante, porque en español la n se queda tal cual: hombre da hombres. En portugués homem da homens, imagem da imagens y garçom da garçons. Homems no existe."
+  trap:"La -m es la que más falla, porque en español la n se mantiene: hombre da hombres. En portugués homem da homens, imagem da imagens y garçom da garçons. Homems no existe."
 },
 {
   id:"plurais-l", name:"As palavras em L, em S e em X", pick:{topic:"plurais"},
-  hook:"Aquí no basta la última letra: hay que oír dónde cae el acento. Lee cada palabra en voz alta y fíjate en qué sílaba suena más fuerte antes de mirar su plural.",
+  hook:"En las palabras terminadas en -l, -s y -x, el plural depende de la sílaba donde cae el acento.",
   pairs:[["el animal","o animal / os animais"],
          ["fiel","fiel / fiéis"],
          ["el barril","o barril / os barris"],
@@ -1287,11 +1287,11 @@ var LESSONS = [
          ["el mes","o mês / os meses"],
          ["el látex","o látex / os látex"]],
   rule:"En -al, -el, -il, -ol, -ul con el acento en la última sílaba, la l se cambia por -is: animais, fiéis, barris, faróis, azuis. En -il con el acento antes del final, se cambia por -eis: répteis, férteis, têxteis. En -s con el acento en la primera sílaba no pasa nada: ônibus, lápis, pires, tênis, vírus. En -s con el acento al final se añade -es y el acento escrito desaparece: franceses, ingleses, meses. En -x tampoco pasa nada: látex, xérox, pirex.",
-  trap:"Animais no lleva l en ninguna parte, y es la forma que más cuesta porque el español conserva la suya: animales. Y fíjate en que lápis ya acaba en s en singular: um lápis, dois lápis. No es un plural disfrazado."
+  trap:"Animais no lleva l, a diferencia de animales. Lápis ya termina en s en singular: um lápis, dois lápis."
 },
 {
   id:"plurais-ao", name:"As três saídas do -ão", pick:{topic:"plurais"},
-  hook:"Nueve palabras terminadas en -ão y tres plurales distintos. Antes de leer la regla, intenta adivinar cuál de los tres grupos es el más grande.",
+  hook:"Las palabras en -ão tienen tres plurales: -ões, -ães y -ãos. No hay regla que los distinga.",
   pairs:[["el avión","o avião / os aviões"],
          ["el camión","o caminhão / os caminhões"],
          ["el castigo","a punição / as punições"],
@@ -1307,11 +1307,11 @@ var LESSONS = [
          ["el huérfano","o órfão / os órfãos"],
          ["el grano","o grão / os grãos"]],
   rule:"Tres salidas y ninguna señal que las anuncie. La mayoría hace -ões: aviões, caminhões, punições, porões, leões, balões. Un puñado hace -ães: pães, alemães, capitães, cães. Y unas pocas solo añaden la s: irmãos, cidadãos, órfãos, grãos.",
-  trap:"Si no te acuerdas, -ões es la apuesta con más probabilidad de acertar, porque cubre la gran mayoría. Pero las que más vas a decir en la vida diaria están justo en los otros dos grupos: pães, cães, irmãos y alemães. Cão es además la más corta y la más traicionera: dos cães, nunca dos cãos."
+  trap:"-ões es el más frecuente, pero varias de las palabras más usadas están en los otros dos grupos: pães, cães, irmãos y alemães. Cão hace cães, nunca cãos."
 },
 {
   id:"diminutivos", name:"-inho ou -zinho", pick:{topic:"diminutivos"},
-  hook:"Dos sufijos para una sola idea, y la palabra decide cuál le toca. Mira la columna portuguesa: seis llevan -inho y seis llevan -zinho. ¿Qué tienen en común las que piden la z?",
+  hook:"El diminutivo se forma con -inho o con -zinho. La terminación de la palabra decide cuál.",
   pairs:[["la casita","a casa / casinha"],
          ["la escuelita","a escola / escolinha"],
          ["el vasito","o copo / copinho"],
@@ -1324,12 +1324,12 @@ var LESSONS = [
          ["el papito","o pai / paizinho"],
          ["la ciudadita","a cidade / cidadezinha"],
          ["la manita","a mão / mãozinha"]],
-  rule:"-inho e -inha es el normal, y se come la vocal final: casa da casinha, copo da copinho, santo da santinho. Entra la z cuando la palabra termina en sílaba tónica (café, mulher, papel, anel, só), en dos vocales juntas (pai, boa, relógio), en sonido nasal (bom, homem, mãe, irmão, avião, mão) o en -dade (cidade, saudade, verdade). Las que acaban en -s o en -z se quedan con -inho: tênis da tenisinho, arroz da arrozinho, nariz da narizinho.",
+  rule:"-inho e -inha es el normal, y la palabra pierde su vocal final: casa da casinha, copo da copinho, santo da santinho. Se usa -zinho cuando la palabra termina en sílaba tónica (café, mulher, papel, anel, só), en dos vocales juntas (pai, boa, relógio), en sonido nasal (bom, homem, mãe, irmão, avião, mão) o en -dade (cidade, saudade, verdade). Las que acaban en -s o en -z llevan -inho: tênis da tenisinho, arroz da arrozinho, nariz da narizinho.",
   trap:"Saco no hace sacinho sino saquinho, y frasco hace frasquinho: la c pasa a qu para que el sonido no cambie. Cheio y feio son las dos excepciones de la lista: cheiinho y feiinho, con dos i seguidas."
 },
 {
   id:"diminutivos-uso", name:"Não é só tamanho", pick:{topic:"diminutivos"},
-  hook:"Ninguna de estas seis frases habla de algo pequeño. Léelas y pregúntate qué añade el sufijo en cada una: ¿cariño, énfasis, o solo la manera normal de decirlo?",
+  hook:"En Brasil el diminutivo expresa cariño, suaviza pedidos o da énfasis, más que indicar tamaño.",
   pairs:[["¿Acepta un cafecito?","Você aceita um cafezinho?"],
          ["Hoy hace un friíto rico.","Hoje está um friozinho gostoso."],
          ["Mamita, ¿me traes un vasito de agua?","Mãezinha, traz um copinho d'água para mim?"],
@@ -1337,11 +1337,11 @@ var LESSONS = [
          ["Déjame echar un ojito.","Deixa eu dar uma olhadinha."],
          ["El solecito está rico hoy.","O solzinho está gostoso hoje."]],
   rule:"En Brasil el diminutivo casi nunca mide el tamaño. Sirve para el cariño (mãezinha, filhinho), para suavizar un pedido (uma olhadinha, um minutinho), para el énfasis (cheiinho, pouquinho) y para cosas que ya se llaman así y nada más: um cafezinho es un café normal, servido corto.",
-  trap:"Cuidado con el otro filo: el mismo sufijo puede marcar desprecio. Um homenzinho y um cantorzinho no son un hombre bajito ni un cantante joven, son un hombre y un cantante a los que se les está quitando peso. El tono y el contexto deciden."
+  trap:"El mismo sufijo puede expresar desprecio: um homenzinho y um cantorzinho restan importancia al hombre y al cantante. Lo deciden el tono y el contexto."
 },
 {
   id:"indefinidos", name:"Os variáveis e os invariáveis", pick:{topic:"indefinidos"},
-  hook:"Los pronombres indefinidos apuntan a alguien o a algo sin decir quién. Unos cambian de forma según lo que acompañan y otros no cambian nunca. Mira la columna derecha: ¿cuáles traen cuatro formas y cuáles solo una?",
+  hook:"Los pronombres indefinidos se refieren a alguien o a algo sin precisar. Unos varían en género y número; otros tienen una sola forma.",
   pairs:[["alguno","algum / alguma / alguns / algumas"],
          ["ninguno","nenhum / nenhuma / nenhuns / nenhumas"],
          ["otro","outro / outra / outros / outras"],
@@ -1361,7 +1361,7 @@ var LESSONS = [
 },
 {
   id:"indefinidos-tudo", name:"Tudo ou todo", pick:{topic:"indefinidos"},
-  hook:"Las dos se traducen por todo, y ahí empieza el problema. Mira las siete frases: una de las dos palabras va siempre sola y la otra siempre se apoya en un sustantivo. ¿Cuál es cuál?",
+  hook:"Tudo y todo se traducen por todo. Tudo va solo; todo acompaña a un sustantivo.",
   pairs:[["Ella compró todo en la tienda.","Ela comprou tudo na loja."],
          ["Él vio todo lo que pasó.","Ele viu tudo o que aconteceu."],
          ["Di todo lo que sabes.","Diga tudo o que você sabe."],
@@ -1374,7 +1374,7 @@ var LESSONS = [
 },
 {
   id:"horas", name:"Que horas são", pick:{topic:"horas"},
-  hook:"El español pregunta ¿qué hora es? siempre en singular. Mira las respuestas portuguesas: unas empiezan por é y otras por são. ¿Qué es lo que decide cuál de las dos?",
+  hook:"La hora se dice con é para una hora (é uma hora) y con são para las demás (são duas).",
   pairs:[["Es la una.","É uma hora."],
          ["Son las dos.","São duas horas."],
          ["Son las once.","São onze horas."],
@@ -1393,7 +1393,7 @@ var LESSONS = [
 },
 {
   id:"horas-crase", name:"Às sete, à uma", pick:{topic:"horas"},
-  hook:"Estas seis frases dicen a qué hora pasa algo. La a pequeña cambia de forma en casi todas. Compárala con la hora que la sigue y busca la regla.",
+  hook:"Para decir a qué hora pasa algo se usa à o às: à uma, às duas, ao meio-dia.",
   pairs:[["Voy al cine a las siete de la noche.","Eu vou ao cinema às sete da noite."],
          ["Voy a la escuela a las siete de la mañana.","Eu vou à escola às sete da manhã."],
          ["El partido empieza a la una y media.","O jogo começa à uma e meia."],
@@ -1406,7 +1406,7 @@ var LESSONS = [
 },
 {
   id:"familia", name:"O núcleo da família", pick:{topic:"familia"},
-  hook:"Casi todas estas palabras se parecen a las del español, y por eso las dos que no se parecen son las que se olvidan. Recorre la columna y busca las que no podrías adivinar.",
+  hook:"Los nombres de la familia. Casi todos se parecen al español.",
   pairs:[["la madre / el padre","a mãe / o pai"],
          ["los padres","os pais"],
          ["el hermano / la hermana","o irmão / a irmã"],
@@ -1421,11 +1421,11 @@ var LESSONS = [
          ["el del medio","o filho do meio"],
          ["el menor","o filho mais novo / o caçula"]],
   rule:"El patrón es regular: o para el masculino, a para el femenino, y el plural masculino cubre a los dos juntos — os pais son el padre y la madre, os irmãos los hermanos de ambos sexos.",
-  trap:"Avô y avó solo se distinguen por el acento: avô con ô es el abuelo, avó con ó es la abuela. Y pais con i son los padres, mientras que países con acento son los países. Una letra en cada caso."
+  trap:"Avô (abuelo) y avó (abuela) solo se distinguen por el acento. Pais son los padres; países, los países."
 },
 {
   id:"familia-politica", name:"A família que chega depois", pick:{topic:"familia"},
-  hook:"Esta mitad es la que no se adivina. Léela buscando las tres que no se parecen en nada a su equivalente español.",
+  hook:"La familia política y la ensamblada. Genro, nora y meio-irmão no se parecen al español.",
   pairs:[["el suegro / la suegra","o sogro / a sogra"],
          ["el yerno","o genro"],
          ["la nuera","a nora"],
@@ -1439,12 +1439,12 @@ var LESSONS = [
          ["el marido / la esposa","o marido / a esposa"],
          ["el novio / la novia","o namorado / a namorada"],
          ["el prometido / la prometida","o noivo / a noiva"]],
-  rule:"Genro y nora son las dos que hay que aprender de memoria: no se parecen a yerno ni a nuera. Padrasto va sin la r que lleva el español, y el hermanastro es meio-irmão, literalmente medio hermano.",
-  trap:"Namorado y noivo no son lo mismo. Namorado es el novio de todos los días; noivo es el prometido, cuando ya hay compromiso. Llamar noivo a alguien con quien apenas sales adelanta bastante la relación."
+  rule:"Genro y nora no se parecen a yerno ni a nuera. Padrasto va sin la r que lleva el español, y el hermanastro es meio-irmão, literalmente medio hermano.",
+  trap:"Namorado y noivo no son lo mismo. Namorado es la pareja; noivo es el prometido, cuando ya hay compromiso de matrimonio."
 },
 {
   id:"roupas", name:"A roupa do dia a dia", pick:{topic:"roupas"},
-  hook:"La ropa es donde el español y el portugués se parecen lo justo para equivocarse. Busca en la columna derecha las prendas cuyo nombre no habrías adivinado.",
+  hook:"La ropa. La falda es a saia y el pantalón es a calça, en singular.",
   pairs:[["la falda","a saia"],
          ["el pantalón","a calça"],
          ["la camisa / la blusa","a camisa / a blusa"],
@@ -1466,7 +1466,7 @@ var LESSONS = [
 },
 {
   id:"roupas-falsos", name:"Carteira não é cartera", pick:{topic:"roupas"},
-  hook:"Estas son las que cambian de significado al cruzar la frontera. Lee las dos primeras filas juntas y mira lo que pasa con la palabra cartera.",
+  hook:"Prendas y accesorios cuyo nombre cambia de significado entre los dos idiomas: carteira, bolsa, sombrinha.",
   pairs:[["la cartera, el bolso","a bolsa"],
          ["la billetera","a carteira"],
          ["la mochila","a mochila"],
@@ -1487,7 +1487,7 @@ var LESSONS = [
 },
 {
   id:"rotina", name:"O dia inteiro em verbos", pick:{topic:"rotina"},
-  hook:"Casi todas estas acciones son reflexivas en español. Mira cuáles siguen llevando el me en portugués y cuáles lo pierden por el camino.",
+  hook:"Los verbos de la rutina diaria. Muchos son reflexivos en español y algunos dejan de serlo en portugués.",
   pairs:[["me despierto","eu acordo"],
          ["me levanto","eu me levanto"],
          ["me baño","eu tomo banho"],
@@ -1507,7 +1507,7 @@ var LESSONS = [
 },
 {
   id:"rotina-frequencia", name:"Com que frequência", pick:{topic:"rotina"},
-  hook:"Una rutina no se cuenta sin decir cada cuánto. Busca en la columna portuguesa las tres que llevan un acento que el español no pone.",
+  hook:"Las expresiones de frecuencia y su lugar en la frase.",
   pairs:[["siempre","sempre"],
          ["casi siempre","quase sempre"],
          ["a veces","às vezes"],
@@ -1535,7 +1535,7 @@ function lessonById(id){
 
 var B = [
 {id:"interrog-0",t:"interrog",k:"mc",q:"___ horas são?",g:"¿Qué hora es?",c:["Que","O que","Qual","Quem"],a:"Que",h:"¿Qué tipo de palabra viene justo después del espacio: un sustantivo o un pronombre?",e:"Delante de un sustantivo va que. O que va delante de un pronombre, o solo.",w:["que-oque"]},
-{id:"interrog-1",t:"interrog",k:"mc",q:"___ você prefere, o azul ou o verde?",g:"¿Cuál prefieres, el azul o el verde?",c:["Qual","Que","O que","Quem"],a:"Qual",h:"¿Estás preguntando de forma abierta, o eligiendo entre dos cosas que ya se nombraron?",e:"Qual/quais = elegir dentro de un grupo que ya se mencionó.",w:[]},
+{id:"interrog-1",t:"interrog",k:"mc",q:"___ você prefere, o azul ou o verde?",g:"¿Cuál prefieres, el azul o el verde?",c:["Qual","Que","O que","Quem"],a:"Qual",h:"¿Es una pregunta abierta, o una elección entre opciones ya nombradas?",e:"Qual/quais = elegir dentro de un grupo que ya se mencionó.",w:[]},
 {id:"interrog-2",t:"interrog",k:"mc",q:"___ eles moram?",g:"¿Dónde viven?",c:["Onde","Aonde","Cadê","De onde"],a:"Onde",h:"¿Morar describe ir a un lugar, o quedarse en uno?",e:"Morar es permanencia, así que onde. Aonde lleva dentro la a de movimiento hacia.",w:["onde-aonde"]},
 {id:"interrog-3",t:"interrog",k:"mc",q:"___ vocês vão depois da aula?",g:"¿Adónde van después de clase?",c:["Aonde","Onde","Cadê","Quando"],a:"Aonde",h:"Ir pide un destino. ¿Cuál de las dos formas ya lleva esa a dentro?",e:"Aonde = a + onde, con verbos de movimiento.",w:["onde-aonde"]},
 {id:"interrog-4",t:"interrog",k:"mc",q:"___ aconteceu aqui?",g:"¿Qué pasó aquí?",c:["O que","Que","Qual","Quem"],a:"O que",h:"¿Hay algún sustantivo después del espacio al que que se pueda pegar?",e:"No sigue ningún sustantivo, así que que no tiene a qué pegarse. La o es una partícula de énfasis, sin significado propio.",w:["que-oque"]},
@@ -1545,9 +1545,9 @@ var B = [
 {id:"interrog-8",t:"interrog",k:"mc",q:"___ o papel que estava aqui?",g:"¿Dónde está el papel...?",c:["Cadê","Onde","Aonde","Qual"],a:"Cadê",h:"¿Qué palabra, ella sola, ya significa onde está?",e:"Cadê = onde está. Informal y muy usado.",w:[]},
 {id:"interrog-9",t:"interrog",k:"mc",q:"___ a senhora prefere o filé? Mal passado, ao ponto ou bem passado?",g:"¿Cómo lo prefiere?",c:["Como","Qual","Que","O que"],a:"Como",h:"¿La pregunta es sobre cuál filete, o sobre la manera en que se cocina?",e:"Manera, no identidad, así que como.",w:[]},
 {id:"interrog-10",t:"interrog",k:"mc",q:"___ é essa moça de vermelho?",g:"¿Quién es esa chica...?",c:["Quem","Qual","Que","O que"],a:"Quem",h:"¿La respuesta es una persona o una cosa?",e:"Quem pregunta solo por personas.",w:[]},
-{id:"interrog-11",t:"interrog",k:"mc",q:"Com ___ você vai ao cinema?",g:"¿Con quién vas al cine?",c:["quem","que","qual","onde"],a:"quem",h:"¿Quién te acompaña: una persona o una cosa?",e:"Se combina con preposiciones: com quem, para quem, de quem.",w:[]},
+{id:"interrog-11",t:"interrog",k:"mc",q:"Com ___ você vai ao cinema?",g:"¿Con quién vas al cine?",c:["quem","que","qual","onde"],a:"quem",h:"¿La respuesta es una persona o una cosa?",e:"Se combina con preposiciones: com quem, para quem, de quem.",w:[]},
 {id:"interrog-12",t:"interrog",k:"mc",q:"De ___ você é?",g:"¿De dónde eres?",c:["onde","aonde","quem","cadê"],a:"onde",h:"El origen es un lugar fijo. ¿Movimiento o permanencia?",e:"De onde para el origen. Aonde metería una segunda preposición de más.",w:["onde-aonde"]},
-{id:"interrog-13",t:"interrog",k:"mc",q:"___ você faz anos?",g:"¿Cuándo cumples años?",c:["Quando","Como","Que","Qual"],a:"Quando",h:"Fazer anos es una expresión hecha. ¿Qué te está pidiendo en realidad: una fecha?",e:"Fazer anos = cumplir años, así que quando.",w:[]},
+{id:"interrog-13",t:"interrog",k:"mc",q:"___ você faz anos?",g:"¿Cuándo cumples años?",c:["Quando","Como","Que","Qual"],a:"Quando",h:"Fazer anos significa cumplir años. ¿La pregunta pide una fecha?",e:"Fazer anos = cumplir años, así que quando.",w:[]},
 {id:"interrog-14",t:"interrog",k:"mc",q:"___ custa a passagem?",g:"¿Cuánto cuesta el pasaje?",c:["Quanto","Quantos","Quanta","Qual"],a:"Quanto",h:"¿Aquí quanto va pegado a un sustantivo, o delante del verbo?",e:"Aquí quanto modifica a custar, así que queda invariable. Solo concuerda cuando va directamente delante de un sustantivo: quantas pessoas.",w:[]},
 {id:"interrog-15",t:"interrog",k:"mc",q:"___ pessoas moram aqui?",g:"¿Cuántas personas...?",c:["Quantas","Quantos","Quanto","Que"],a:"Quantas",h:"Pessoas es femenino plural. ¿Quanto tiene que concordar?",e:"Quanto concuerda en género y número con el sustantivo.",w:[]},
 {id:"interrog-16",t:"interrog",k:"mc",q:"Não vou à festa ___ estou com gripe.",g:"...porque tengo gripe.",c:["porque","por que","por quê","porquê"],a:"porque",h:"Esta mitad de la frase da el motivo. ¿Pregunta o respuesta?",e:"Porque, una sola palabra, es la respuesta.",w:["porque"]},
@@ -1556,7 +1556,7 @@ var B = [
 {id:"interrog-19",t:"interrog",k:"mc",q:"___ língua vocês estudam?",g:"¿Qué idioma estudian?",c:["Que","O que","Qual","Quem"],a:"Que",h:"Língua es un sustantivo y va justo después del espacio. ¿Qué forma se pega a los sustantivos?",e:"Que + sustantivo.",w:["que-oque"]},
 {id:"interrog-20",t:"interrog",k:"mc",q:"___ é o seu nome?",g:"¿Cuál es tu nombre?",c:["Qual","Que","O que","Quem"],a:"Qual",h:"El español también dice cuál aquí. ¿Coincide el portugués?",e:"Qual é o seu nome / o seu telefone — igual que el cuál del español.",w:[]},
 {id:"interrog-21",t:"interrog",k:"mc",q:"___ vocês vão fazer no domingo?",g:"¿Qué van a hacer el domingo?",c:["O que","Que","Qual","Aonde"],a:"O que",h:"¿Qué clase de palabra es vocês?",e:"Lo que sigue es un pronombre, no un sustantivo, así que o que.",w:["que-oque"]},
-{id:"gostar-22",t:"gostar",k:"mc",q:"Eu ___ dos carros japoneses.",g:"Me gustan los coches japoneses.",c:["gosto","gosta","gostam","gostamos"],a:"gosto",h:"¿Quién es el sujeto de gostar en esta frase: eu, o los carros?",e:"En portugués el sujeto eres tú: eu gosto. Es el error que más se repite.",w:["p1sg"]},
+{id:"gostar-22",t:"gostar",k:"mc",q:"Eu ___ dos carros japoneses.",g:"Me gustan los coches japoneses.",c:["gosto","gosta","gostam","gostamos"],a:"gosto",h:"¿Quién es el sujeto de gostar en esta frase: eu, o los carros?",e:"En portugués el sujeto es la persona que siente el gusto: eu gosto. Es el error más frecuente.",w:["p1sg"]},
 {id:"gostar-23",t:"gostar",k:"mc",q:"Nós gostamos ___ música pop.",g:"Nos gusta la música pop.",c:["da","do","de","das"],a:"da",h:"¿De qué género es música, y qué artículo le corresponde?",e:"de + a = da.",w:["contr"]},
 {id:"gostar-24",t:"gostar",k:"mc",q:"A Andreia gosta ___ fazer bolo.",g:"...le gusta hacer pastel.",c:["de","(nada)","do","da"],a:"de",h:"Fazer es un infinitivo. ¿Puede gostar tocar un verbo directamente?",e:"Delante de un infinitivo, de es obligatorio.",w:["de-inf"]},
 {id:"gostar-25",t:"gostar",k:"mc",q:"Eu não ___ da Letícia.",g:"No me gusta Letícia.",c:["gosto","gosta","gostam","gostou"],a:"gosto",h:"Eu es el sujeto. ¿Qué terminación le corresponde a eu?",e:"Eu gosto. La terminación -a es de ele/ela/você.",w:["p1sg"]},
@@ -1568,23 +1568,23 @@ var B = [
 {id:"gostar-31",t:"gostar",k:"mc",q:"Nós gostamos ___ viajar de ônibus.",g:"Nos gusta viajar en bus.",c:["de","(nada)","do","da"],a:"de",h:"Viajar es un infinitivo. ¿Qué tiene que ir antes?",e:"Delante de un infinitivo siempre va de.",w:["de-inf"]},
 {id:"gostar-32",t:"gostar",k:"mc",q:"¿Cuál de estas frases es correcta?",g:"Me gusta el café.",c:["Eu gosto do café.","Me gosta o café.","Eu gosto o café.","Gosta-me o café."],a:"Eu gosto do café.",h:"En español el sujeto es el café. ¿Cuál es el sujeto en portugués?",e:"Gostar pide sujeto + de. La estructura del español no funciona aquí.",w:["p1sg"]},
 {id:"gostar-33",t:"gostar",k:"w",q:"Escríbelo en portugués: “Me gusta mucho el pão de queijo.”",g:"",a:"gosto muito do pão de queijo",alt:["eu gosto muito do pão de queijo"],h:"Empieza por el sujeto eu, después gostar, después de + o.",e:"Gosto muito do pão de queijo.",w:["p1sg","contr"]},
-{id:"gostar-34",t:"gostar",k:"w",q:"Escríbelo en portugués: “A ellos les gusta el fútbol.”",g:"",a:"eles gostam do futebol",alt:["gostam do futebol","eles gostam de futebol","gostam de futebol"],h:"¿Quién es el que siente el gusto? Ese es tu sujeto.",e:"Eles gostam do futebol.",w:["contr"]},
+{id:"gostar-34",t:"gostar",k:"w",q:"Escríbelo en portugués: “A ellos les gusta el fútbol.”",g:"",a:"eles gostam do futebol",alt:["gostam do futebol","eles gostam de futebol","gostam de futebol"],h:"¿Quién siente el gusto? Esa persona es el sujeto.",e:"Eles gostam do futebol.",w:["contr"]},
 {id:"gostar-35",t:"gostar",k:"w",q:"Escríbelo en portugués: “No me gusta bailar.”",g:"",a:"eu não gosto de dançar",alt:["não gosto de dançar"],h:"Al final hay un infinitivo. ¿Qué tiene que ir antes?",e:"Eu não gosto de dançar.",w:["p1sg","de-inf"]},
 {id:"gostar-36",t:"gostar",k:"mc",q:"Más fuerte que gosto muito:",g:"",c:["adoro","gosto um pouco","gosto","não gosto"],a:"adoro",h:"¿Dónde termina la escala?",e:"não gosto < um pouco < gosto < muito < demais < adoro/amo.",w:["escala"]},
-{id:"escala-1",t:"gostar",k:"mc",q:"Eu gosto ___ de viajar, é o que mais amo fazer.",g:"Me gusta muchísimo viajar.",c:["demais","demasiado","um pouco","nada"],a:"demais",h:"La frase es un elogio. ¿Cuál de estas sube un escalón por encima de muito?",e:"Gosto demais está por encima de gosto muito. No es el demasiado del español, que avisaría de un exceso.",w:["escala"]},
+{id:"escala-1",t:"gostar",k:"mc",q:"Eu gosto ___ de viajar, é o que mais amo fazer.",g:"Me gusta muchísimo viajar.",c:["demais","demasiado","um pouco","nada"],a:"demais",h:"La frase es un elogio. ¿Cuál está un grado por encima de muito?",e:"Gosto demais está por encima de gosto muito. No es el demasiado del español, que avisaría de un exceso.",w:["escala"]},
 {id:"escala-2",t:"gostar",k:"mc",q:"Eu adoro ___ pão de queijo.",g:"Me encanta el pan de queso.",c:["(nada)","de","do","da"],a:"(nada)",h:"El de es de gostar. ¿Lo pide también adorar?",e:"Adorar, amar, detestar y odiar van directos a la cosa: adoro pão de queijo. Solo gostar lleva de.",w:["escala"]},
-{id:"escala-3",t:"gostar",k:"mc",q:"Entre não gosto e odeio, o que fica no meio?",g:"",c:["detesto","adoro","gosto um pouco","amo"],a:"detesto",h:"¿Cuál de estas cuatro cae del lado de lo que no te gusta?",e:"Hacia abajo la escala va: não gosto, não gosto nada, detesto, odeio. Adoro y amo quedan en el otro extremo.",w:["escala"]},
+{id:"escala-3",t:"gostar",k:"mc",q:"Entre não gosto e odeio, o que fica no meio?",g:"",c:["detesto","adoro","gosto um pouco","amo"],a:"detesto",h:"¿Cuál de las cuatro expresa disgusto?",e:"Hacia abajo la escala va: não gosto, não gosto nada, detesto, odeio. Adoro y amo quedan en el otro extremo.",w:["escala"]},
 {id:"escala-4",t:"gostar",k:"mc",q:"Gosto ___ de futebol: vejo um jogo por ano.",g:"Me gusta poco el fútbol...",c:["um pouco","muito","demais","bastante"],a:"um pouco",h:"Un partido al año no es mucha afición. ¿Qué escalón le corresponde?",e:"Gosto um pouco es el escalón tibio, justo encima de não gosto.",w:["escala"]},
 {id:"escala-5",t:"gostar",k:"w",q:"Escríbelo en portugués: “Me encanta viajar.”",g:"",a:"adoro viajar",alt:["eu adoro viajar"],h:"¿Qué palabra usa el brasileño para me encanta, y hace falta algo entre ella y el infinitivo?",e:"Adoro viajar. Sin de: ese de es solo de gostar.",w:["escala"]},
-{id:"estarcom-37",t:"estarcom",k:"mc",q:"___ fome.",g:"Tengo hambre.",c:["Estou com","Tenho","Sou com","Estou"],a:"Estou com",h:"El español usa tener. ¿El portugués usa el mismo verbo aquí?",e:"estar + com + sustantivo para lo que sientes ahora. Ter fome existe, pero suena formal y europeo; en Brasil lo normal es estar com.",w:["p1sg"]},
+{id:"estarcom-37",t:"estarcom",k:"mc",q:"___ fome.",g:"Tengo hambre.",c:["Estou com","Tenho","Sou com","Estou"],a:"Estou com",h:"El español usa tener. ¿El portugués usa el mismo verbo aquí?",e:"estar + com + sustantivo para lo que se siente en ese momento. Ter fome existe, pero suena formal y europeo; en Brasil lo normal es estar com.",w:["p1sg"]},
 {id:"estarcom-38",t:"estarcom",k:"mc",q:"Ela ___ sono.",g:"Tiene sueño.",c:["está com","tem","é com","está"],a:"está com",h:"Misma estructura que antes. ¿Qué forma de estar va con ela?",e:"estar com sono.",w:[]},
 {id:"estarcom-39",t:"estarcom",k:"mc",q:"Eu ___ dor de cabeça.",g:"Tengo dolor de cabeza.",c:["estou com","está com","tenho","sou com"],a:"estou com",h:"¿Qué forma de estar le corresponde a eu?",e:"Estou com dor de cabeça.",w:["p1sg"]},
 {id:"estarcom-40",t:"estarcom",k:"mc",q:"Nós ___ frio.",g:"Tenemos frío.",c:["estamos com","estão com","temos","somos com"],a:"estamos com",h:"¿Qué forma de estar va con nós?",e:"Estamos com frio.",w:[]},
 {id:"estarcom-41",t:"estarcom",k:"mc",q:"Eles ___ febre.",g:"Tienen fiebre.",c:["estão com","estamos com","têm com","são com"],a:"estão com",h:"¿Qué forma de estar va con eles?",e:"Estão com febre.",w:[]},
 {id:"estarcom-42",t:"estarcom",k:"mc",q:"Eu ___ depois da viagem.",g:"Estoy cansado.",c:["estou cansado","estou com cansado","estou cansaço","sou cansado"],a:"estou cansado",h:"¿Cansado es sustantivo o adjetivo?",e:"Cansado, apaixonado y grávida son la excepción: estar + adjetivo, sin com.",w:["p1sg"]},
 {id:"estarcom-43",t:"estarcom",k:"mc",q:"Ela está ___ férias.",g:"Está de vacaciones.",c:["de","com","em","na"],a:"de",h:"¿Férias va con com, o con de, como folga y ressaca?",e:"estar de férias, de folga, de ressaca.",w:[]},
-{id:"estarcom-44",t:"estarcom",k:"mc",q:"Eu ___ fobia dos sapos.",g:"Tengo fobia a los sapos.",c:["tenho","estou com","sou com","estou"],a:"tenho",h:"¿Una fobia es algo que sientes hoy, o algo que te acompaña siempre?",e:"Las fobias mantienen ter, no estar com.",w:["p1sg"]},
-{id:"estarcom-45",t:"estarcom",k:"mc",q:"Estar com dor de cotovelo =",g:"",c:["sofrer por amor","ter dor no braço","estar cansado","estar bêbado"],a:"sofrer por amor",h:"¿De verdad se trata del codo?",e:"Estar despechado, con el corazón roto. Compara: estar na fossa = estar deprimido.",w:[]},
+{id:"estarcom-44",t:"estarcom",k:"mc",q:"Eu ___ fobia dos sapos.",g:"Tengo fobia a los sapos.",c:["tenho","estou com","sou com","estou"],a:"tenho",h:"¿Una fobia es un estado pasajero o algo permanente?",e:"Las fobias mantienen ter, no estar com.",w:["p1sg"]},
+{id:"estarcom-45",t:"estarcom",k:"mc",q:"Estar com dor de cotovelo =",g:"",c:["sofrer por amor","ter dor no braço","estar cansado","estar bêbado"],a:"sofrer por amor",h:"¿De verdad se trata del codo?",e:"Estar despechado, con el corazón roto. Distinto de estar na fossa, que es estar deprimido.",w:[]},
 {id:"estarcom-46",t:"estarcom",k:"mc",q:"Estou com saudade ___ você.",g:"Te extraño.",c:["de","da","do","com"],a:"de",h:"Você es un pronombre, no un sustantivo con artículo. ¿Se contrae entonces?",e:"saudade de você; saudade do Brasil.",w:["contr"]},
 {id:"estarcom-47",t:"estarcom",k:"w",q:"Escríbelo en portugués: “Tengo prisa.”",g:"",a:"estou com pressa",alt:["eu estou com pressa"],h:"¿Qué verbo sustituye a tener aquí?",e:"Estou com pressa.",w:["p1sg"]},
 {id:"estarcom-48",t:"estarcom",k:"w",q:"Escríbelo en portugués: “Tengo ganas de bailar.”",g:"",a:"estou com vontade de dançar",alt:["eu estou com vontade de dançar"],h:"Ganas = vontade. ¿Qué va antes del infinitivo?",e:"Estou com vontade de dançar.",w:["p1sg","de-inf"]},
@@ -1594,7 +1594,7 @@ var B = [
 {id:"serestar-52",t:"serestar",k:"mc",q:"Ela ___ bonita. (sempre foi)",g:"Es guapa.",c:["é","está","tem","fica"],a:"é",h:"¿Es algo de hoy, o algo que siempre fue así?",e:"Ser para un rasgo permanente.",w:[]},
 {id:"serestar-53",t:"serestar",k:"mc",q:"Meu avô ___ morto.",g:"Mi abuelo está muerto.",c:["está","é","tem","foi"],a:"está",h:"¿Nació así, o algo cambió?",e:"La muerte es un cambio de estado, así que estar.",w:[]},
 {id:"serestar-54",t:"serestar",k:"mc",q:"Nós ___ de paletó e gravata.",g:"Vamos de traje y corbata.",c:["estamos","somos","temos","ficamos"],a:"estamos",h:"La ropa se pone y se quita. ¿Rasgo o estado?",e:"Estar para la ropa.",w:[]},
-{id:"serestar-55",t:"serestar",k:"mc",q:"Eu ___ professor.",g:"Soy profesor.",c:["sou","estou","tenho","é"],a:"sou",h:"¿La profesión es parte de quién eres, o de cómo estás hoy?",e:"Ser para la profesión.",w:["p1sg"]},
+{id:"serestar-55",t:"serestar",k:"mc",q:"Eu ___ professor.",g:"Soy profesor.",c:["sou","estou","tenho","é"],a:"sou",h:"¿La profesión es una característica o un estado pasajero?",e:"Ser para la profesión.",w:["p1sg"]},
 {id:"serestar-56",t:"serestar",k:"mc",q:"Hoje ___ segunda-feira.",g:"Hoy es lunes.",c:["é","está","tem","são"],a:"é",h:"Los días de la semana, ¿con cuál de los dos van?",e:"Ser para días y fechas.",w:[]},
 {id:"serestar-57",t:"serestar",k:"mc",q:"A mesa ___ de madeira.",g:"La mesa es de madera.",c:["é","está","tem","fica"],a:"é",h:"¿De qué está hecha? ¿Eso cambia?",e:"Ser para el material.",w:[]},
 {id:"serestar-58",t:"serestar",k:"mc",q:"Onde ___ o meu celular?",g:"¿Dónde está mi móvil?",c:["está","é","fica","são"],a:"está",h:"¿Mañana el celular puede estar en otro lado?",e:"La ubicación pasajera lleva estar.",w:[]},
@@ -1614,7 +1614,7 @@ var B = [
 {id:"artigos-72",t:"artigos",k:"mc",q:"O livro ___ professora está aqui.",g:"El libro de la profesora...",c:["da","do","de","das"],a:"da",h:"¿Qué sale de de + a?",e:"de + a = da.",w:["contr"]},
 {id:"artigos-73",t:"artigos",k:"mc",q:"Vamos ___ Estados Unidos.",g:"Vamos a los EE.UU.",c:["aos","ao","nos","das"],a:"aos",h:"¿Qué sale de a + os?",e:"a + os = aos.",w:["contr"]},
 {id:"artigos-74",t:"artigos",k:"mc",q:"O sinal da crase é:",g:"¿Cuál es el signo de la crase?",c:["acento grave (`)","acento agudo (´)","circunflexo (^)","til (~)"],a:"acento grave (`)",h:"¿Qué acento se inclina al revés?",e:"La crase se escribe con acento grave: à.",w:[]},
-{id:"artigos-75",t:"artigos",k:"mc",q:"O til (~) é:",g:"¿Qué es la virgulilla (~)?",c:["um sinal de nasalização","um acento tônico","uma letra","um sinal gráfico de pausa"],a:"um sinal de nasalização",h:"¿Te dice dónde cae la fuerza de la palabra?",e:"El til nasaliza; no es un acento.",w:[]},
+{id:"artigos-75",t:"artigos",k:"mc",q:"O til (~) é:",g:"¿Qué es la virgulilla (~)?",c:["um sinal de nasalização","um acento tônico","uma letra","um sinal gráfico de pausa"],a:"um sinal de nasalização",h:"¿Indica la sílaba fuerte de la palabra?",e:"El til nasaliza; no es un acento.",w:[]},
 {id:"artigos-76",t:"artigos",k:"mc",q:"Ele entrou ___ porta dos fundos.",g:"Entró por la puerta...",c:["pela","para a","na","da"],a:"pela",h:"¿Se quedó en la puerta, o pasó a través de ella?",e:"por + a = pela, movimiento a través.",w:["contr"]},
 {id:"art-0",t:"artigos",k:"mc",q:"Hoje de manhã ele caminhou ___ parque.",g:"Hoy en la mañana caminó por el parque.",c:["pelo","pela","por o","no"],a:"pelo",h:"Parque es masculino. ¿Qué sale de por + o?",e:"Por + o = pelo. Pelo y pela marcan un recorrido por un lugar.",w:["contr"]},
 {id:"art-1",t:"artigos",k:"mc",q:"Ontem à tarde eu andei ___ orla da praia.",g:"Ayer en la tarde caminé por la orilla de la playa.",c:["pela","pelo","por a","na"],a:"pela",h:"Orla es femenino. ¿Qué sale de por + a?",e:"Por + a = pela. No existe por a: la fusión es obligatoria.",w:["contr"]},
@@ -1642,7 +1642,7 @@ var B = [
 {id:"prep-81",t:"prep",k:"mc",q:"Vou viajar ___ avião.",g:"Voy a viajar en avión.",c:["de","em","por","com"],a:"de",h:"El español dice en. ¿El portugués también?",e:"El medio de transporte lleva de: de avião, de ônibus, de carro. Pero a pé.",w:[]},
 {id:"prep-82",t:"prep",k:"mc",q:"Ele morreu ___ câncer.",g:"Murió de cáncer.",c:["de","por","com","em"],a:"de",h:"Morrer lleva siempre la misma preposición. ¿Cuál es?",e:"morrer de.",w:[]},
 {id:"prep-83",t:"prep",k:"mc",q:"Ela cuida ___ crianças.",g:"Cuida de los niños.",c:["das","as","nas","com as"],a:"das",h:"Cuidar lleva de, y crianças pide su artículo. ¿Qué sale al juntarlos?",e:"cuidar de + as = das.",w:["contr"]},
-{id:"prep-84",t:"prep",k:"mc",q:"Fiquei em casa ___ o fim de semana.",g:"...durante el fin de semana.",c:["durante","desde","até","entre"],a:"durante",h:"¿Te quedaste todo el rato, o hasta un punto y ahí paraste?",e:"Durante cubre todo el período.",w:[]},
+{id:"prep-84",t:"prep",k:"mc",q:"Fiquei em casa ___ o fim de semana.",g:"...durante el fin de semana.",c:["durante","desde","até","entre"],a:"durante",h:"¿Indica todo el período, o un límite donde termina?",e:"Durante cubre todo el período.",w:[]},
 {id:"prep-85",t:"prep",k:"mc",q:"A farmácia fica ___ o banco e a padaria.",g:"...entre el banco y la panadería.",c:["entre","sobre","contra","desde"],a:"entre",h:"Hay dos puntos de referencia, uno a cada lado. ¿Qué preposición es esa?",e:"Entre dos puntos de referencia.",w:[]},
 {id:"prep-86",t:"prep",k:"mc",q:"Saí ___ guarda-chuva e choveu.",g:"Salí sin paraguas.",c:["sem","com","sob","de"],a:"sem",h:"¿Llevabas el paraguas, o no?",e:"sem = sin.",w:[]},
 {id:"prep-87",t:"prep",k:"mc",q:"___ o professor, a prova é fácil.",g:"Según el profesor...",c:["Segundo","Sobre","Mediante","Contra"],a:"Segundo",h:"¿Cuál sirve para citar la opinión de otro?",e:"Segundo / conforme = según.",w:[]},
@@ -1662,20 +1662,20 @@ var B = [
 {id:"paises-101",t:"paises",k:"mc",q:"Eles são ___ Panamá.",g:"Son de Panamá.",c:["do","da","de","dos"],a:"do",h:"La a final es tónica. ¿Sigue aplicando la regla?",e:"La regla pide una a átona: Panamá y Canadá son masculinos.",w:["contr"]},
 {id:"paises-102",t:"paises",k:"mc",q:"Ela é ___ Alemanha.",g:"Es de Alemania.",c:["da","do","de","das"],a:"da",h:"La misma prueba: ¿en qué termina el nombre?",e:"a Alemanha.",w:["contr"]},
 {id:"paises-103",t:"paises",k:"mc",q:"Moro ___ Filipinas.",g:"Vivo en Filipinas.",c:["nas","na","em","nos"],a:"nas",h:"El nombre es femenino y plural. ¿Qué sale de em + as?",e:"em + as = nas Filipinas.",w:["contr"]},
-{id:"paises-104",t:"paises",k:"mc",q:"Los países terminados en -a átona suelen ser:",g:"",c:["femininos","masculinos","sem artigo","variáveis"],a:"femininos",h:"Piensa en Nicarágua, China, França. ¿Qué tienen en común?",e:"Es una regla de sonido, no de significado. Dos excepciones: Quênia, Camboja.",w:[]},
+{id:"paises-104",t:"paises",k:"mc",q:"Los países terminados en -a átona suelen ser:",g:"",c:["femininos","masculinos","sem artigo","variáveis"],a:"femininos",h:"Nicarágua, China y França son femeninos. ¿Qué tienen en común?",e:"Es una regla de sonido, no de significado. Dos excepciones: Quênia, Camboja.",w:[]},
 {id:"fonetica-105",t:"fonetica",k:"mc",q:"En dia, la d suena como:",g:"",c:["dj (jeep)","d (dedo)","t","z"],a:"dj (jeep)",h:"¿Qué vocal viene justo después?",e:"La d antes de i, y antes de e final, se vuelve dj.",w:[]},
 {id:"fonetica-106",t:"fonetica",k:"mc",q:"En tomate, el -te final suena como:",g:"",c:["tchi","te","ti","de"],a:"tchi",h:"La e final se pronuncia como i. ¿Y cómo reacciona la t ante esa i?",e:"t + i → tch: tomate, contente, tio.",w:[]},
-{id:"fonetica-107",t:"fonetica",k:"mc",q:"En Brasil, la s entre vocales suena como:",g:"",c:["z","s","ch","sh"],a:"z",h:"Compara con la casa del español. ¿Es el mismo sonido?",e:"La s entre vocales suena z. La ss doble mantiene el sonido s: assado.",w:[]},
+{id:"fonetica-107",t:"fonetica",k:"mc",q:"En Brasil, la s entre vocales suena como:",g:"",c:["z","s","ch","sh"],a:"z",h:"¿Suena igual que la s de casa en español?",e:"La s entre vocales suena z. La ss doble mantiene el sonido s: assado.",w:[]},
 {id:"fonetica-108",t:"fonetica",k:"mc",q:"En sal y azul, la l final suena como:",g:"",c:["u","l","r","w forte"],a:"u",h:"Di Brasil en voz alta y escucha el final. ¿Qué oyes?",e:"La l al final de sílaba se vuelve u.",w:[]},
 {id:"fonetica-109",t:"fonetica",k:"mc",q:"En carro, la rr suena como:",g:"",c:["j espanhol","r espanhol","rr espanhol","l"],a:"j espanhol",h:"La r inicial hace exactamente lo mismo. ¿Qué sonido es ese?",e:"La rr y la r inicial suenan como la j española.",w:[]},
 {id:"fonetica-110",t:"fonetica",k:"mc",q:"En cara, la r simple entre vocales suena como:",g:"",c:["r espanhol","j espanhol","rr forte","l"],a:"r espanhol",h:"No es inicial ni doble. ¿Qué queda entonces?",e:"La r simple entre vocales es la r normal del español.",w:[]},
 {id:"fonetica-111",t:"fonetica",k:"mc",q:"En peixe, la x suena como:",g:"",c:["ch","cs","s","z"],a:"ch",h:"Es el mismo valor que oyes en caixa y baixo. ¿Cuál es?",e:"La x tiene cuatro valores; aquí es ch.",w:[]},
 {id:"fonetica-112",t:"fonetica",k:"mc",q:"En exame, la x suena como:",g:"",c:["z","ch","cs","s"],a:"z",h:"El mismo valor que en exemplo y exercício. ¿Cuál es?",e:"exame, exemplo → z.",w:[]},
 {id:"fonetica-113",t:"fonetica",k:"mc",q:"En táxi, la x suena como:",g:"",c:["cs","ch","z","s"],a:"cs",h:"El español hace lo mismo con esta palabra. ¿Cómo suena?",e:"táxi → cs.",w:[]},
-{id:"fonetica-114",t:"fonetica",k:"mc",q:"En máximo, la x suena como:",g:"",c:["s","z","ch","cs"],a:"s",h:"Compara con el próximo del español y traslada el sonido.",e:"máximo, próximo → s.",w:[]},
+{id:"fonetica-114",t:"fonetica",k:"mc",q:"En máximo, la x suena como:",g:"",c:["s","z","ch","cs"],a:"s",h:"¿Cómo suena la x de próximo en español?",e:"máximo, próximo → s.",w:[]},
 {id:"fonetica-115",t:"fonetica",k:"mc",q:"En feliz, la z final suena como:",g:"",c:["s","z","ch","dj"],a:"s",h:"No le sigue nada. ¿Cuál de los dos sonidos sobrevive al final de palabra?",e:"La z final suena s: giz, voz, feliz.",w:[]},
 {id:"fonetica-116",t:"fonetica",k:"mc",q:"En portugués, la B y la V son:",g:"",c:["siempre distintas","iguales","distintas solo al inicio","iguales entre vocales"],a:"siempre distintas",h:"El español las junta en un solo sonido. ¿Y el portugués?",e:"b bilabial, v labiodental; nunca se confunden.",w:[]},
-{id:"fonetica-117",t:"fonetica",k:"mc",q:"La ç es:",g:"",c:["un símbolo, con sonido de s","una letra del alfabeto","sonido de z","sonido de ch"],a:"un símbolo, con sonido de s",h:"¿Cuenta entre las 26 letras del alfabeto?",e:"La cedilla es un símbolo, no una letra.",w:[]},
+{id:"fonetica-117",t:"fonetica",k:"mc",q:"La ç es:",g:"",c:["un símbolo, con sonido de s","una letra del alfabeto","sonido de z","sonido de ch"],a:"un símbolo, con sonido de s",h:"¿Es una de las 26 letras del alfabeto?",e:"La cedilla es un símbolo, no una letra.",w:[]},
 {id:"fonetica-118",t:"fonetica",k:"mc",q:"La M y la N al final de sílaba:",g:"",c:["nasalizan la vocal anterior","nunca se pronuncian","suenan como u","suenan como l"],a:"nasalizan la vocal anterior",h:"Di bem y sim en voz alta. ¿Qué le pasa a la vocal de antes?",e:"Nasalizan la vocal anterior.",w:[]},
 {id:"fonetica-119",t:"fonetica",k:"mc",q:"En filho, la lh suena como:",g:"",c:["ll","l","lh, las dos letras","j"],a:"ll",h:"¿Se leen las dos letras por separado, o forman un sonido solo?",e:"lh = la ll del español: filho, trabalho, olho.",w:[]},
 {id:"fonetica-120",t:"fonetica",k:"mc",q:"En banho, la nh suena como:",g:"",c:["ñ","n","nh, las dos letras","m"],a:"ñ",h:"El español tiene una letra sola para ese sonido. ¿Cuál es?",e:"nh = la ñ del español: banho, sonho, mañã se escribe manhã.",w:[]},
@@ -1708,7 +1708,7 @@ var B = [
 {id:"nosagente-12",t:"nosagente",k:"mc",q:"A professora viu ___ fazendo bagunça durante a aula.",g:"La profesora nos vio haciendo desorden durante la clase.",c:["a gente","agente","há gente","nós"],a:"a gente",h:"¿A quiénes vio? Y como objeto del verbo, ¿se dice nós o a gente?",e:"Viu a gente = nos vio. Como objeto se usa a gente, no nós.",w:[]},
 {id:"nosagente-13",t:"nosagente",k:"mc",q:"¿Cuál de estas frases está mal escrita?",g:"",c:["A gente demais nesse lugar.","Eles foram educados com a gente.","A gente gosta de dançar forró.","É bom ter pessoas com quem a gente possa contar."],a:"A gente demais nesse lugar.",h:"Una de ellas quiere decir «hay demasiada gente». ¿Cuál necesitaría el verbo haver en vez del pronombre?",e:"«A gente demais nesse lugar» se quedó sin verbo. Lo correcto es «Há gente demais nesse lugar».",w:[]},
 {id:"nosagente-14",t:"nosagente",k:"mc",q:"¿Cuál de las dos sirve también para hablar formalmente?",g:"",c:["nós","a gente","las dos por igual","ninguna de las dos"],a:"nós",h:"El material marca una de las dos como propia solo del habla informal. ¿Cuál será?",e:"Nós sirve tanto para lo formal como para lo informal. A gente es solo informal.",w:[]},
-{id:"nosagente-15",t:"nosagente",k:"w",q:"Escríbelo en portugués usando a gente: «Nosotros vamos a la playa.»",g:"",a:"a gente vai à praia",alt:["a gente vai à praia."],h:"Primero el verbo en la forma de ele/ela. Después ir + a + a praia: ¿qué sale de juntar esas dos aes?",e:"A gente vai à praia. Fíjate en la crase: a + a = à.",w:["contr"]},
+{id:"nosagente-15",t:"nosagente",k:"w",q:"Escríbelo en portugués usando a gente: «Nosotros vamos a la playa.»",g:"",a:"a gente vai à praia",alt:["a gente vai à praia."],h:"Primero el verbo en la forma de ele/ela. Después ir + a + a praia: ¿qué sale de juntar esas dos aes?",e:"A gente vai à praia. Con crase: a + a = à.",w:["contr"]},
 {id:"posse-1",t:"possessivos",k:"mc",q:"Deixei ___ coisas junto com as minhas. (você)",g:"Dejé tus cosas junto con las mías.",c:["suas","seus","sua","seu"],a:"suas",h:"Coisas es femenino y plural. ¿El posesivo concuerda con el dueño, o con la cosa?",e:"El posesivo concuerda con la cosa poseída: coisas → suas. En español «sus» no cambia de género; en portugués sí cambia.",w:["posse"]},
 {id:"posse-2",t:"possessivos",k:"mc",q:"Eu e meu colega já terminamos ___ atividades do dia.",g:"Mi colega y yo ya terminamos nuestras actividades del día.",c:["nossas","nossos","nossa","nosso"],a:"nossas",h:"Atividades es femenino plural. ¿Qué forma de nosso le corresponde?",e:"Atividades es femenino plural → nossas. El posesivo sigue al sustantivo, no a quien posee.",w:["posse"]},
 {id:"posse-3",t:"possessivos",k:"mc",q:"Estou com dor em ___ costas.",g:"Me duele la espalda.",c:["minhas","minha","meu","meus"],a:"minhas",h:"En portugués costas va siempre en plural, aunque la espalda en español sea singular. ¿Y entonces el posesivo?",e:"As costas es plural en portugués → minhas costas. El singular «la espalda» del español es lo que hace resbalar.",w:["posse"]},
@@ -1724,11 +1724,11 @@ var B = [
 {id:"posse-13",t:"possessivos",k:"mc",q:"O trabalho ___ é bom. (das professoras)",g:"El trabajo de ellas es bueno.",c:["delas","deles","dela","dele"],a:"delas",h:"Professoras son varias y femeninas. ¿Qué contracción sale?",e:"de + elas = delas.",w:[]},
 {id:"posse-14",t:"possessivos",k:"mc",q:"João já falou com o supervisor ___. (o supervisor do João)",g:"João ya habló con su supervisor. (el de João)",c:["dele","seu","dela","deles"],a:"dele",h:"«Seu supervisor» podría ser el de João o el de la persona con quien hablas. ¿Qué palabra lo deja claro?",e:"O supervisor dele = o do João, sin ambigüedad. Es la forma que el brasileño prefiere.",w:["posse"]},
 {id:"posse-15",t:"possessivos",k:"mc",q:"Depois da briga com o marido, ela fez ___ e as colocou na sala.",g:"Después de la pelea con el marido, hizo sus maletas y las puso en la sala.",c:["as malas dela","suas malas","as malas dele","malas suas"],a:"as malas dela",h:"«Suas malas» no dice si son de ella o de él. ¿Cuál de las opciones lo deja claro?",e:"As malas dela. Con «suas» no se sabe de quién son as malas.",w:["posse"]},
-{id:"posse-16",t:"possessivos",k:"mc",q:"¿Por qué los brasileños prefieren dele y dela a seu y sua?",g:"",c:["Porque seu e sua podem ser de você, dele, dela, deles ou delas","Porque seu e sua estão errados","Porque dele e dela são mais formais","Porque seu e sua não existem no Brasil"],a:"Porque seu e sua podem ser de você, dele, dela, deles ou delas",h:"Piensa en «A professora disse que a sua resposta estava errada». ¿De quién era la respuesta?",e:"Seu y sua sirven para muchas personas a la vez, así que generan ambigüedad. Dele, dela, deles y delas dejan claro de quién es.",w:[]},
+{id:"posse-16",t:"possessivos",k:"mc",q:"¿Por qué los brasileños prefieren dele y dela a seu y sua?",g:"",c:["Porque seu e sua podem ser de você, dele, dela, deles ou delas","Porque seu e sua estão errados","Porque dele e dela são mais formais","Porque seu e sua não existem no Brasil"],a:"Porque seu e sua podem ser de você, dele, dela, deles ou delas",h:"En «A professora disse que a sua resposta estava errada», ¿de quién es la respuesta?",e:"Seu y sua sirven para muchas personas a la vez, así que generan ambigüedad. Dele, dela, deles y delas dejan claro de quién es.",w:[]},
 {id:"posse-17",t:"possessivos",k:"w",q:"Escríbelo en portugués: «Esas son mis cosas.»",g:"",a:"essas são minhas coisas",alt:["essas são as minhas coisas"],h:"Coisas es femenino plural. ¿Qué forma tiene que tomar el posesivo entonces?",e:"Essas são minhas coisas.",w:["posse"]},
-{id:"exp-1",t:"expressoes",k:"mc",q:"No Brasil, «Pois não!» quer dizer:",g:"",c:["Claro, pode falar","Não, de jeito nenhum","Talvez","Não entendi"],a:"Claro, pode falar",h:"Parece una negación, pero es justo lo contrario. ¿Qué te contesta un mesero cuando lo llamas?",e:"Pois não! = claro, dígame. Es la trampa más grande de la lista para quien habla español: parece «pues no», pero es un sí.",w:[]},
+{id:"exp-1",t:"expressoes",k:"mc",q:"No Brasil, «Pois não!» quer dizer:",g:"",c:["Claro, pode falar","Não, de jeito nenhum","Talvez","Não entendi"],a:"Claro, pode falar",h:"Parece una negación, pero significa lo contrario. ¿Qué responde un mesero cuando lo llaman?",e:"Pois não = claro, dígame. Parece «pues no», pero es un sí.",w:[]},
 {id:"exp-2",t:"expressoes",k:"mc",q:"Você precisa passar entre duas pessoas. Você diz:",g:"",c:["Com licença","Desculpe","De nada","Pois não"],a:"Com licença",h:"El español usa perdón para pedir paso y también para disculparse. El portugués separa las dos. ¿Cuál es la de pedir paso?",e:"Com licença pide paso o permiso. Desculpe es para disculparse de algo que ya hiciste.",w:[]},
-{id:"exp-3",t:"expressoes",k:"mc",q:"Você chegou atrasado à aula. Você diz:",g:"",c:["Desculpe o atraso","Com licença o atraso","Pois não","De nada"],a:"Desculpe o atraso",h:"Ya llegaste tarde: ¿estás pidiendo paso, o estás pidiendo disculpas?",e:"Desculpe o atraso. Com licença serviría para entrar, no para disculparse.",w:[]},
+{id:"exp-3",t:"expressoes",k:"mc",q:"Você chegou atrasado à aula. Você diz:",g:"",c:["Desculpe o atraso","Com licença o atraso","Pois não","De nada"],a:"Desculpe o atraso",h:"La persona ya llegó tarde. ¿Pide paso o pide disculpas?",e:"Desculpe o atraso. Com licença serviría para entrar, no para disculparse.",w:[]},
 {id:"exp-4",t:"expressoes",k:"mc",q:"Uma mulher agradece. Ela diz:",g:"",c:["Obrigada","Obrigado","Obrigades","Obrigados"],a:"Obrigada",h:"En español gracias no cambia nunca. En portugués la palabra concuerda con quien habla. ¿Y si habla una mujer?",e:"Obrigada cuando quien habla es mujer. Concuerda con quien agradece, no con quien recibe.",w:[]},
 {id:"exp-5",t:"expressoes",k:"mc",q:"Um homem agradece. Ele diz:",g:"",c:["Obrigado","Obrigada","Obrigados","Obrigadas"],a:"Obrigado",h:"La misma regla, al revés. ¿Quién está hablando?",e:"Obrigado, porque quien habla es hombre.",w:[]},
 {id:"exp-6",t:"expressoes",k:"mc",q:"Alguém agradece a você. Você responde:",g:"",c:["De nada","Por favor","Com licença","Desculpe"],a:"De nada",h:"¿Cuál de las cuatro es el equivalente de «de nada»?",e:"De nada, por nada, o não há de quê.",w:[]},
@@ -1736,8 +1736,8 @@ var B = [
 {id:"exp-8",t:"expressoes",k:"mc",q:"___ você se chama?",g:"¿Cómo te llamas?",c:["Como","Qual","O que","Quem"],a:"Como",h:"Aquí no se pregunta cuál, sino de qué manera. ¿Qué palabra es esa?",e:"Como você se chama? — Eu me chamo...",w:[]},
 {id:"exp-9",t:"expressoes",k:"mc",q:"___ anos você tem?",g:"¿Cuántos años tienes?",c:["Quantos","Quanto","Quantas","Qual"],a:"Quantos",h:"Anos es masculino plural, y quanto va pegado a él. ¿Concuerda, entonces?",e:"Quantos anos você tem? — Eu tenho...",w:[]},
 {id:"exp-10",t:"expressoes",k:"mc",q:"El lunes, en portugués:",g:"",c:["segunda-feira","primeira-feira","lunes-feira","luna-feira"],a:"segunda-feira",h:"La semana portuguesa se cuenta desde el domingo. ¿Qué número le toca al lunes?",e:"Domingo, segunda, terça, quarta, quinta, sexta, sábado. Solo domingo y sábado tienen nombre propio.",w:[]},
-{id:"exp-11",t:"expressoes",k:"mc",q:"El miércoles, en portugués:",g:"",c:["quarta-feira","terça-feira","quinta-feira","quatro-feira"],a:"quarta-feira",h:"Cuenta desde el domingo: domingo, segunda, terça… ¿y el miércoles?",e:"Miércoles = quarta-feira, el cuarto día contando desde el domingo.",w:[]},
-{id:"exp-12",t:"expressoes",k:"mc",q:"El viernes, en portugués:",g:"",c:["sexta-feira","sétima-feira","seis-feira","quinta-feira"],a:"sexta-feira",h:"Contando desde el domingo, ¿qué número de día es el viernes?",e:"Sexta-feira. Fíjate en que sexta viene de seis, no de sete.",w:[]},
+{id:"exp-11",t:"expressoes",k:"mc",q:"El miércoles, en portugués:",g:"",c:["quarta-feira","terça-feira","quinta-feira","quatro-feira"],a:"quarta-feira",h:"Contando desde el domingo (domingo, segunda, terça…), ¿qué número es el miércoles?",e:"Miércoles = quarta-feira, el cuarto día contando desde el domingo.",w:[]},
+{id:"exp-12",t:"expressoes",k:"mc",q:"El viernes, en portugués:",g:"",c:["sexta-feira","sétima-feira","seis-feira","quinta-feira"],a:"sexta-feira",h:"Contando desde el domingo, ¿qué número de día es el viernes?",e:"Sexta-feira. Sexta viene de seis, no de sete.",w:[]},
 {id:"exp-13",t:"expressoes",k:"mc",q:"Hoje é quarta. ___ foi segunda.",g:"Hoy es miércoles. Anteayer fue lunes.",c:["Anteontem","Ontem","Amanhã","Depois de amanhã"],a:"Anteontem",h:"Del miércoles al lunes hay dos días hacia atrás. ¿Qué palabra dice eso?",e:"Anteontem, ontem, hoje, amanhã, depois de amanhã.",w:[]},
 {id:"exp-14",t:"expressoes",k:"mc",q:"Hoje é segunda. ___ será quarta.",g:"Hoy es lunes. Pasado mañana será miércoles.",c:["Depois de amanhã","Amanhã","Ontem","Anteontem"],a:"Depois de amanhã",h:"Dos días hacia adelante. ¿Cuál de las opciones lo dice con tres palabras?",e:"Depois de amanhã = pasado mañana.",w:[]},
 {id:"exp-15",t:"expressoes",k:"mc",q:"Você não entendeu o que a professora disse. Você pede:",g:"",c:["Poderia repetir, por favor?","Pois não?","De nada.","Com licença."],a:"Poderia repetir, por favor?",h:"¿Cuál de las cuatro pide que lo digan otra vez?",e:"Poderia repetir, por favor? También: Pode falar mais devagar, por favor?",w:[]},
@@ -1750,11 +1750,11 @@ var B = [
 {id:"alf-5",t:"alfabeto",k:"mc",q:"Como se lê a letra X?",g:"",c:["xis","equis","cs","chis"],a:"xis",h:"En español es «equis». ¿Cuál es la versión corta portuguesa?",e:"X = xis.",w:[]},
 {id:"alf-6",t:"alfabeto",k:"mc",q:"Como se lê a letra K?",g:"",c:["cá","ka","kappa","quê"],a:"cá",h:"En español es «ka». ¿Con qué letra la escribe el portugués?",e:"K = cá.",w:[]},
 {id:"alf-7",t:"alfabeto",k:"mc",q:"Você quer que alguém diga as letras de uma palavra, uma por uma. Você pergunta:",g:"",c:["Como se soletra?","Como se pronuncia?","Como se fala?","Qual é a letra?"],a:"Como se soletra?",h:"Deletrear, en español. ¿Cuál de los verbos portugueses es ese?",e:"Soletrar = deletrear. Como se soletra o seu nome?",w:[]},
-{id:"alf-8",t:"alfabeto",k:"mc",q:"O til (~) serve para:",g:"",c:["nasalizar a vogal","marcar a sílaba forte","abrir a vogal","separar sílabas"],a:"nasalizar a vogal",h:"En mãe y pão, ¿la marca te dice dónde va la fuerza, o cómo sale la vocal?",e:"El til nasaliza: mãe, pão, irmãs. No marca la fuerza, al contrario que la tilde española.",w:[]},
+{id:"alf-8",t:"alfabeto",k:"mc",q:"O til (~) serve para:",g:"",c:["nasalizar a vogal","marcar a sílaba forte","abrir a vogal","separar sílabas"],a:"nasalizar a vogal",h:"En mãe y pão, ¿el til indica la sílaba fuerte o el sonido de la vocal?",e:"El til nasaliza: mãe, pão, irmãs. No marca la fuerza, al contrario que la tilde española.",w:[]},
 {id:"alf-9",t:"alfabeto",k:"mc",q:"O acento grave, como em às duas horas, marca:",g:"",c:["a crase","a sílaba forte","uma vogal nasal","uma vogal fechada"],a:"a crase",h:"Esa à sale de juntar dos palabras. ¿Cómo se llama esa fusión?",e:"El acento grave solo marca la crase, la fusión de a con a: a + as = às.",w:["contr"]},
-{id:"alf-10",t:"alfabeto",k:"mc",q:"A cedilha (ç) só aparece antes de:",g:"",c:["a, o, u","e, i","todas as vogais","consoantes"],a:"a, o, u",h:"Delante de e o de i, la c ya suena como s por sí sola. ¿Hace falta la cedilla ahí?",e:"Ç solo antes de a, o, u: criança, açúcar, franês no la lleva.",w:[]},
+{id:"alf-10",t:"alfabeto",k:"mc",q:"A cedilha (ç) só aparece antes de:",g:"",c:["a, o, u","e, i","todas as vogais","consoantes"],a:"a, o, u",h:"Delante de e o de i, la c ya suena como s por sí sola. ¿Hace falta la cedilla ahí?",e:"Ç solo antes de a, o, u: criança, açúcar, francês no la lleva.",w:[]},
 {id:"alf-11",t:"alfabeto",k:"mc",q:"O trema (ü) no português do Brasil:",g:"",c:["já não se usa","usa-se em linguiça","usa-se antes de e","usa-se nos nomes"],a:"já não se usa",h:"¿Lo has visto en algo escrito después de 2009?",e:"El trema desapareció con la reforma de 2009: cinquenta y linguiça ya no lo llevan.",w:[]},
-{id:"alf-12",t:"alfabeto",k:"w",q:"Escríbelo en portugués: el nombre de la letra H",g:"",a:"agá",h:"¿Cómo dirías esa letra al deletrear tu nombre en portugués?",e:"H = agá. Es la que más se aparta del español.",w:[]},
+{id:"alf-12",t:"alfabeto",k:"w",q:"Escríbelo en portugués: el nombre de la letra H",g:"",a:"agá",h:"¿Cómo se llama esa letra al deletrear en portugués?",e:"H = agá. Es la que más se aparta del español.",w:[]},
 {id:"num-1",t:"numeros",k:"mc",q:"Tenho ___ irmãs.",g:"Tengo dos hermanas.",c:["duas","dois","dúas","doas"],a:"duas",h:"En español dos no cambia nunca. En portugués sí. Irmãs es femenino: ¿qué forma toca?",e:"Duas irmãs. Dois y duas concuerdan en género — es la diferencia que el español no entrena.",w:[]},
 {id:"num-2",t:"numeros",k:"mc",q:"Tenho ___ irmãos.",g:"Tengo dos hermanos.",c:["dois","duas","dos","doises"],a:"dois",h:"Irmãos es masculino. ¿Y la forma masculina del 2?",e:"Dois irmãos.",w:[]},
 {id:"num-3",t:"numeros",k:"mc",q:"Comprei ___ camisa.",g:"Compré una camisa.",c:["uma","um","umas","uns"],a:"uma",h:"Camisa es femenino singular. ¿Qué forma del 1 le corresponde?",e:"Uma camisa. Um y uma concuerdan, igual que en español.",w:[]},
@@ -1775,7 +1775,7 @@ var B = [
 {id:"num-18",t:"numeros",k:"mc",q:"O número 60 escreve-se:",g:"",c:["sessenta","sesenta","secenta","seissenta"],a:"sessenta",h:"¿Lleva una s en medio como en español, o dos?",e:"60 = sessenta, con doble s.",w:[]},
 {id:"num-19",t:"numeros",k:"mc",q:"O número 32 lê-se:",g:"",c:["trinta e dois","trinta dois","treinta e dois","trinta e doze"],a:"trinta e dois",h:"El portugués une la decena y la unidad con algo que el español no pone. ¿Con qué?",e:"32 = trinta e dois. De 21 en adelante siempre va una e entre las partes.",w:[]},
 {id:"num-20",t:"numeros",k:"w",q:"Escríbelo en portugués: el número 15",g:"",a:"quinze",h:"Está entre catorze y dezesseis. ¿Cómo se escribe?",e:"15 = quinze.",w:[]},
-{id:"num-21",t:"numeros",k:"mc",q:"O ordinal de 3 é:",g:"",c:["terceiro","tercero","treceiro","terço"],a:"terceiro",h:"¿Cómo dirías el tercer piso en portugués: o ___ andar?",e:"3º = terceiro. Concuerda como un adjetivo: o terceiro andar, a terceira vez.",w:[]},
+{id:"num-21",t:"numeros",k:"mc",q:"O ordinal de 3 é:",g:"",c:["terceiro","tercero","treceiro","terço"],a:"terceiro",h:"¿Cómo se dice el tercer piso en portugués: o ___ andar?",e:"3º = terceiro. Concuerda como un adjetivo: o terceiro andar, a terceira vez.",w:[]},
 {id:"num-22",t:"numeros",k:"mc",q:"O ordinal de 9 é:",g:"",c:["nono","noveno","novo","nonavo"],a:"nono",h:"En español es noveno. ¿El portugués lo alarga o lo acorta?",e:"9º = nono, nunca noveno.",w:[]},
 {id:"num-23",t:"numeros",k:"mc",q:"Os dias da semana vêm dos ordinais. A terça-feira corresponde a:",g:"",c:["terceiro","segundo","quarto","primeiro"],a:"terceiro",h:"Si la semana empieza en domingo, ¿qué lugar ocupa el martes?",e:"Terça-feira es el martes, el tercer día: sale de terceiro, aunque se diga terça.",w:[]},
 {id:"pres-0",t:"presente",k:"mc",q:"Eu ___ português todos os dias.",g:"Yo hablo portugués todos los días.",c:["falo","fala","falas","falamos"],a:"falo",h:"¿Qué terminación le toca a eu en los verbos en -ar?",e:"Eu falo. La casilla de eu termina en -o en las tres conjugaciones.",w:[]},
@@ -1795,7 +1795,7 @@ var B = [
 {id:"pret-1",t:"preterito",k:"mc",q:"Eles ___ por você durante duas horas.",g:"Ellos te esperaron dos horas.",c:["esperaram","esperam","esperavam","esperou"],a:"esperaram",h:"El sujeto es plural y la acción ya acabó. ¿Qué terminación junta las dos cosas?",e:"Eles esperaram. El plural del pasado en -ar es -aram; -am sin r sería el presente.",w:[]},
 {id:"pret-2",t:"preterito",k:"mc",q:"Você ___ um cachorro-quente?",g:"¿Pediste un perro caliente?",c:["pediu","pediste","pedia","pedi"],a:"pediu",h:"Pedir es de la tercera conjugación. ¿Qué lleva você en el pasado?",e:"Você pediu. En -ir el pasado va -i, -iu, -imos, -iram.",w:["voce-2p"]},
 {id:"pret-3",t:"preterito",k:"mc",q:"Eu ___ uma comida muito gostosa.",g:"Hice una comida muy rica.",c:["fiz","fez","fazia","fazi"],a:"fiz",h:"Fazer cambia de radical en el pasado. ¿Qué forma corta le queda a eu?",e:"Eu fiz, você fez, nós fizemos, eles fizeram.",w:["pret-irreg"]},
-{id:"pret-4",t:"preterito",k:"mc",q:"A Rainha da Inglaterra ___ no Brasil em 1968.",g:"La Reina de Inglaterra estuvo en Brasil en 1968.",c:["esteve","estive","estava","estou"],a:"esteve",h:"El sujeto es ella, no yo. ¿Cuál de las dos formas parecidas le toca?",e:"Eu estive, ela esteve. Se parecen mucho y se cambian una por otra sin darse cuenta.",w:["pret-irreg"]},
+{id:"pret-4",t:"preterito",k:"mc",q:"A Rainha da Inglaterra ___ no Brasil em 1968.",g:"La Reina de Inglaterra estuvo en Brasil en 1968.",c:["esteve","estive","estava","estou"],a:"esteve",h:"El sujeto es ella, no yo. ¿Cuál de las dos formas parecidas le toca?",e:"Eu estive, ela esteve. Se parecen mucho y es fácil confundirlas.",w:["pret-irreg"]},
 {id:"pret-5",t:"preterito",k:"mc",q:"Eles me ___ tudo que aconteceu.",g:"Ellos me dijeron todo lo que pasó.",c:["disseram","diziam","dizeram","disse"],a:"disseram",h:"¿Cuál es el radical de dizer en el pasado?",e:"Disse, disse, dissemos, disseram. El radical pasa a diss- con doble s.",w:["pret-irreg"]},
 {id:"pret-6",t:"preterito",k:"mc",q:"Elas ___ todo o dinheiro no cofre.",g:"Ellas pusieron todo el dinero en la caja fuerte.",c:["puseram","punham","ponharam","pôs"],a:"puseram",h:"Pôr hace pus en la casilla de eu. ¿Cómo sigue en plural?",e:"Pus, pôs, pusemos, puseram.",w:["pret-irreg"]},
 {id:"pret-7",t:"preterito",k:"mc",q:"No fim de semana passado nós ___ feijoada.",g:"El fin de semana pasado hicimos feijoada.",c:["fizemos","fazemos","faziamos","fizeram"],a:"fizemos",h:"¿El radical del pasado de fazer es faz- o fiz-?",e:"Nós fizemos. El radical es fiz- en todo el pasado menos en fez.",w:["pret-irreg"]},
@@ -1812,7 +1812,7 @@ var B = [
 {id:"part-4",t:"participio",k:"mc",q:"Eu ainda não tinha ___ a carta. (escrever)",g:"Todavía no había escrito la carta.",c:["escrito","escrevido","escrevendo","escreveu"],a:"escrito",h:"Escrever tampoco regulariza su participio. ¿Cuál es la forma corta?",e:"Escrever da escrito: tinha escrito.",w:[]},
 {id:"part-5",t:"participio",k:"mc",q:"Ela tinha ___ a verdade para todos. (dizer)",g:"Ella había dicho la verdad a todos.",c:["dito","dizido","dizendo","disse"],a:"dito",h:"El español dice dicho. ¿Cuál es la forma portuguesa, igual de corta?",e:"Dizer da dito.",w:[]},
 {id:"part-6",t:"participio",k:"mc",q:"Você já tinha ___ esse filme? (ver)",g:"¿Ya habías visto esta película?",c:["visto","vido","vendo","viu"],a:"visto",h:"Ver tiene el mismo participio corto que en español. ¿Cuál es?",e:"Ver da visto: já tinha visto.",w:[]},
-{id:"part-7",t:"participio",k:"mc",q:"Eles tinham ___ os livros na caixa. (pôr)",g:"Habían puesto los libros en la caja.",c:["posto","pondo","pôsto","puseram"],a:"posto",h:"El español dice puesto. ¿Qué queda de pôr al quitarle la r y el acento?",e:"Pôr da posto. Fíjate en que pondo es su gerundio, no su participio.",w:[]},
+{id:"part-7",t:"participio",k:"mc",q:"Eles tinham ___ os livros na caixa. (pôr)",g:"Habían puesto los libros en la caja.",c:["posto","pondo","pôsto","puseram"],a:"posto",h:"El español dice puesto. ¿Qué queda de pôr al quitarle la r y el acento?",e:"Pôr da posto. Pondo es el gerundio, no el participio.",w:[]},
 {id:"part-8",t:"participio",k:"mc",q:"O particípio de fazer é ___.",g:"El participio de hacer es hecho.",c:["feito","fazido","fazendo","fez"],a:"feito",h:"Fazer también acorta su participio. ¿Cuál se parece al español hecho?",e:"Fazer da feito: já tinha feito.",w:[]},
 {id:"part-9",t:"participio",k:"mc",q:"Ele tinha ___ cedo naquele dia. (vir)",g:"Él había venido temprano ese día.",c:["vindo","vido","vinho","veio"],a:"vindo",h:"Vir no sigue la regla de -ir. ¿A qué otra forma de vir se parece el participio?",e:"Vir da vindo, igual que su gerundio. Solo la frase dice cuál de los dos es.",w:[]},
 {id:"part-10",t:"participio",k:"mc",q:"Como se diz «Hoy he comido muy bien»?",g:"",c:["Hoje comi muito bem.","Hoje tenho comido muito bem.","Hoje hei comido muito bem.","Hoje estou comido muito bem."],a:"Hoje comi muito bem.",h:"El español usa he + participio para algo que acaba de pasar. ¿Qué tiempo cubre eso en portugués?",e:"Hoje comi muito bem. Tenho comido existe, pero quiere decir «vengo comiendo»: una acción que se repite.",w:[]},
@@ -1873,7 +1873,7 @@ var B = [
 {id:"ind-1",t:"indefinidos",k:"mc",q:"Ele conhece ___ que já visitou mais de dez países.",g:"Él conoce a alguien que ya visitó más de diez países.",c:["alguém","algum","alguma","ninguém"],a:"alguém",h:"¿Se está nombrando una cosa o una persona sin decir quién?",e:"Alguém apunta a una persona indeterminada, y no cambia nunca de forma.",w:[]},
 {id:"ind-2",t:"indefinidos",k:"mc",q:"Eu fui até sua casa, mas ___ estava lá.",g:"Fui hasta tu casa, pero no había nadie.",c:["ninguém","nenhum","nada","alguém"],a:"ninguém",h:"Lo que falta es una persona, no una cosa. ¿Cuál de las invariables es esa?",e:"Ninguém es el contrario de alguém, y es invariable.",w:[]},
 {id:"ind-3",t:"indefinidos",k:"mc",q:"Eu não tenho ___, estou lisa.",g:"No tengo nada, estoy sin plata.",c:["nada","ninguém","nenhum","nenhuma"],a:"nada",h:"Lo que falta son cosas, no personas. ¿Cuál es el contrario de tudo?",e:"Nada es el contrario de tudo, y tampoco cambia de forma.",w:["tudo-todo"]},
-{id:"ind-4",t:"indefinidos",k:"mc",q:"Não tenho ___ problema com ela.",g:"No tengo ningún problema con ella.",c:["nenhum","nenhuma","nenhuns","nenhumas"],a:"nenhum",h:"Problema termina en -a, pero ¿de qué género es en portugués?",e:"O problema es masculino, así que nenhum problema. El final en -a engaña.",w:[]},
+{id:"ind-4",t:"indefinidos",k:"mc",q:"Não tenho ___ problema com ela.",g:"No tengo ningún problema con ella.",c:["nenhum","nenhuma","nenhuns","nenhumas"],a:"nenhum",h:"Problema termina en -a, pero ¿de qué género es en portugués?",e:"O problema es masculino, así que nenhum problema, aunque termine en -a.",w:[]},
 {id:"ind-5",t:"indefinidos",k:"mc",q:"Comprei um presente para ___ criança.",g:"Compré un regalo para cada niño.",c:["cada","cadas","toda","todas"],a:"cada",h:"¿Tiene plural esta palabra?",e:"Cada es invariable y no se pluraliza: cada criança, cada um, cada uma.",w:[]},
 {id:"ind-6",t:"indefinidos",k:"mc",q:"Nós bebemos ___ cervejas ontem.",g:"Tomamos muchas cervezas ayer.",c:["muitas","muito","muitos","muita"],a:"muitas",h:"Cervejas es femenino plural. ¿Y el indefinido que lo acompaña?",e:"Muitas cervejas. Muito concuerda siempre que acompañe a un sustantivo.",w:[]},
 {id:"ind-7",t:"indefinidos",k:"mc",q:"___ problemas que surjam, contem comigo.",g:"Cualesquiera problemas que surjan, cuenten conmigo.",c:["Quaisquer","Qualquers","Qualquer","Quaisqueres"],a:"Quaisquer",h:"El plural de esta palabra no se forma al final. ¿Dónde se forma?",e:"Qualquer da quaisquer: el plural entra por dentro de la palabra.",w:[]},
@@ -1893,7 +1893,7 @@ var B = [
 {id:"hor-9",t:"horas",k:"mc",q:"Como se diz 11h50?",g:"Son las doce menos diez.",c:["São dez para a meia-noite","São dez para meia-noite","São dez para as meia-noite","É dez para a meia-noite"],a:"São dez para a meia-noite",h:"Meia-noite es femenina y singular. ¿Qué artículo le toca detrás de para?",e:"São dez para a meia-noite.",w:[]},
 {id:"hor-10",t:"horas",k:"mc",q:"São seis horas ___.",g:"Son las seis en punto.",c:["em ponto","em punto","no ponto","de ponto"],a:"em ponto",h:"¿Con em o con no se dice en punto?",e:"Em ponto: são seis horas em ponto.",w:[]},
 {id:"hor-11",t:"horas",k:"w",q:"Escríbelo en portugués: “Es la una y media.”",g:"",a:"é uma hora e meia",alt:["é uma e meia"],h:"¿Una hora lleva é o são? ¿Y media se dice meia o metade?",e:"É uma hora e meia.",w:[]},
-{id:"fam-0",t:"familia",k:"mc",q:"O irmão da minha mãe é meu ___.",g:"El hermano de mi madre es mi tío.",c:["tio","sobrinho","primo","cunhado"],a:"tio",h:"¿Qué parentesco tienes tú con el hermano de tu madre?",e:"O irmão da mãe ou do pai é o tio.",w:[]},
+{id:"fam-0",t:"familia",k:"mc",q:"O irmão da minha mãe é meu ___.",g:"El hermano de mi madre es mi tío.",c:["tio","sobrinho","primo","cunhado"],a:"tio",h:"¿Qué parentesco hay con el hermano de la madre?",e:"O irmão da mãe ou do pai é o tio.",w:[]},
 {id:"fam-1",t:"familia",k:"mc",q:"O filho do meu irmão é meu ___.",g:"El hijo de mi hermano es mi sobrino.",c:["sobrinho","neto","primo","genro"],a:"sobrinho",h:"En español es sobrino. ¿Qué letras cambian al pasarlo?",e:"Sobrinho, con nh.",w:[]},
 {id:"fam-2",t:"familia",k:"mc",q:"O pai do meu pai é meu ___.",g:"El padre de mi padre es mi abuelo.",c:["avô","avó","bisavô","sogro"],a:"avô",h:"Las dos primeras solo se diferencian por el acento. ¿Cuál es el masculino?",e:"Avô con ô es el abuelo; avó con ó es la abuela.",w:[]},
 {id:"fam-3",t:"familia",k:"mc",q:"A mãe da minha mãe é minha ___.",g:"La madre de mi madre es mi abuela.",c:["avó","avô","sogra","madrasta"],a:"avó",h:"¿Qué acento lleva la forma femenina?",e:"Avó con ó. Es la única letra que la separa de avô.",w:[]},
@@ -1903,7 +1903,7 @@ var B = [
 {id:"fam-7",t:"familia",k:"mc",q:"A nova esposa do meu pai é minha ___.",g:"La nueva esposa de mi padre es mi madrastra.",c:["madrasta","madrinha","sogra","enteada"],a:"madrasta",h:"El español pone una r de más. ¿Dónde está?",e:"Madrasta, sin la r de madrastra. El masculino es padrasto.",w:[]},
 {id:"fam-8",t:"familia",k:"mc",q:"Os meus ___ são o meu pai e a minha mãe.",g:"Mis padres son mi padre y mi madre.",c:["pais","países","padres","parentes"],a:"pais",h:"¿Cuál de las dos primeras lleva acento, y qué significa esa?",e:"Os pais son los padres. Os países, con acento, son los países.",w:[]},
 {id:"fam-9",t:"familia",k:"mc",q:"O filho mais novo da família é o ___.",g:"El hijo menor de la familia.",c:["caçula","mais velho","do meio","afilhado"],a:"caçula",h:"¿Qué palabra brasileña nombra al menor de todos los hermanos?",e:"O caçula es el menor. También se dice o filho mais novo.",w:[]},
-{id:"fam-10",t:"familia",k:"mc",q:"Quem me batizou é meu ___.",g:"Quien me bautizó es mi padrino.",c:["padrinho","padrasto","afilhado","sogro"],a:"padrinho",h:"Cuidado con el que se le parece: ¿cuál es el padrino y cuál el padrastro?",e:"O padrinho es el padrino; o padrasto es el padrastro.",w:[]},
+{id:"fam-10",t:"familia",k:"mc",q:"Quem me batizou é meu ___.",g:"Quien me bautizó es mi padrino.",c:["padrinho","padrasto","afilhado","sogro"],a:"padrinho",h:"Padrinho y padrasto se parecen. ¿Cuál es el padrino y cuál el padrastro?",e:"O padrinho es el padrino; o padrasto es el padrastro.",w:[]},
 {id:"fam-11",t:"familia",k:"w",q:"Escríbelo en portugués: “mi abuela y mi hermana”",g:"",a:"minha avó e minha irmã",alt:["a minha avó e a minha irmã"],h:"¿Qué acento lleva la abuela, y cómo termina hermana?",e:"Minha avó e minha irmã.",w:[]},
 {id:"rou-0",t:"roupas",k:"mc",q:"Como se diz falda?",g:"la falda",c:["a saia","a calça","a blusa","a camisola"],a:"a saia",h:"¿Esta prenda es masculina o femenina en portugués?",e:"A saia es la falda.",w:[]},
 {id:"rou-1",t:"roupas",k:"mc",q:"Como se diz pantalón?",g:"el pantalón",c:["a calça","o calção","a calcinha","o terno"],a:"a calça",h:"En español es masculino. ¿Y en portugués, qué género y qué número?",e:"A calça: femenina y en singular. A calcinha es la ropa interior.",w:[]},
@@ -2441,7 +2441,7 @@ var GEN = [
   return {q:s[0]+" "+s[1]+" ___ "+n[1]+".", g:s[2]+" "+n[2]+".",
     c:["do","da","dos","das"], a:DE[n[0]],
     h:"¿Qué artículo lleva "+n[1]+"? Ahora fusiónalo con de.",
-    e:"de + "+n[0]+" = "+DE[n[0]]+". Ojo: el género del español puede no coincidir con el del portugués."};
+    e:"de + "+n[0]+" = "+DE[n[0]]+". El género en español puede no coincidir con el del portugués."};
 }},
 { id:"g-gostar-inf", t:"gostar", w:["de-inf"], make:function(){
   var s = r(GOSTAR), v = r(INF);
@@ -2520,7 +2520,7 @@ var GEN = [
   var L = r(LETRAS), names = LETRAS.map(function(x){ return x[1]; });
   return {q:"Como se lê a letra " + L[0] + "?", g:"¿Cómo se lee la letra " + L[0] + "?",
     c:others(names, L[1], 4), a:L[1],
-    h:"¿Cómo dirías esa letra al deletrear tu nombre en portugués?",
+    h:"¿Cómo se llama esa letra al deletrear en portugués?",
     e:L[0] + " = " + L[1] + "."};
 }},
 { id:"g-numeros", t:"numeros", w:[], make:function(){
@@ -2558,7 +2558,7 @@ var GEN = [
   return {q:"O ant\u00f4nimo de " + ask + " \u00e9:",
     g:"\u00bfCu\u00e1l es el ant\u00f3nimo de " + esAsk + "?",
     c:others(pool, ans, 4), a:ans,
-    h:"Si " + ask + " es " + esAsk + ", \u00bfc\u00f3mo dir\u00edas lo contrario en portugu\u00eas?",
+    h:"Si " + ask + " es " + esAsk + ", \u00bfcu\u00e1l es su contrario en portugu\u00e9s?",
     e:ask + " \u2014 " + ans + ". En espa\u00f1ol, " + esAsk + " \u2014 " + esAns + "."};
 }},
 /* the a gente trap, drawn fresh: same meaning, different verb form */
@@ -2588,7 +2588,7 @@ var GEN = [
   return {q:"Em " + W[0] + ", " + W[1] + " soa como:",
     g:"En " + W[0] + ", " + W[2] + " suena como:",
     c:others(sons, W[3], 4), a:W[3],
-    h:"¿Cómo dirías " + W[0] + " en voz alta, a la brasileña?",
+    h:"¿Cómo se pronuncia " + W[0] + " en portugués de Brasil?",
     e:W[0] + ": " + W[2] + " suena " + W[3] + "."};
 }},
 /* the whole range, so the drill never runs out of numbers to ask about */
@@ -2680,7 +2680,7 @@ var GEN = [
   var f = r(FAM);
   return {q:f[0], g:f[5],
     c:[f[1],f[2],f[3],f[4]], a:f[1],
-    h:"Sigue el parentesco paso a paso. ¿Qué eres tú de esa persona?",
+    h:"¿Qué parentesco resulta al seguir la relación paso a paso?",
     e:f[0].replace("___", f[1])};
 }},
 { id:"g-roupas", t:"roupas", w:[], make:function(){
@@ -2845,13 +2845,13 @@ var VERBS = [
    n:"Eu peço con ç. El gerundio deja la vocal quieta: pedindo, nunca pidindo."},
   {v:"preferir", es:"preferir", cl:"ir", gr:"semi", c:"o verde",
    pres:["prefiro","prefere","preferimos","preferem"],
-   n:"La e del radical se abre en i solo en eu prefiro."},
+   n:"La e del radical cambia a i solo en eu prefiro."},
   {v:"vestir", es:"vestir", cl:"ir", gr:"semi", c:"o uniforme",
    pres:["visto","veste","vestimos","vestem"],
    n:"La e del radical se cierra en i en la casilla de eu: eu visto o uniforme."},
   {v:"subir", es:"subir", cl:"ir", gr:"semi", c:"a escada",
    pres:["subo","sobe","subimos","sobem"],
-   n:"Aquí no se mueve la casilla de eu, se mueven otras dos: ele sobe y eles sobem abren la u en o."},
+   n:"La forma de eu no cambia; cambian otras dos: ele sobe y eles sobem, con o en lugar de u."},
   {v:"seguir", es:"seguir", cl:"ir", gr:"semi", c:"a receita",
    pres:["sigo","segue","seguimos","seguem"],
    n:"Eu sigo deja caer la u que las otras tres necesitan para sonar igual: segue, seguimos, seguem."},
@@ -2906,7 +2906,7 @@ var VERBS = [
    n:"Vem es uno y vêm son varios. Y su gerundio, vindo, es igual que el participio."},
   {v:"pôr", es:"poner", cl:"or", gr:"irreg", c:"a mesa", gx:"ponendo", pp:"posto",
    pres:["ponho","põe","pomos","põem"], pret:["pus","pôs","pusemos","puseram"],
-   n:"El único verbo en -or de la clase, y aun así su gerundio sale como los demás: pondo."},
+   n:"Base de la familia en -or (compor, propor, supor...). Su gerundio sigue la regla general: pondo."},
   {v:"dar", es:"dar", cl:"ar", gr:"irreg", c:"um presente",
    pres:["dou","dá","damos","dão"], pret:["dei","deu","demos","deram"],
    n:"Dá con acento es el verbo dar; da sin acento es de + a."},
@@ -3953,8 +3953,8 @@ function tabTreinar(fl, pend){
        that is the one moment a new user needs to hear it. */
     h += '<p class="tail">No se recopila nada: sin cuentas, sin anal\u00edtica, '
        + 'sin servidor propio. El progreso vive en cada tel\u00e9fono. Si el '
-       + 'contenido se actualiza, lo ver\u00e1s la pr\u00f3xima vez que abras o '
-       + 'refresques la p\u00e1gina.</p>';
+       + 'contenido se actualiza, el cambio aparece la pr\u00f3xima vez que se abre '
+       + 'o se recarga la p\u00e1gina.</p>';
   }
   h += '</div>';
 
@@ -4091,8 +4091,7 @@ function tabVerbos(){
        + '<span class="go">›</span></button>';
   });
   h += '</div></div>';
-  h += '<p class="tail">Las preguntas salen de estas mismas tablas, así que lo que '
-     + 'practicas es lo que acabas de leer.</p>';
+  h += '<p class="tail">Las preguntas se generan a partir de estas mismas tablas.</p>';
   return h + '</div>';
 }
 
@@ -4346,7 +4345,7 @@ function provaReport(s){
   h += '<p class="sub">' + (weak.length
       ? 'Estude primeiro: <b>'
         + weak.slice(0, 2).map(function(r){ return esc(r.name); }).join('</b> e <b>') + '</b>.'
-      : 'Nenhum ponto abaixo de 80%. Dá para entrar na prova.') + '</p>';
+      : 'Nenhum ponto abaixo de 80%.') + '</p>';
   return h;
 }
 
@@ -4514,8 +4513,8 @@ function answer(v, btn){
     if(btn){ btn.classList.add("wrong","stamp"); btn.disabled = true; }
     var gap = accentMiss(it, v);
     var lead = gap ? "Quase" : "Pense de novo";
-    var say  = gap ? ("Te falta " + gap.mark + ": " + gap.word)
-                   : (it.h || "Vuelve a mirar la palabra que va justo antes y justo después del espacio.");
+    var say  = gap ? ("Falta " + gap.mark + ": " + gap.word)
+                   : (it.h || "La palabra justo antes y justo después del espacio decide la respuesta.");
     fb.innerHTML = '<div class="mark hint stamp"><span class="lead">'+lead+'</span>'+esc(say)+'</div>';
     if(it.k === "w"){ var inp = app.querySelector(".write"); inp.value=""; inp.focus(); }
     return;
@@ -4570,7 +4569,7 @@ function done(){
         + '<div class="wrap screen"><div class="card">';
   h += '<p class="score">'+right+' <em>de '+ses.base+'</em></p>';
   h += '<p class="sub">' + (ses.prova
-        ? 'Sem dicas e sem segunda tentativa \u2014 \u00e9 a nota que a prova te daria hoje.'
+        ? 'Sem dicas e sem segunda tentativa \u2014 \u00e9 a nota que a prova daria hoje.'
         : '+'+ses.gained+' pontos nesta rodada.') + '</p>';
   if(ses.prova) h += provaReport(ses);
 
