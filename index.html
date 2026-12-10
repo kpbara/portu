@@ -1158,8 +1158,9 @@ var LESSONS = [
          ["venir","vim / veio / viemos / vieram"],
          ["dar","dei / deu / demos / deram"],
          ["poner","pus / pôs / pusemos / puseram"],
+         ["caber","coube / coube / coubemos / couberam"],
          ["ser y ir","fui / foi / fomos / foram"]],
-  rule:"Casi todos usan una raíz nueva que se repite en las cuatro formas: estiv-, tiv-, fiz-, diss-, pud-, quis-, soub-, troux-, pus-. En dizer, querer, saber y trazer, además, eu y ele tienen la misma forma: disse y disse, quis y quis.",
+  rule:"Casi todos usan una raíz nueva que se repite en las cuatro formas: estiv-, tiv-, fiz-, diss-, pud-, quis-, soub-, troux-, coub-, pus-. En dizer, querer, saber, trazer y caber, además, eu y ele tienen la misma forma: disse y disse, quis y quis. Haver, que en Brasil casi solo se usa como há, hace houve en el pasado: ontem houve uma festa.",
   trap:"Ser e ir comparten las cuatro formas: fui, foi, fomos, foram. Eu fui ao banco es ir, y eu fui professor es ser. Lo decide lo que viene después: un lugar indica ir, una cualidad indica ser."
 },
 {
@@ -1291,7 +1292,7 @@ var LESSONS = [
 },
 {
   id:"plurais-ao", name:"As três saídas do -ão", pick:{topic:"plurais"},
-  hook:"Las palabras en -ão tienen tres plurales: -ões, -ães y -ãos. No hay regla que los distinga.",
+  hook:"Las palabras en -ão tienen tres plurales: -ões, -ães y -ãos. El portugués no da ninguna señal, pero el español casi siempre sí. Mira la columna de la izquierda antes de leer la regla.",
   pairs:[["el avión","o avião / os aviões"],
          ["el camión","o caminhão / os caminhões"],
          ["el castigo","a punição / as punições"],
@@ -1306,8 +1307,8 @@ var LESSONS = [
          ["el hermano","o irmão / os irmãos"],
          ["el huérfano","o órfão / os órfãos"],
          ["el grano","o grão / os grãos"]],
-  rule:"Tres salidas y ninguna señal que las anuncie. La mayoría hace -ões: aviões, caminhões, punições, porões, leões, balões. Un puñado hace -ães: pães, alemães, capitães, cães. Y unas pocas solo añaden la s: irmãos, cidadãos, órfãos, grãos.",
-  trap:"-ões es el más frecuente, pero varias de las palabras más usadas están en los otros dos grupos: pães, cães, irmãos y alemães. Cão hace cães, nunca cãos."
+  rule:"La pista está en el español. Si la palabra española acaba en -ón, el plural es -ões: avión, camión, león. Si acaba en -án o en -an, es -ães: alemán, capitán, pan. Si acaba en -ano, es -ãos: hermano, ciudadano, huérfano, grano. El grupo de -ões es el más grande: aviões, caminhões, punições, leões, balões. El de -ães es un puñado: pães, alemães, capitães, cães. El de -ãos, unas pocas: irmãos, cidadãos, órfãos, grãos.",
+  trap:"La pista no funciona cuando la palabra española es otra: cão es perro y hace cães, nunca cãos; porão es sótano y hace porões. Si no hay palabra parecida, -ões es la apuesta más segura, porque es el grupo más grande."
 },
 {
   id:"diminutivos", name:"-inho ou -zinho", pick:{topic:"diminutivos"},
@@ -1325,7 +1326,7 @@ var LESSONS = [
          ["la ciudadita","a cidade / cidadezinha"],
          ["la manita","a mão / mãozinha"]],
   rule:"-inho e -inha es el normal, y la palabra pierde su vocal final: casa da casinha, copo da copinho, santo da santinho. Se usa -zinho cuando la palabra termina en sílaba tónica (café, mulher, papel, anel, só), en dos vocales juntas (pai, boa, relógio), en sonido nasal (bom, homem, mãe, irmão, avião, mão) o en -dade (cidade, saudade, verdade). Las que acaban en -s o en -z llevan -inho: tênis da tenisinho, arroz da arrozinho, nariz da narizinho.",
-  trap:"Saco no hace sacinho sino saquinho, y frasco hace frasquinho: la c pasa a qu para que el sonido no cambie. Cheio y feio son las dos excepciones de la lista: cheiinho y feiinho, con dos i seguidas."
+  trap:"Saco no hace sacinho sino saquinho, y frasco hace frasquinho: la c pasa a qu para que el sonido no cambie. Lo mismo con amigo, que hace amiguinho, y con praça, que pierde la cedilla: pracinha. Las que ya acaban en -inho admiten -zinho para insistir: golfinho da golfinhozinho, rainha da rainhazinha. Cheio y feio son las dos excepciones de la lista: cheiinho y feiinho, con dos i seguidas."
 },
 {
   id:"diminutivos-uso", name:"Não é só tamanho", pick:{topic:"diminutivos"},
@@ -1355,8 +1356,10 @@ var LESSONS = [
          ["nadie","ninguém"],
          ["todo, la totalidad","tudo"],
          ["nada","nada"],
-         ["cada","cada"]],
-  rule:"Los variables concuerdan en género y número con el sustantivo, igual que un adjetivo: algum livro, alguma casa, alguns livros, algumas casas. Los invariables tienen una sola forma y no admiten plural: alguém, ninguém, tudo, nada, cada.",
+         ["cada","cada"],
+         ["cualquiera (persona)","qualquer um / qualquer uma"],
+         ["otra persona, los demás","outrem"]],
+  rule:"Los variables concuerdan en género y número con el sustantivo, igual que un adjetivo: algum livro, alguma casa, alguns livros, algumas casas. Los invariables tienen una sola forma y no admiten plural: alguém, ninguém, tudo, nada, cada. Outrem quiere decir otra persona y es de registro formal: no mexas no que é de outrem.",
   trap:"Qualquer hace el plural por dentro: quaisquer, no qualquers. Y cada nunca va solo ni se pluraliza: cada criança, cada um, cada uma. Cadas no existe."
 },
 {
