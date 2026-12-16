@@ -441,6 +441,16 @@ window.addEventListener("appinstalled", function(){
   .mark.hint .lead{color:var(--blue)}
   /* the rule leads; anything beside it sits on its own line */
   .extra{display:block;margin-top:6px}
+  /* the verb behind a drill item: infinitive, then its four persons */
+  .vmini{display:block;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+  .vmini .vh{display:block;font-size:17px;margin-bottom:2px}
+  .vmini .vh small{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-left:8px}
+  .conj.mini{display:block}
+  .conj.mini .tr{display:flex;align-items:baseline;padding:3px 0}
+  .conj.mini .pes{flex:0 0 46%;font-family:var(--sans);font-size:12.5px;color:var(--muted)}
+  .conj.mini .fo{font-size:15.5px}
+  .conj.mini .on .fo{font-weight:700}
+  .conj.mini .on .pes{color:var(--ink)}
 
   /* ---------- topics as a grid, not a wall of rows ---------- */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -3051,7 +3061,8 @@ var GEN = [
     c:v[1].slice(), a:v[1][p[2]],
     h:"¿Qué forma de "+v[0]+" le toca a "+p[0]+"?",
     e:"El verbo concuerda con el sujeto, y en presente "+v[0]+" con "+lowerFirst(p[0])+", va "+v[1][p[2]]+".",
-    x:"Regular en -"+v[0].slice(-2)+", con las terminaciones "+listY(v[1].map(function(f){ return "-\u2060"+f.slice(v[0].length-2); }))+"."};
+    x:"Regular en -"+v[0].slice(-2)+", con las terminaciones "+listY(v[1].map(function(f){ return "-\u2060"+f.slice(v[0].length-2); }))+".",
+    conj:{v:v[0], t:"Presente do indicativo", f:v[1], i:p[2]}};
 }},
 { id:"g-preterito", t:"preterito", w:[], make:function(){
   var p = r(VPES), v = r(VPRET), m = r(PASSADO);
@@ -3060,7 +3071,8 @@ var GEN = [
     c:v[1].slice(), a:v[1][p[2]],
     h:"La acción ya terminó. ¿Qué forma del pasado de "+v[0]+" le toca a "+lowerFirst(p[0])+"?",
     e:m[0]+" marca el pasado, y "+v[0]+" con "+lowerFirst(p[0])+", va "+v[1][p[2]]+".",
-    x:"Regular en -"+v[0].slice(-2)+", con las terminaciones "+listY(v[1].map(function(f){ return "-\u2060"+f.slice(v[0].length-2); }))+"."};
+    x:"Regular en -"+v[0].slice(-2)+", con las terminaciones "+listY(v[1].map(function(f){ return "-\u2060"+f.slice(v[0].length-2); }))+".",
+    conj:{v:v[0], t:"Pretérito perfeito", f:v[1], i:p[2]}};
 }},
 { id:"g-continuo", t:"continuo", w:["ger-endo"], make:function(){
   var p = r(VPES), v = r(VGER);
@@ -3582,7 +3594,7 @@ function vitem(v, T, b, f){
     return "Es irregular en " + label.toLowerCase() + ", y las cuatro formas se aprenden de memoria, "
          + listY(f) + ".";
   }
-  var it = {id:vid(v, T.id, b), t:T.topic, k:"mc", a:a, w:[]};
+  var it = {id:vid(v, T.id, b), t:T.topic, k:"mc", a:a, w:[], conj:{v:v.v, t:T.name, f:f, i:b}};
 
   if(T.id === "pres"){
     it.q = P + " ___ " + v.c + ".";
@@ -5222,7 +5234,20 @@ function paper(x){
 /* The explanation as shown after an answer: the rule applied, and on its own
    line whatever else is worth knowing about the item. */
 function explain(it){
-  return esc(it.e || "") + (it.x ? '<span class="extra">Adicional: ' + esc(it.x) + '</span>' : '');
+  return esc(it.e || "") + (it.x ? '<span class="extra">Adicional: ' + esc(it.x) + '</span>' : '')
+       + (it.conj ? conjMini(it.conj) : '');
+}
+
+/* A verb item also shows the verb it drills: the infinitive and the four
+   forms of the tense, person by person, with the one just asked marked. */
+function conjMini(c){
+  var h = '<span class="vmini"><span class="vh">' + esc(c.v)
+        + '<small>' + esc(c.t) + '</small></span><span class="conj mini">';
+  VBOX.forEach(function(Bx, i){
+    h += '<span class="tr' + (i === c.i ? ' on' : '') + '"><span class="pes">' + esc(Bx.nome)
+       + '</span><span class="fo">' + esc(c.f[i]) + '</span></span>';
+  });
+  return h + '</span></span>';
 }
 
 /* Hand it in: every blank is checked at once, filed like any answer, and the

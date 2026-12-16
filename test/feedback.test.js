@@ -123,3 +123,24 @@ test('the feedback box puts the side note on its own line, labelled', () => {
   assert.match(html, /<span class="extra">Adicional: Aquí el diminutivo/);
   assert.ok(!/extra/.test(explain({ e: 'Em + a = na.' })), 'no empty Adicional line');
 });
+
+test('a verb item carries its verb, the tense and the four persons, with the answer marked', () => {
+  const items = verbs.vitems({}).concat(GEN.filter(g => /^g-(presente|preterito)$/.test(g.id))
+    .flatMap(g => Array.from({ length: 50 }, () => Object.assign(g.make(), { id: g.id }))));
+  const bad = [];
+  items.forEach(it => {
+    const c = it.conj;
+    if (!c || !c.v || !c.t || !Array.isArray(c.f) || c.f.length !== 4) bad.push(`${it.id}: no table`);
+    else if (c.f[c.i] !== it.a) bad.push(`${it.id}: row ${c.i} is ${c.f[c.i]}, answer ${it.a}`);
+  });
+  assert.deepStrictEqual(bad.slice(0, 8), []);
+
+  const esc = s => String(s).replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';');
+  const VBOX = verbs.VBOX;
+  const conjMini = eval('(' + fnSource('conjMini') + ')');
+  const explain = eval('(' + fnSource('explain') + ')');
+  const html = explain({ e: 'x', conj: { v: 'ansiar', t: 'Pretérito perfeito', f: ['ansiei', 'ansiou', 'ansiamos', 'ansiaram'], i: 1 } });
+  assert.match(html, /<span class="vh">ansiar<small>Pretérito perfeito<\/small>/);
+  assert.match(html, /class="tr on"><span class="pes">Você \/ Ele \/ Ela<\/span><span class="fo">ansiou</);
+});
+
