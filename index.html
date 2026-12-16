@@ -919,7 +919,7 @@ var LESSONS = [
          ["A ellos les gusta el fútbol.","Eles gostam do futebol."],
          ["No me gusta bailar.","Eu não gosto de dançar."]],
   rule:"En español el sujeto es la cosa que gusta, y por eso gusta y gustan cambian con ella. En portugués el sujeto es la persona: gosto, gosta, gostamos, gostam cambian con quien siente el gusto, y la cosa no afecta al verbo. Por eso eu gosto do café y eu gosto dos carros llevan la misma forma.",
-  trap:"Gostar siempre lleva de, que se contrae con el artículo: do, da, dos, das, dele. Delante de un infinitivo también: gosto de dançar. El de, el error eu gosta y la escala de adoro a odeio tienen cada uno su propia lección en Falhas."
+  trap:"Gostar siempre lleva de, que se contrae con el artículo: do, da, dos, das, dele. Delante de un infinitivo también: gosto de dançar. El de, el error eu gosta y la escala de adoro a odeio tienen cada uno su propia lección, al final de este assunto, en Erros que aparecem aqui."
 },
 {
   id:"interrog", name:"As palavras de pergunta", pick:{topic:"interrog"},
@@ -937,7 +937,7 @@ var LESSONS = [
          ["¿cuánto? ¿cuántas?","quanto, quantas: Quantas pessoas moram aqui?"],
          ["¿por qué?","por que: Por que ela não foi?"]],
   rule:"Cadê es la que el español no tiene: es un ¿dónde está? con el verbo ya dentro, y solo sirve para preguntar por algo que falta: cadê o papel, cadê você. Aonde es a + onde, con la a de movimiento hacia, así que va con ir, chegar, viajar. Y quanto concuerda con lo que cuenta: quanto custa, quantas pessoas.",
-  trap:"Que y o que se reparten el ¿qué? del español: que va pegado a un sustantivo (que horas, que dia, que língua) y o que va solo. Los cuatro porquês y la diferencia entre onde y aonde tienen su propia lección en Falhas."
+  trap:"Que y o que se reparten el ¿qué? del español: que va pegado a un sustantivo (que horas, que dia, que língua) y o que va solo. Los cuatro porquês y la diferencia entre onde y aonde tienen su propia lección, al final de este assunto, en Erros que aparecem aqui."
 },
 {
   id:"artigos", name:"A tabela das contrações", pick:{topic:"artigos"},
@@ -4448,24 +4448,28 @@ function tabTreinar(fl, pend){
 
 /* Falhas used to be its own tab. It now sits on Treinar, above the foot:
    below it, the review list sat under the one link nobody should tap by
-   accident. The heading keeps the name Falhas because
-   lesson text points learners at it by that name. */
+   accident. It lists only the slips you have pending, so after Apagar
+   progresso it is empty. Every one of these lessons stays reachable from its
+   assuntos, under Erros que aparecem aqui. */
 function falhas(fl, pend){
   /* Bounded by design: these come from slips you actually make, not from how
      much material the course has covered. */
-  var errs = errorLessons().slice().sort(function(a, b){
-    return (fl[b.id] || 0) - (fl[a.id] || 0);
-  });
-  var h = '<h2 class="sec">Falhas<span class="n">'
-        + (pend ? pend + ' pendente' + (pend > 1 ? 's' : '') : 'em dia') + '</span></h2>';
+  var errs = errorLessons().filter(function(L){ return fl[L.id]; })
+    .sort(function(a, b){ return fl[b.id] - fl[a.id]; });
+  var h = '<h2 class="sec">Falhas' + (pend ? '<span class="n">' + pend + ' pendente'
+        + (pend > 1 ? 's' : '') + '</span>' : '') + '</h2>';
+  if(!errs.length){
+    return h + '<p class="sub">Nenhuma falha pendente. Os erros que se repetem '
+         + 'entre v\u00e1rios assuntos aparecem aqui, cada um com a sua li\u00e7\u00e3o.</p>';
+  }
   h += '<p class="sub">Os deslizes que atravessam v\u00e1rios assuntos. '
      + 'Cada um explica a regra e depois treina s\u00f3 ela.</p>';
   h += '<div class="card flush"><div class="rows">';
   errs.forEach(function(L){
     h += '<button class="row' + lessonHue(L) + '" data-lesson="' + esc(L.id) + '">'
-       + (fl[L.id] ? '<span class="dot"></span>' : '<span class="key"></span>')
+       + '<span class="dot"></span>'
        + '<span class="nm">' + esc(L.name) + '</span>'
-       + (fl[L.id] ? '<span class="tag">' + fl[L.id] + '</span>' : '<span class="go">\u203a</span>')
+       + '<span class="tag">' + fl[L.id] + '</span>'
        + '</button>';
   });
   h += '</div></div>';
