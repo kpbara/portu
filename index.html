@@ -4993,7 +4993,7 @@ function provaHero(p, fl){
   h += '<p class="meta">' + esc(dataLonga(p.date))
      + (d > 0  ? ' · <b>' + d + '</b> dia' + (d > 1 ? 's' : '')
      : d === 0 ? ' · <b>hoje</b>'
-               : ' · já passou')
+               : '')
      + ' · <b>' + provaMastery(p) + '%</b> dominado</p>';
   if(ts.length)
     h += '<button class="cta go" data-prova="' + esc(p.id) + '">Simular a prova</button>';
