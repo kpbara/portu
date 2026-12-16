@@ -3942,13 +3942,15 @@ function catById(id){
   all.forEach(function(c){ if(c.id === id) out = c; });
   return out;
 }
-/* only the assuntos that actually exist, in the category's own order */
+/* only the assuntos that actually exist, in the category's own order. With
+   a level open on the Assuntos tab, only that level's: a category holds
+   topics of every level, and each level's screen shows its own share. */
 function catTopics(c){
   return c.topics.map(function(id){
     var hit = null;
     TOPS.forEach(function(t){ if(t.id === id) hit = t; });
     return hit;
-  }).filter(Boolean);
+  }).filter(function(t){ return t && (!NIVEL || (t.nivel || "a1") === NIVEL); });
 }
 function catMastery(c){
   var ts = catTopics(c);
@@ -4668,11 +4670,45 @@ function falhas(fl, pend){
   return h;
 }
 
+/* Assuntos opens on the levels, like Treinar and Exame. A level holds the
+   same four categories, each showing only that level's topics; a level with
+   no topics shows as Em breve and does not open. */
+function levelMastery(id){
+  var ts = nivelTopics(id), s = 0;
+  if(!ts.length) return 0;
+  ts.forEach(function(t){ s += mastery(t.id); });
+  return Math.round(s / ts.length);
+}
+
 function tabAssuntos(fl){
-  /* Four categories, fixed. New assuntos land inside one of them, so this
-     screen stays the same length however long the course runs. */
+  var nv = NIVEL && nivelById(NIVEL);
+  if(nv && nivelTopics(nv.id).length) return assuntosNivel(nv, fl);
+  NIVEL = null;
   var h = bar('<div class="brand"><span>Assuntos</span></div>'
             + '<span class="chip">' + overall() + '%</span>')
+        + '<div class="wrap screen"><div style="height:16px"></div>';
+  NIVEIS.forEach(function(nv){
+    var n = nivelTopics(nv.id).length;
+    if(!n){
+      h += '<button class="cat off" disabled><span class="lvl">' + esc(nv.name) + '</span>'
+         + '<span class="txt"><span class="nm">N\u00edvel ' + esc(nv.name) + '</span>'
+         + '<span class="meta">Em breve</span></span></button>';
+      return;
+    }
+    h += '<button class="cat" data-nivel="' + esc(nv.id) + '"><span class="lvl">' + esc(nv.name) + '</span>'
+       + '<span class="txt"><span class="nm">N\u00edvel ' + esc(nv.name) + '</span>'
+       + '<span class="meta">' + n + ' assuntos \u00b7 ' + levelMastery(nv.id) + '% dominado</span></span>'
+       + '<span class="go">\u203a</span></button>';
+  });
+  return h + '</div>';
+}
+
+/* One level of Assuntos: the fixed categories, so this screen stays the same
+   length however long the course runs. New assuntos land inside one of them. */
+function assuntosNivel(nv, fl){
+  var h = bar('<button class="x" data-backnivel="1" aria-label="Voltar">&lsaquo;</button>'
+            + '<div class="brand"><span>Assuntos ' + esc(nv.name) + '</span></div>'
+            + '<span class="chip">' + levelMastery(nv.id) + '%</span>')
         + '<div class="wrap screen"><div style="height:16px"></div>';
   catList().forEach(function(c){
     var ts = catTopics(c);
@@ -4701,7 +4737,8 @@ function tabAssuntos(fl){
 function categoria(id){
   var c = catById(id);
   if(!c) { TAB = "assuntos"; return home(); }
-  here(function(){ categoria(id); });
+  var niv = NIVEL;
+  here(function(){ NIVEL = niv; categoria(id); });
   var fl = flagged(), pend = 0;
   for(var k in fl) pend += fl[k];
   var h = bar('<button class="x" data-backcat="1" aria-label="Voltar">&lsaquo;</button>'
@@ -4916,13 +4953,13 @@ var PROVAS = [
    them, and each one opens its own screen with its provas. Every prova and
    exame names its level; a level with none yet shows as Em breve and does not
    open, so A2 starts working the moment its first entry lands in PROVAS or
-   EXAMES. Treinar follows the same list, keyed on topics; Assuntos and
-   Verbos will too. */
+   EXAMES. Treinar and Assuntos follow the same list, keyed on topics; Verbos
+   will too. */
 var NIVEIS = [
   {id:"a1", name:"A1"},
   {id:"a2", name:"A2"}
 ];
-/* the level open on the Exame or Treinar tab, or null for the list of
+/* the level open on the Exame, Treinar or Assuntos tab, or null for the list of
    levels. Switching tabs clears it. Not saved:
    the app opens on the list. */
 var NIVEL = null;
