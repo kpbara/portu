@@ -179,14 +179,16 @@
   .t-familia    {--hue:#6E57A3}
   .t-roupas     {--hue:#46833F}
   .t-rotina     {--hue:#B5543C}
+  .t-dias       {--hue:#3E7F9C}
 
-  /* The four fixed categories, each borrowing the hue of a topic it holds. A
+  /* The five fixed categories, each borrowing the hue of a topic it holds. A
      topic with no .t- line of its own inherits its category's colour here
      rather than going grey - the cascade gives us that fallback for free. */
   .c-verbos     {--hue:#B8433A}
   .c-palavras   {--hue:#3D5A99}
   .c-som        {--hue:#C06239}
   .c-vocab      {--hue:#6B7A2E}
+  .c-plural     {--hue:#A14F3C}
   .c-outros     {--hue:var(--muted)}
 
   /* ---------- one hue per grupo de verbos ----------
@@ -680,29 +682,30 @@ var TOPICS = [
   {id:"gostar",   name:"Verbo gostar"},
   {id:"estarcom", name:"Estar com"},
   {id:"serestar", name:"Ser e estar"},
-  {id:"artigos",  name:"Artigos, contrações, crase"},
+  {id:"artigos",  name:"Contrações e crase"},
   {id:"prep",     name:"Preposições"},
   {id:"paises",   name:"Gênero dos países"},
-  {id:"fonetica", name:"Sistema consonântico"},
+  {id:"fonetica", name:"Pronúncia"},
   {id:"antonimos",name:"Antônimos"},
   {id:"nosagente", name:"Nós e a gente"},
   {id:"possessivos", name:"Pronomes possessivos"},
   {id:"expressoes", name:"Expressões de sala de aula"},
-  {id:"alfabeto", name:"O alfabeto"},
-  {id:"numeros", name:"Os números"},
+  {id:"alfabeto", name:"Alfabeto"},
+  {id:"numeros", name:"Números"},
   {id:"presente", name:"Presente do indicativo"},
   {id:"preterito", name:"Pretérito perfeito"},
   {id:"participio", name:"Particípio passado"},
   {id:"continuo", name:"Presente contínuo"},
   {id:"futuroim", name:"Futuro imediato"},
-  {id:"plurais", name:"O plural"},
-  {id:"diminutivos", name:"O diminutivo"},
+  {id:"plurais", name:"Plural"},
+  {id:"diminutivos", name:"Diminutivo"},
   {id:"indefinidos", name:"Pronomes indefinidos"},
   {id:"contrdem", name:"Contrações com este, aquele e um"},
   {id:"horas", name:"Que horas são"},
-  {id:"familia", name:"A família"},
+  {id:"familia", name:"Família"},
   {id:"roupas", name:"Roupas e acessórios"},
-  {id:"rotina", name:"Rotina diária"}
+  {id:"rotina", name:"Rotina diária"},
+  {id:"dias", name:"Dias da semana"}
 ];
 
 /* The slips seen in the notebook, plus escala — which is not a slip but the
@@ -990,7 +993,7 @@ var LESSONS = [
   trap:"Para el nombre hay dos formas naturales, Qual é o seu nome? y Como você se chama?, y una que no se dice: Que é o seu nome? Y tudo bem hace de pregunta y de respuesta a la vez: Tudo bem? Tudo bem."
 },
 {
-  id:"expressoes-dias", name:"Os dias da semana", pick:{topic:"expressoes"},
+  id:"expressoes-dias", name:"Os dias da semana", pick:{topic:"dias"},
   hook:"La semana empieza en domingo, por eso el lunes es segunda-feira.",
   pairs:[["domingo","domingo"],
          ["lunes","segunda-feira"],
@@ -1895,11 +1898,11 @@ var B = [
 {id:"exp-7",t:"expressoes",k:"mc",q:"___ é o seu nome?",g:"¿Cuál es tu nombre?",c:["Qual","Que","O que","Como"],a:"Qual",h:"El español dice cuál aquí. ¿Coincide el portugués?",e:"Con é delante de un sustantivo se usa qual.",x:"Igual que “¿cuál es tu nombre?” en español.",w:["que-oque"]},
 {id:"exp-8",t:"expressoes",k:"mc",q:"___ você se chama?",g:"¿Cómo te llamas?",c:["Como","Qual","O que","Quem"],a:"Como",h:"Aquí no se pregunta cuál, sino de qué manera. ¿Qué palabra es esa?",e:"El nombre se pregunta con chamar-se y como.",x:"La respuesta es eu me chamo...",w:[]},
 {id:"exp-9",t:"expressoes",k:"mc",q:"___ anos você tem?",g:"¿Cuántos años tienes?",c:["Quantos","Quanto","Quantas","Qual"],a:"Quantos",h:"Anos es masculino plural y quanto concuerda con él. ¿Qué forma le toca?",e:"La edad va con ter, y anos es masculino plural: quantos.",x:"La respuesta es eu tenho vinte anos.",w:[]},
-{id:"exp-10",t:"expressoes",k:"mc",q:"El lunes, en portugués:",g:"",c:["segunda-feira","primeira-feira","lunes-feira","luna-feira"],a:"segunda-feira",h:"La semana empieza en domingo. ¿Qué número de día es el lunes?",e:"Los días se cuentan desde el domingo, y el lunes es el segundo: segunda-feira.",x:"Solo domingo y sábado tienen nombre propio.",w:[]},
-{id:"exp-11",t:"expressoes",k:"mc",q:"El miércoles, en portugués:",g:"",c:["quarta-feira","terça-feira","quinta-feira","quatro-feira"],a:"quarta-feira",h:"Contando desde el domingo (domingo, segunda, terça…), ¿qué número es el miércoles?",e:"Los días se cuentan desde el domingo, y el miércoles es el cuarto: quarta-feira.",w:[]},
-{id:"exp-12",t:"expressoes",k:"mc",q:"El viernes, en portugués:",g:"",c:["sexta-feira","sétima-feira","seis-feira","quinta-feira"],a:"sexta-feira",h:"Contando desde el domingo, ¿qué número de día es el viernes?",e:"Los días se cuentan desde el domingo, y el viernes es el sexto: sexta-feira.",w:[]},
-{id:"exp-13",t:"expressoes",k:"mc",q:"Hoje é quarta. ___ foi segunda.",g:"Hoy es miércoles. Anteayer fue lunes.",c:["Anteontem","Ontem","Amanhã","Depois de amanhã"],a:"Anteontem",h:"Del miércoles al lunes hay dos días hacia atrás. ¿Qué palabra significa anteayer?",e:"Dos días antes de hoy es anteontem, y segunda está dos días antes de quarta.",x:"La serie es anteontem, ontem, hoje, amanhã, depois de amanhã.",w:[]},
-{id:"exp-14",t:"expressoes",k:"mc",q:"Hoje é segunda. ___ será quarta.",g:"Hoy es lunes. Pasado mañana será miércoles.",c:["Depois de amanhã","Amanhã","Ontem","Anteontem"],a:"Depois de amanhã",h:"Del lunes al miércoles hay dos días hacia adelante. ¿Qué expresión significa pasado mañana?",e:"Dos días después de hoy es depois de amanhã, y quarta está dos días después de segunda.",x:"Depois de amanhã = “pasado mañana”.",w:[]},
+{id:"exp-10",t:"dias",k:"mc",q:"El lunes, en portugués:",g:"",c:["segunda-feira","primeira-feira","lunes-feira","luna-feira"],a:"segunda-feira",h:"La semana empieza en domingo. ¿Qué número de día es el lunes?",e:"Los días se cuentan desde el domingo, y el lunes es el segundo: segunda-feira.",x:"Solo domingo y sábado tienen nombre propio.",w:[]},
+{id:"exp-11",t:"dias",k:"mc",q:"El miércoles, en portugués:",g:"",c:["quarta-feira","terça-feira","quinta-feira","quatro-feira"],a:"quarta-feira",h:"Contando desde el domingo (domingo, segunda, terça…), ¿qué número es el miércoles?",e:"Los días se cuentan desde el domingo, y el miércoles es el cuarto: quarta-feira.",w:[]},
+{id:"exp-12",t:"dias",k:"mc",q:"El viernes, en portugués:",g:"",c:["sexta-feira","sétima-feira","seis-feira","quinta-feira"],a:"sexta-feira",h:"Contando desde el domingo, ¿qué número de día es el viernes?",e:"Los días se cuentan desde el domingo, y el viernes es el sexto: sexta-feira.",w:[]},
+{id:"exp-13",t:"dias",k:"mc",q:"Hoje é quarta. ___ foi segunda.",g:"Hoy es miércoles. Anteayer fue lunes.",c:["Anteontem","Ontem","Amanhã","Depois de amanhã"],a:"Anteontem",h:"Del miércoles al lunes hay dos días hacia atrás. ¿Qué palabra significa anteayer?",e:"Dos días antes de hoy es anteontem, y segunda está dos días antes de quarta.",x:"La serie es anteontem, ontem, hoje, amanhã, depois de amanhã.",w:[]},
+{id:"exp-14",t:"dias",k:"mc",q:"Hoje é segunda. ___ será quarta.",g:"Hoy es lunes. Pasado mañana será miércoles.",c:["Depois de amanhã","Amanhã","Ontem","Anteontem"],a:"Depois de amanhã",h:"Del lunes al miércoles hay dos días hacia adelante. ¿Qué expresión significa pasado mañana?",e:"Dos días después de hoy es depois de amanhã, y quarta está dos días después de segunda.",x:"Depois de amanhã = “pasado mañana”.",w:[]},
 {id:"exp-15",t:"expressoes",k:"mc",q:"Você não entendeu o que a professora disse. Você pede:",g:"",c:["Poderia repetir, por favor?","Pois não?","De nada.","Com licença."],a:"Poderia repetir, por favor?",h:"¿Cuál de las cuatro pide que se repita?",e:"Para pedir que repitan se dice poderia repetir, por favor?",x:"También sirve pode falar mais devagar, por favor?",w:[]},
 {id:"exp-16",t:"expressoes",k:"mc",q:"Você quer saber uma palavra em português. Você pergunta:",g:"",c:["Como se diz «tomate» em português?","Que é tomate em português?","Qual tomate em português?","Onde é tomate em português?"],a:"Como se diz «tomate» em português?",h:"La fórmula es la misma que en español: «¿Cómo se dice…?». ¿Qué opción la usa?",e:"Para preguntar una palabra la fórmula es como se diz ... em português?",x:"Con el mismo patrón salen como se escreve, como se pronuncia y como se soletra.",w:[]},
 {id:"exp-17",t:"expressoes",k:"w",q:"Escríbelo en portugués: «Buenos días, ¿todo bien?»",g:"",a:"bom dia tudo bem",h:"Buenos días va en singular en portugués. ¿Cómo se dice «todo bien»?",e:"El saludo de la mañana es bom dia, y “¿todo bien?” es tudo bem?: bom dia, tudo bem?",w:[]},
@@ -2978,7 +2981,7 @@ var GEN = [
     x:N[2][0] === N[2][1] ? "En español “dos” no cambia." : "Igual que en español, “" + es + " " + s[2] + "”."};
 }},
 /* the whole week, not the three weekdays the bank happened to ask about */
-{ id:"g-dias", t:"expressoes", w:[], make:function(){
+{ id:"g-dias", t:"dias", w:[], make:function(){
   var D = r(DIAS), dias = DIAS.map(function(x){ return x[1]; });
   return {q:"\u00ab" + D[0] + "\u00bb, em portugu\u00eas:",
     g:"\u00bfC\u00f3mo se dice " + D[0] + " en portugu\u00eas?",
@@ -3909,21 +3912,23 @@ function fit(L, x){
    it has nowhere to nest and stays on the home screen. One that names both is
    the third kind: the slip as it shows up inside that one assunto, and it never
    reaches past it. */
-/* Four categories, fixed. New assuntos go inside one of these rather than
+/* Five categories, fixed. New assuntos go inside one of these rather than
    onto the home screen, which is what stops the app growing sideways. Anything
    a future pack introduces that is not listed falls into Outros, so nothing is
    ever lost if I forget to file it. */
 var CATS = [
   {id:"verbos",   name:"Verbos",
    topics:["gostar","estarcom","serestar","nosagente",
-           "presente","preterito","participio","continuo","futuroim"]},
+           "presente","continuo","preterito","participio","futuroim"]},
   {id:"palavras", name:"Palavras pequenas",
-   topics:["interrog","artigos","prep","possessivos","paises",
-           "plurais","diminutivos","indefinidos","contrdem"]},
+   topics:["interrog","artigos","contrdem","prep","paises",
+           "possessivos","indefinidos"]},
+  {id:"plural",   name:"Plural e diminutivo",
+   topics:["plurais","diminutivos"]},
   {id:"som",      name:"Som e letras",
    topics:["fonetica","alfabeto"]},
   {id:"vocab",    name:"Vocabul\u00e1rio",
-   topics:["antonimos","expressoes","numeros",
+   topics:["antonimos","expressoes","dias","numeros",
            "horas","familia","roupas","rotina"]}
 ];
 /* Each one's colour is .c-<id> in the palette block, not a field here. */
@@ -4671,7 +4676,7 @@ function falhas(fl, pend){
 }
 
 /* Assuntos opens on the levels, like Treinar and Exame. A level holds the
-   same four categories, each showing only that level's topics; a level with
+   same fixed categories, each showing only that level's topics; a level with
    no topics shows as Em breve and does not open. */
 function levelMastery(id){
   var ts = nivelTopics(id), s = 0;
