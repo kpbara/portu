@@ -3881,6 +3881,7 @@ function assunto(id){
   var t = null;
   TOPS.forEach(function(x){ if(x.id === id) t = x; });
   if(!t) return home();
+  here(function(){ assunto(id); });
   var parts = lessonsForTopic(id), L = parts[0] || null, m = mastery(id);
 
   var h = bar('<button class="x" data-back="1" aria-label="Voltar">&lsaquo;</button>'
@@ -3945,13 +3946,17 @@ function assunto(id){
   };
   app.querySelectorAll("[data-lesson]").forEach(function(b){
     b.onclick = function(){
-      lesson(lessonById(b.getAttribute("data-lesson")), function(){ assunto(id); });
+      var P = lessonById(b.getAttribute("data-lesson"));
+      go(function(){ lesson(P); });
     };
   });
-  app.querySelectorAll("[data-back]").forEach(function(b){ b.onclick = home; });
+  app.querySelectorAll("[data-back]").forEach(function(b){ b.onclick = back; });
 }
 
-function lesson(L, back){
+function lesson(L, resume){
+  /* resume is set only when a round opens the lesson mid-question; then the
+     arrow goes back into the round, and this screen is not a step on TRAIL */
+  here(resume ? null : function(){ lesson(L); });
   var h = bar('<button class="x" data-back="1" aria-label="Voltar">&lsaquo;</button>'
             + '<div class="brand"><span>Aula</span></div>')
         + '<div class="wrap screen"><div class="card lesson">';
@@ -3978,7 +3983,7 @@ function lesson(L, back){
     this.remove();
   };
   app.querySelector("[data-drill]").onclick = function(){ startLesson(L); };
-  app.querySelectorAll("[data-back]").forEach(function(b){ b.onclick = back || home; });
+  app.querySelectorAll("[data-back]").forEach(function(b){ b.onclick = resume || back; });
 }
 
 function parsePack(raw){
@@ -4024,6 +4029,7 @@ function packs(note){
   /* only ever a status line. Guarded because assigning this straight to an
      onclick hands it a MouseEvent, which used to reach esc() and throw. */
   if(typeof note !== "string") note = "";
+  here(function(){ packs(); });
   var h = bar('<button class="x" data-back2="1" aria-label="Voltar">&lsaquo;</button>'
             + '<div class="brand"><span>Material adicional</span></div>')
         + '<div class="wrap screen"><div class="card">';
@@ -4074,7 +4080,7 @@ function packs(note){
       PACKS.splice(i,1); rebuild(); savePacks(); packs();
     };
   });
-  app.querySelectorAll("[data-home],[data-back2]").forEach(function(b){ b.onclick = home; });
+  app.querySelectorAll("[data-home],[data-back2]").forEach(function(b){ b.onclick = back; });
 }
 
 var SHAPE = '{\n'
@@ -4240,6 +4246,28 @@ function hueClass(id, prefix){
 
 var TAB = "treinar";
 
+/* Where the back arrow goes. Each screen that can be drawn again records how
+   to draw itself in HERE; moving forward with go() puts that on TRAIL, and
+   back() takes the last one off. So a topic opened from a category goes back
+   to the category, and one opened from another topic goes back to that topic.
+   Switching tabs starts a fresh trail. Round screens leave HERE empty, because
+   drawing them again would replay the round. */
+var HERE = null, TRAIL = [];
+function here(fn){ HERE = fn; }
+function go(fn){
+  if(HERE) TRAIL.push(HERE);
+  if(TRAIL.length > 40) TRAIL.shift();
+  HERE = null;
+  fn();
+}
+function back(){
+  var f = TRAIL.pop();
+  HERE = null;
+  if(f) return f();
+  NIVEL = null;
+  home();
+}
+
 var ICON = {
   treinar:  '<svg viewBox="0 0 24 24"><path d="M5 3.5v17l14-8.5z"/></svg>',
   assuntos: '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>',
@@ -4266,7 +4294,7 @@ function tabBar(pend){
 
 function tabWire(){
   app.querySelectorAll("[data-tab]").forEach(function(b){
-    b.onclick = function(){ TAB = b.getAttribute("data-tab"); NIVEL = null; home(); };
+    b.onclick = function(){ TAB = b.getAttribute("data-tab"); NIVEL = null; TRAIL = []; HERE = null; home(); };
   });
 }
 
@@ -4296,7 +4324,7 @@ function quitWire(){
   var q = app.querySelector("[data-quit]");
   if(q) q.onclick = function(){
     if(ses && ses.i > 0 && !confirm("Sair da rodada? O progresso dos itens j\u00e1 respondidos fica guardado.")) return;
-    ses = null; home();
+    ses = null; back();
   };
 }
 
@@ -4398,6 +4426,7 @@ function tabAssuntos(fl){
 function categoria(id){
   var c = catById(id);
   if(!c) { TAB = "assuntos"; return home(); }
+  here(function(){ categoria(id); });
   var fl = flagged(), pend = 0;
   for(var k in fl) pend += fl[k];
   var h = bar('<button class="x" data-backcat="1" aria-label="Voltar">&lsaquo;</button>'
@@ -4416,9 +4445,10 @@ function categoria(id){
   h += '</div></div>';
   app.innerHTML = h + tabBar(pend);
   app.querySelectorAll("[data-topic]").forEach(function(b){
-    b.onclick = function(){ assunto(b.getAttribute("data-topic")); };
+    var t = b.getAttribute("data-topic");
+    b.onclick = function(){ go(function(){ assunto(t); }); };
   });
-  app.querySelector("[data-backcat]").onclick = function(){ TAB = "assuntos"; home(); };
+  app.querySelector("[data-backcat]").onclick = back;
   tabWire();
 }
 
@@ -4471,6 +4501,7 @@ function tabVerbos(){
 function grupoVerbos(id){
   var G = vgrupo(id);
   if(!G){ TAB = "verbos"; return home(); }
+  here(function(){ grupoVerbos(id); });
   var fl = flagged(), pend = 0;
   for(var k in fl) pend += fl[k];
 
@@ -4518,6 +4549,7 @@ function grupoVerbos(id){
 function verbo(name){
   var v = verbById(name);
   if(!v){ TAB = "verbos"; return home(); }
+  here(function(){ verbo(name); });
   var G = vgrupo(v.gr);
   var fl = flagged(), pend = 0;
   for(var k in fl) pend += fl[k];
@@ -4562,18 +4594,20 @@ function verbo(name){
    rather than once per screen */
 function vwire(){
   app.querySelectorAll("[data-vg]").forEach(function(b){
-    b.onclick = function(){ grupoVerbos(b.getAttribute("data-vg")); };
+    var g = b.getAttribute("data-vg");
+    b.onclick = function(){ go(function(){ grupoVerbos(g); }); };
   });
   app.querySelectorAll("[data-verbo]").forEach(function(b){
-    b.onclick = function(){ verbo(b.getAttribute("data-verbo")); };
+    var nm = b.getAttribute("data-verbo");
+    b.onclick = function(){ go(function(){ verbo(nm); }); };
   });
   app.querySelectorAll("[data-vtest]").forEach(function(b){
     b.onclick = function(){ startVerbos(vscope(b.getAttribute("data-vtest"))); };
   });
   var bv = app.querySelector("[data-backv]");
-  if(bv) bv.onclick = function(){ TAB = "verbos"; home(); };
+  if(bv) bv.onclick = back;
   var bg = app.querySelector("[data-backg]");
-  if(bg) bg.onclick = function(){ grupoVerbos(bg.getAttribute("data-backg")); };
+  if(bg) bg.onclick = back;
 }
 
 /* ---------------- the provas ----------------
@@ -4980,6 +5014,8 @@ function provaHero(p, fl){
 function home(){
   var fl = flagged(), pend = 0;
   for(var k in fl) pend += fl[k];
+  var tab = TAB, niv = NIVEL;
+  here(function(){ TAB = tab; NIVEL = niv; home(); });
 
   var h = TAB === "assuntos" ? tabAssuntos(fl)
         : TAB === "verbos"   ? tabVerbos()
@@ -4994,28 +5030,32 @@ function home(){
     b.onclick = function(){ start(b.getAttribute("data-go")); };
   });
   app.querySelectorAll("[data-lesson]").forEach(function(b){
-    b.onclick = function(){ lesson(lessonById(b.getAttribute("data-lesson")), home); };
+    var P = lessonById(b.getAttribute("data-lesson"));
+    b.onclick = function(){ go(function(){ lesson(P); }); };
   });
   app.querySelectorAll("[data-cat]").forEach(function(b){
-    b.onclick = function(){ categoria(b.getAttribute("data-cat")); };
+    var c = b.getAttribute("data-cat");
+    b.onclick = function(){ go(function(){ categoria(c); }); };
   });
   app.querySelectorAll("[data-prova]").forEach(function(b){
     b.onclick = function(){ startProva(provaById(b.getAttribute("data-prova"))); };
   });
   app.querySelectorAll("[data-nivel]").forEach(function(b){
-    b.onclick = function(){ NIVEL = b.getAttribute("data-nivel"); home(); };
+    var n = b.getAttribute("data-nivel");
+    b.onclick = function(){ go(function(){ NIVEL = n; home(); }); };
   });
   var bn = app.querySelector("[data-backnivel]");
-  if(bn) bn.onclick = function(){ NIVEL = null; home(); };
+  if(bn) bn.onclick = back;
   app.querySelectorAll("[data-exame]").forEach(function(b){
     b.onclick = function(){ startExame(exameById(b.getAttribute("data-exame"))); };
   });
   app.querySelectorAll("[data-topic]").forEach(function(b){
-    b.onclick = function(){ assunto(b.getAttribute("data-topic")); };
+    var t = b.getAttribute("data-topic");
+    b.onclick = function(){ go(function(){ assunto(t); }); };
   });
 
   var pk = app.querySelector("[data-packs]");
-  if(pk) pk.onclick = function(){ packs(); };
+  if(pk) pk.onclick = function(){ go(function(){ packs(); }); };
   installWire();
   var rs = app.querySelector("[data-reset]");
   if(rs) rs.onclick = function(){
@@ -5031,6 +5071,7 @@ function overall(){
 }
 
 function question(){
+  if(HERE){ TRAIL.push(HERE); HERE = null; }
   var it = ses.items[ses.i];
   ses.tries = 0;
   var h = roundBar() + '<div class="wrap screen">';
@@ -5201,7 +5242,7 @@ function done(){
     h += '<p class="mark ok">Rodada limpa. Os itens acertados voltam menos vezes.</p>';
   }
   h += '<button class="cta" data-again="1">'+(ses.exame ? 'Fazer de novo' : ses.prova ? 'Outra prova' : 'Outra rodada')+'</button>';
-  h += '<button class="cta ghost" data-home="1" style="margin-top:8px">Voltar aos tópicos</button>';
+  h += '<button class="cta ghost" data-home="1" style="margin-top:8px">Voltar</button>';
   h += '</div></div>';
   app.innerHTML = h;
   var topic = ses.topic, L0 = ses.lesson, P0 = ses.prova, V0 = ses.verbos, X0 = ses.exame;
@@ -5211,12 +5252,14 @@ function done(){
     if(V0) return startVerbos(V0);
     return L0 ? startLesson(L0) : start(topic);
   };
-  app.querySelector("[data-home]").onclick = home;
+  app.querySelector("[data-home]").onclick = back;
   app.querySelectorAll("[data-l]").forEach(function(b){
-    b.onclick = function(){ lesson(lessonById(b.getAttribute("data-l")), home); };
+    var P = lessonById(b.getAttribute("data-l"));
+    b.onclick = function(){ go(function(){ lesson(P); }); };
   });
   app.querySelectorAll("[data-topic]").forEach(function(b){
-    b.onclick = function(){ assunto(b.getAttribute("data-topic")); };
+    var t = b.getAttribute("data-topic");
+    b.onclick = function(){ go(function(){ assunto(t); }); };
   });
   save();
 }
