@@ -82,6 +82,27 @@ test('never two colons in one sentence, counting the Adicional label', () => {
   assert.deepStrictEqual(bad.slice(0, 8), []);
 });
 
+test('a comma sets off the subject before va', () => {
+  // "ansiar con você va ansiou" runs the pronoun into the verb
+  const bad = ALL.filter(it => /\bcon (eu|você|ele|ela|nós|vocês|eles|elas) va /.test(it.e))
+    .map(it => `${it.id}: ${it.e.slice(0, 70)}`);
+  assert.deepStrictEqual(bad.slice(0, 8), []);
+});
+
+test('a verb drill names the rule of the tense, not one of its forms again', () => {
+  // "El pasado es regular: ansiei." repeats a form and hides the rule; a
+  // regular tense gets its endings instead
+  const bad = [];
+  verbs.vitems({}).forEach(it => {
+    const [, vv, t] = it.id.split(':');
+    if (t !== 'pres' && t !== 'pret') return;
+    const v = verbs.VERBS.find(x => x.v === vv);
+    if (/es regular/i.test(it.x || '')) bad.push(`${it.id}: ${it.x.slice(0, 60)}`);
+    else if (!v[t] && !/terminaciones/.test(it.x || '')) bad.push(`${it.id}: no endings`);
+  });
+  assert.deepStrictEqual(bad.slice(0, 8), []);
+});
+
 test('the side notes are Latin American Spanish too', () => {
   const found = [];
   ALL.forEach(it => {
