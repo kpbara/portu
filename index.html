@@ -3913,6 +3913,9 @@ function roundPool(topic){
 
 function start(topic, n){
   var pool = roundPool(topic);
+  /* a round started from a Treinar level keeps to that level's topics */
+  if(topic === "all" && TAB === "treinar" && NIVEL)
+    pool = pool.filter(function(x){ return topicNivel(x.t) === NIVEL; });
   var size = n || SIZE;
   ses = {items: pick(pool, Math.min(size, pool.length)), i:0, marks:[], tries:0, topic:topic};
   ses.base = ses.items.length;
@@ -4411,9 +4414,69 @@ function quitWire(){
    Each is its own screen rather than a section of one long one. Stacking them
    meant whichever sat at the bottom got buried further with every class. */
 
+/* Treinar opens on the levels, like Exame: one card per level, and the
+   level's screen holds its rounds and its Falhas. What belongs to the whole
+   app, not to a level (install, Apagar progresso, the privacy note), stays
+   here on the module's first screen. A topic belongs to A1 unless it says
+   nivel:"a2"; a level with no topics shows as Em breve and does not open. */
+function topicNivel(id){
+  var n = "a1";
+  TOPS.forEach(function(t){ if(t.id === id && t.nivel) n = t.nivel; });
+  return n;
+}
+function nivelTopics(id){
+  return TOPS.filter(function(t){ return (t.nivel || "a1") === id; });
+}
+
 function tabTreinar(fl, pend){
+  var nv = NIVEL && nivelById(NIVEL);
+  if(nv && nivelTopics(nv.id).length) return treinoNivel(nv, fl, pend);
+  NIVEL = null;
   var first = !state.days;
-  var h = homeBar() + '<div class="wrap screen">';
+  var h = homeBar() + '<div class="wrap screen"><div style="height:16px"></div>';
+
+  NIVEIS.forEach(function(nv){
+    var n = nivelTopics(nv.id).length;
+    if(!n){
+      h += '<button class="cat off" disabled><span class="lvl">' + esc(nv.name) + '</span>'
+         + '<span class="txt"><span class="nm">N\u00edvel ' + esc(nv.name) + '</span>'
+         + '<span class="meta">Em breve</span></span></button>';
+      return;
+    }
+    h += '<button class="cat" data-nivel="' + esc(nv.id) + '"><span class="lvl">' + esc(nv.name) + '</span>'
+       + '<span class="txt"><span class="nm">N\u00edvel ' + esc(nv.name) + '</span>'
+       + '<span class="meta">' + n + ' assuntos'
+       + (pend ? ' \u00b7 ' + pend + ' para revisar' : '') + '</span></span>'
+       + '<span class="go">\u203a</span></button>';
+  });
+
+  if(first){
+    /* Spanish, deliberately, same as the install card: this is read before
+       any Portuguese is learned. Only shown before the first round, since
+       that is the one moment a new user needs to hear it. */
+    h += '<p class="tail">No se recopila nada: sin cuentas, sin anal\u00edtica, '
+       + 'sin servidor propio. El progreso vive en cada tel\u00e9fono. Si el '
+       + 'contenido se actualiza, el cambio aparece la pr\u00f3xima vez que se abre '
+       + 'o se recarga la p\u00e1gina.</p>';
+  }
+
+  h += installCard();
+
+  h += '<div class="foot">'
+     + (isDev() ? '<button class="link" data-packs="1">Material adicional'
+                  + (PACKS.length ? ' (' + PACKS.length + ')' : '') + '</button>' : '')
+     + (instDismissed() && !env().installed ? '<button class="link" data-showinstall="1">Instalar</button>' : '')
+     + '<button class="link" data-reset="1">Apagar progresso</button></div>';
+  return h + '</div>';
+}
+
+/* One level of Treinar: the round, then the Falhas. The round draws only
+   from this level's topics (start() reads NIVEL). */
+function treinoNivel(nv, fl, pend){
+  var first = !state.days;
+  var h = bar('<button class="x" data-backnivel="1" aria-label="Voltar">&lsaquo;</button>'
+            + '<div class="brand"><span>Treinar ' + esc(nv.name) + '</span></div>')
+        + '<div class="wrap screen">';
 
   h += '<div class="hero">';
   h += '<h1>' + (first ? 'Comece por aqui' : 'Continue') + '</h1>';
@@ -4424,33 +4487,17 @@ function tabTreinar(fl, pend){
           + (state.days > 1 ? 's' : '') + ' de estudo'
           + (pend ? ' \u00b7 <b>' + pend + '</b> para revisar' : '')) + '</p>';
   h += '<button class="cta go" data-go="all">Come\u00e7ar uma rodada</button>';
-  if(first){
-    /* Spanish, deliberately, same as the install card: this is read before
-       any Portuguese is learned. Only shown before the first round, since
-       that is the one moment a new user needs to hear it. */
-    h += '<p class="tail">No se recopila nada: sin cuentas, sin anal\u00edtica, '
-       + 'sin servidor propio. El progreso vive en cada tel\u00e9fono. Si el '
-       + 'contenido se actualiza, el cambio aparece la pr\u00f3xima vez que se abre '
-       + 'o se recarga la p\u00e1gina.</p>';
-  }
   h += '</div>';
 
-  h += installCard();
   h += falhas(fl, pend);
-
-  h += '<div class="foot">'
-     + (isDev() ? '<button class="link" data-packs="1">Material adicional'
-                  + (PACKS.length ? ' (' + PACKS.length + ')' : '') + '</button>' : '')
-     + (instDismissed() && !env().installed ? '<button class="link" data-showinstall="1">Instalar</button>' : '')
-     + '<button class="link" data-reset="1">Apagar progresso</button></div>';
   return h + '</div>';
 }
 
-/* Falhas used to be its own tab. It now sits on Treinar, above the foot:
-   below it, the review list sat under the one link nobody should tap by
-   accident. It lists only the slips you have pending, so after Apagar
-   progresso it is empty. Every one of these lessons stays reachable from its
-   assuntos, under Erros que aparecem aqui. */
+/* Falhas used to be its own tab. It now sits inside a Treinar level, under
+   the round, away from the one link nobody should tap by accident. It lists
+   only the slips you have pending, so after Apagar progresso it is empty.
+   Every one of these lessons stays reachable from its assuntos, under Erros
+   que aparecem aqui. */
 function falhas(fl, pend){
   /* Bounded by design: these come from slips you actually make, not from how
      much material the course has covered. */
@@ -4724,12 +4771,14 @@ var PROVAS = [
    them, and each one opens its own screen with its provas. Every prova and
    exame names its level; a level with none yet shows as Em breve and does not
    open, so A2 starts working the moment its first entry lands in PROVAS or
-   EXAMES. Other tabs will follow the same list when A2 material arrives. */
+   EXAMES. Treinar follows the same list, keyed on topics; Assuntos and
+   Verbos will too. */
 var NIVEIS = [
   {id:"a1", name:"A1"},
   {id:"a2", name:"A2"}
 ];
-/* the level open on the Exame tab, or null for the list of levels. Not saved:
+/* the level open on the Exame or Treinar tab, or null for the list of
+   levels. Switching tabs clears it. Not saved:
    the app opens on the list. */
 var NIVEL = null;
 
