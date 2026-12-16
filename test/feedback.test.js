@@ -82,6 +82,27 @@ test('never two colons in one sentence, counting the Adicional label', () => {
   assert.deepStrictEqual(bad.slice(0, 8), []);
 });
 
+test('a comma sets off the subject before va', () => {
+  // "ansiar con você va ansiou" runs the pronoun into the verb
+  const bad = ALL.filter(it => /\bcon (eu|você|ele|ela|nós|vocês|eles|elas) va /.test(it.e))
+    .map(it => `${it.id}: ${it.e.slice(0, 70)}`);
+  assert.deepStrictEqual(bad.slice(0, 8), []);
+});
+
+test('a verb drill names the rule of the tense, not one of its forms again', () => {
+  // "El pasado es regular: ansiei." repeats a form and hides the rule; a
+  // regular tense gets its endings instead
+  const bad = [];
+  verbs.vitems({}).forEach(it => {
+    const [, vv, t] = it.id.split(':');
+    if (t !== 'pres' && t !== 'pret') return;
+    const v = verbs.VERBS.find(x => x.v === vv);
+    if (/es regular/i.test(it.x || '')) bad.push(`${it.id}: ${it.x.slice(0, 60)}`);
+    else if (!v[t] && !/terminaciones/.test(it.x || '')) bad.push(`${it.id}: no endings`);
+  });
+  assert.deepStrictEqual(bad.slice(0, 8), []);
+});
+
 test('the side notes are Latin American Spanish too', () => {
   const found = [];
   ALL.forEach(it => {
@@ -102,3 +123,24 @@ test('the feedback box puts the side note on its own line, labelled', () => {
   assert.match(html, /<span class="extra">Adicional: Aquí el diminutivo/);
   assert.ok(!/extra/.test(explain({ e: 'Em + a = na.' })), 'no empty Adicional line');
 });
+
+test('a verb item carries its verb, the tense and the four persons, with the answer marked', () => {
+  const items = verbs.vitems({}).concat(GEN.filter(g => /^g-(presente|preterito)$/.test(g.id))
+    .flatMap(g => Array.from({ length: 50 }, () => Object.assign(g.make(), { id: g.id }))));
+  const bad = [];
+  items.forEach(it => {
+    const c = it.conj;
+    if (!c || !c.v || !c.t || !Array.isArray(c.f) || c.f.length !== 4) bad.push(`${it.id}: no table`);
+    else if (c.f[c.i] !== it.a) bad.push(`${it.id}: row ${c.i} is ${c.f[c.i]}, answer ${it.a}`);
+  });
+  assert.deepStrictEqual(bad.slice(0, 8), []);
+
+  const esc = s => String(s).replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';');
+  const VBOX = verbs.VBOX;
+  const conjMini = eval('(' + fnSource('conjMini') + ')');
+  const explain = eval('(' + fnSource('explain') + ')');
+  const html = explain({ e: 'x', conj: { v: 'ansiar', t: 'Pretérito perfeito', f: ['ansiei', 'ansiou', 'ansiamos', 'ansiaram'], i: 1 } });
+  assert.match(html, /<span class="vh">ansiar<small>Pretérito perfeito<\/small>/);
+  assert.match(html, /class="tr on"><span class="pes">Você \/ Ele \/ Ela<\/span><span class="fo">ansiou</);
+});
+
