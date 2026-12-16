@@ -4973,7 +4973,7 @@ function nivelScreen(nv, fl){
 function exameHero(x){
   var last = (state.notas || {})[x.id];
   var h = '<div class="hero"><h1>' + esc(x.name) + '</h1>';
-  h += '<p class="meta">Prova ' + esc(x.date.slice(0, 4)) + ' · <b>' + exameSize(x) + '</b> espaços'
+  h += '<p class="meta">Versão ' + esc(x.date.slice(0, 4)) + ' · <b>' + exameSize(x) + '</b> espaços'
      + (last ? ' · última nota <b>' + esc(nota(last[0])) + '</b>' : '') + '</p>';
   h += '<button class="cta go" data-exame="' + esc(x.id) + '">Fazer a prova</button></div>';
   if(x.note) h += '<p class="sub" style="margin:0 0 12px">' + esc(x.note) + '</p>';
