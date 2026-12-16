@@ -515,6 +515,10 @@ window.addEventListener("appinstalled", function(){
   .cat .nm{font-size:16px;font-weight:600;display:block}
   .cat .meta{font-size:12.5px;color:var(--muted)}
   .cat .go{color:var(--muted);font-size:18px;flex:none}
+  /* a level on the Exame tab: its name stands where a category has its swatch */
+  .cat .lvl{flex:none;min-width:34px;font-size:17px;font-weight:700;color:var(--ink)}
+  .cat.off{opacity:.55;border-bottom-width:1px}
+  .cat.off:active{transform:none}
 
   /* ---------- motion: what makes it feel like an app ---------- */
   @media (prefers-reduced-motion:no-preference){
@@ -4262,7 +4266,7 @@ function tabBar(pend){
 
 function tabWire(){
   app.querySelectorAll("[data-tab]").forEach(function(b){
-    b.onclick = function(){ TAB = b.getAttribute("data-tab"); home(); };
+    b.onclick = function(){ TAB = b.getAttribute("data-tab"); NIVEL = null; home(); };
   });
 }
 
@@ -4599,13 +4603,18 @@ var PROVAS = [
 ];
 
 /* ---------------- the levels ----------------
-   The course runs in levels, one a year: A1 now, A2 next. The Exame tab is
-   grouped by them, and every prova and exame names its level, so adding A2 is
-   one line here plus its own entries in PROVAS and EXAMES. Other tabs will
-   follow the same list when A2 material arrives. */
+   The course runs in levels, one a year: A1 now, A2 next. The Exame tab lists
+   them, and each one opens its own screen with its provas. Every prova and
+   exame names its level; a level with none yet shows as Em breve and does not
+   open, so A2 starts working the moment its first entry lands in PROVAS or
+   EXAMES. Other tabs will follow the same list when A2 material arrives. */
 var NIVEIS = [
-  {id:"a1", name:"A1"}
+  {id:"a1", name:"A1"},
+  {id:"a2", name:"A2"}
 ];
+/* the level open on the Exame tab, or null for the list of levels. Not saved:
+   the app opens on the list. */
+var NIVEL = null;
 
 /* ---------------- the teacher's papers ----------------
    A prova in PROVAS is drawn from the bank, different every time. An exame
@@ -4874,7 +4883,23 @@ function exameReport(sc){
    The original three keep their positions. The app is already installed on
    phones, and moving a tab someone's thumb has learned costs more than any
    ordering gains, so this one goes on the end. */
+function nivelById(id){
+  var out = null;
+  NIVEIS.forEach(function(n){ if(n.id === id) out = n; });
+  return out;
+}
+function nivelEntries(id){
+  return {
+    ex: EXAMES.filter(function(x){ return x.nivel === id; }),
+    pv: PROVAS.filter(function(p){ return p.nivel === id; })
+  };
+}
+
 function tabExame(fl){
+  var nv = NIVEL && nivelById(NIVEL);
+  if(nv) return nivelScreen(nv, fl);
+  NIVEL = null;
+
   var next = null;
   PROVAS.forEach(function(p){
     var d = diasAte(p.date);
@@ -4886,16 +4911,34 @@ function tabExame(fl){
             + '<span class="chip">' + (next
                 ? (nd === 0 ? 'hoje' : nd + ' dia' + (nd > 1 ? 's' : ''))
                 : overall() + '%') + '</span>')
-        + '<div class="wrap screen">';
+        + '<div class="wrap screen"><div style="height:16px"></div>';
 
   NIVEIS.forEach(function(nv){
-    var ex = EXAMES.filter(function(x){ return x.nivel === nv.id; });
-    var pv = PROVAS.filter(function(p){ return p.nivel === nv.id; });
-    if(!ex.length && !pv.length) return;
-    h += '<h2 class="sec">' + esc(nv.name) + '</h2>';
-    ex.forEach(function(x){ h += exameHero(x); });
-    pv.forEach(function(p){ h += provaHero(p, fl); });
+    var e = nivelEntries(nv.id), names = [];
+    e.ex.forEach(function(x){ names.push(x.name); });
+    e.pv.forEach(function(p){ names.push(p.name); });
+    if(!names.length){
+      h += '<button class="cat off" disabled><span class="lvl">' + esc(nv.name) + '</span>'
+         + '<span class="txt"><span class="nm">Nível ' + esc(nv.name) + '</span>'
+         + '<span class="meta">Em breve</span></span></button>';
+      return;
+    }
+    h += '<button class="cat" data-nivel="' + esc(nv.id) + '"><span class="lvl">' + esc(nv.name) + '</span>'
+       + '<span class="txt"><span class="nm">Nível ' + esc(nv.name) + '</span>'
+       + '<span class="meta">' + esc(names.join(' · ')) + '</span></span>'
+       + '<span class="go">›</span></button>';
   });
+  return h + '</div>';
+}
+
+/* One level: the teacher's papers first, then the bank simulations. */
+function nivelScreen(nv, fl){
+  var e = nivelEntries(nv.id);
+  var h = bar('<button class="x" data-backnivel="1" aria-label="Voltar">&lsaquo;</button>'
+            + '<div class="brand"><span>Exame ' + esc(nv.name) + '</span></div>')
+        + '<div class="wrap screen">';
+  e.ex.forEach(function(x){ h += exameHero(x); });
+  e.pv.forEach(function(p){ h += provaHero(p, fl); });
   return h + '</div>';
 }
 
@@ -4959,6 +5002,11 @@ function home(){
   app.querySelectorAll("[data-prova]").forEach(function(b){
     b.onclick = function(){ startProva(provaById(b.getAttribute("data-prova"))); };
   });
+  app.querySelectorAll("[data-nivel]").forEach(function(b){
+    b.onclick = function(){ NIVEL = b.getAttribute("data-nivel"); home(); };
+  });
+  var bn = app.querySelector("[data-backnivel]");
+  if(bn) bn.onclick = function(){ NIVEL = null; home(); };
   app.querySelectorAll("[data-exame]").forEach(function(b){
     b.onclick = function(){ startExame(exameById(b.getAttribute("data-exame"))); };
   });
