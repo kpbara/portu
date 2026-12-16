@@ -17,6 +17,10 @@ test('every prova and exame belongs to a level that exists', () => {
   EXAMES.forEach(x => assert.ok(levels.has(x.nivel), x.id + ' nivel ' + x.nivel));
 });
 
+test('every topic that names a level names one that exists', () => {
+  TOPICS.forEach(t => assert.ok(!t.nivel || levels.has(t.nivel), t.id + ' nivel ' + t.nivel));
+});
+
 test('the A1 final has the paper\'s seven parts, blanks and points', () => {
   const x = EXAMES.find(e => e.id === 'final-a1');
   assert.ok(x, 'final-a1 missing');
