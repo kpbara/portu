@@ -37,3 +37,10 @@ test('back() steps through the trail, then falls back to the tab', () => {
   assert.deepStrictEqual(nav.drawn,
     ['tab', 'categoria', 'assunto', 'aula', 'assunto', 'categoria', 'tab', 'home:null']);
 });
+
+test('Assuntos opens on the levels, and a category keeps its level on back', () => {
+  assert.ok(/NIVEIS\.forEach/.test(fnSource('tabAssuntos')), 'Assuntos lists the levels');
+  assert.ok(/NIVEL\s*=\s*niv;\s*categoria\(id\)/.test(fnSource('categoria')),
+    'a category redraws inside the level it was opened from');
+  assert.ok(/NIVEL/.test(fnSource('catTopics')), 'a category shows only the open level');
+});
