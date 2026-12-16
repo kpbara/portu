@@ -81,7 +81,7 @@ const lessons = new Function('LESS', [
    is the empty one a fresh install starts with. */
 const verbs = new Function([
   'var state = {days:0, last:"", items:{}, rounds:[]};',
-  fnSource('r'), fnSource('lowerFirst'),
+  fnSource('r'), fnSource('lowerFirst'), fnSource('listY'),
   'var ESTARP = ' + arrayAfter('var ESTARP = [') + ';',
   'var IRP = ' + arrayAfter('var IRP = [') + ';',
   'var TINHAP = ' + arrayAfter('var TINHAP = [') + ';',
