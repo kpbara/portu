@@ -4583,7 +4583,7 @@ function vwire(){
    one is a date and a list, nothing more. */
 var PROVAS = [
 {
-  id:"final-dez", name:"Exame final", date:"2026-12-12", size:20,
+  id:"final-dez", nivel:"a1", name:"Simulado", date:"2026-12-12", size:20,
   note:"Os sete pontos ditados na aula, mais um que eu acrescentei: o pretérito perfeito. A simulação são 20 itens, pelo menos dois de cada ponto, sem dicas e sem segunda tentativa.",
   points:[
     ["Verbos em presente",                        ["presente"]],
@@ -4594,6 +4594,98 @@ var PROVAS = [
     ["Contrações",                             ["artigos"]],
     ["Pronomes indefinidos",                      ["indefinidos"]],
     ["Extra, meu: pretérito perfeito",            ["preterito"]]
+  ]
+}
+];
+
+/* ---------------- the levels ----------------
+   The course runs in levels, one a year: A1 now, A2 next. The Exame tab is
+   grouped by them, and every prova and exame names its level, so adding A2 is
+   one line here plus its own entries in PROVAS and EXAMES. Other tabs will
+   follow the same list when A2 material arrives. */
+var NIVEIS = [
+  {id:"a1", name:"A1"}
+];
+
+/* ---------------- the teacher's papers ----------------
+   A prova in PROVAS is drawn from the bank, different every time. An exame
+   here is the opposite: the exact paper the teacher handed out, in its order,
+   every blank written, scored out of 10 with the paper's own weight per part.
+   It answers one question the bank cannot: would I pass that exam today?
+
+   Each item is a typed blank (k:"w"), checked by correct() like any other.
+   alt holds what the teacher also accepted or what the sentence also allows,
+   never a near miss. */
+var EXAMES = [
+{
+  id:"final-a1", nivel:"a1", name:"Prova final A1", date:"2026-12-12",
+  note:"A prova do dia 12 de dezembro, igual ao papel: 51 espaços em sete partes, tudo escrito. Sem dicas e sem segunda tentativa. A nota vai de 0 a 10, com o peso de cada parte.",
+  secs:[
+  {name:"Responda com os verbos entre parênteses em presente ou pretérito perfeito", pts:2, topic:"preterito", items:[
+    {id:"pf-a1-1-1",  t:"presente",  q:"(ver) Você ___ bem sem óculos?", a:"vê", alt:["viu"], e:"Sin palabra de tiempo vale el presente, vê, o el pretérito, viu."},
+    {id:"pf-a1-1-2",  t:"preterito", q:"(gostar) Sua irmã não ___ do presente de aniversário.", a:"gostou", alt:["gosta"], e:"Gostou: el regalo ya se dio. Gosta también cabe si se habla de ahora."},
+    {id:"pf-a1-1-3",  t:"preterito", q:"(ir) Nós ___ ao Brasil no ano passado.", a:"fomos", e:"No ano passado pide pretérito. Ir en la forma de nós: fomos, igual que ser."},
+    {id:"pf-a1-1-4",  t:"presente",  q:"(querer) O que eles ___ tomar, chá ou café?", a:"querem", e:"Es una pregunta de ahora: presente de querer en eles, querem."},
+    {id:"pf-a1-1-5",  t:"preterito", q:"(ler) Todos ___ a reportagem, menos eu.", a:"leram", e:"Menos eu cuenta algo ya hecho: pretérito de ler en eles, leram, sin i."},
+    {id:"pf-a1-1-6",  t:"preterito", q:"(beber) Na festa, ela só ___ champanhe.", a:"bebeu", alt:["bebe"], e:"Na festa habla de una fiesta concreta: pretérito, bebeu."},
+    {id:"pf-a1-1-7",  t:"preterito", q:"(partir) O avião ___ na hora.", a:"partiu", alt:["parte"], e:"Pretérito de partir en ele: partiu, la misma terminación que abriu y saiu."},
+    {id:"pf-a1-1-8",  t:"preterito", q:"(almoçar) Ontem, nós ___ no restaurante do clube.", a:"almoçamos", e:"Ontem pide pretérito. En nós, presente y pretérito de -ar coinciden: almoçamos."},
+    {id:"pf-a1-1-9",  t:"preterito", q:"(sair) O avião ___ pontual, ainda bem!", a:"saiu", e:"Ainda bem reacciona a algo que ya pasó: pretérito de sair en ele, saiu. Saio es eu en presente."},
+    {id:"pf-a1-1-10", t:"preterito", q:"(achar) Elas ___ as coisas que precisavam.", a:"acharam", e:"Precisavam está en pasado, así que el verbo también: acharam."},
+    {id:"pf-a1-1-11", t:"preterito", q:"(trazer) Eu ___ os materiais para a decoração.", a:"trouxe", alt:["trago"], e:"Pretérito irregular de trazer en eu: trouxe, con x que suena como s."},
+    {id:"pf-a1-1-12", t:"preterito", q:"(pegar) A secretária ___ os documentos errados, e agora?", a:"pegou", e:"E agora? reacciona a algo ya hecho: pretérito, pegou."},
+    {id:"pf-a1-1-13", t:"preterito", q:"(abrir) A professora ___ todas as janelas da sala de aula.", a:"abriu", e:"Pretérito de abrir en ela: abriu."},
+    {id:"pf-a1-1-14", t:"presente",  q:"(ter) Eles ___ tempo para fazer o trabalho hoje?", a:"têm", e:"Hoje pide presente. Eles têm lleva circunflejo; ele tem no."},
+    {id:"pf-a1-1-15", t:"presente",  q:"(estar) Vocês ___ bem acomodados?", a:"estão", e:"Presente de estar en vocês: estão."},
+    {id:"pf-a1-1-16", t:"preterito", q:"(pegar) Oba! O goleiro ___ a bola.", a:"pegou", e:"Oba celebra algo que acaba de pasar: pretérito, pegou."}
+  ]},
+  {name:"Complete com o presente contínuo", pts:1, topic:"continuo", items:[
+    {id:"pf-a1-2-1", t:"continuo", q:"(estudar) Eu ___ japonês nos fins de semana.", a:"estou estudando", e:"Estar en presente más gerundio: estou estudando. Estoy es español."},
+    {id:"pf-a1-2-2", t:"continuo", q:"(pôr) O trabalhador ___ tudo no caminhão.", a:"está pondo", e:"Gerundio de pôr: pondo. O trabalhador lleva está."},
+    {id:"pf-a1-2-3", t:"continuo", q:"(assistir) Agora, nós ___ à novela.", a:"estamos assistindo", e:"Nós lleva estamos; assistir hace assistindo."},
+    {id:"pf-a1-2-4", t:"continuo", q:"(dançar) As meninas ___ na festa.", a:"estão dançando", e:"As meninas lleva estão; dançar hace dançando, con ç."},
+    {id:"pf-a1-2-5", t:"continuo", q:"(escrever) Os alunos ___ tudo na lousa.", a:"estão escrevendo", e:"Os alunos lleva estão; escrever hace escrevendo."},
+    {id:"pf-a1-2-6", t:"continuo", q:"(compor) O cantor ___ uma nova música romântica.", a:"está compondo", e:"Compor se conjuga como pôr: compondo."}
+  ]},
+  {name:"Complete com o futuro imediato", pts:1.5, topic:"futuroim", items:[
+    {id:"pf-a1-3-1", t:"futuroim", q:"(malhar) Eu ___ três vezes por semana.", a:"vou malhar", e:"Ir en presente más infinitivo: vou malhar, sin a entre los dos."},
+    {id:"pf-a1-3-2", t:"futuroim", q:"(conhecer) Vocês ___ outro continente neste ano.", a:"vão conhecer", e:"Vocês lleva vão: vão conhecer."},
+    {id:"pf-a1-3-3", t:"futuroim", q:"(pôr) Elas ___ as caixas no armário.", a:"vão pôr", e:"Vão pôr: pôr lleva circunflejo, que lo separa de la preposición por."},
+    {id:"pf-a1-3-4", t:"futuroim", q:"(cozinhar) Minha mãe ___ feijoada para nós.", a:"vai cozinhar", e:"Minha mãe lleva vai: vai cozinhar."},
+    {id:"pf-a1-3-5", t:"futuroim", q:"(ler) Este ano, nós ___ um livro por mês.", a:"vamos ler", e:"Nós lleva vamos: vamos ler."},
+    {id:"pf-a1-3-6", t:"futuroim", q:"(consumir) Vocês só ___ produtos nacionais.", a:"vão consumir", e:"Vocês lleva vão: vão consumir."}
+  ]},
+  {name:"Passe as frases para o plural", pts:1.5, topic:"plurais", items:[
+    {id:"pf-a1-4-1", t:"plurais", q:"Esse rapaz não é normal.", a:"Esses rapazes não são normais.", e:"Rapaz termina en z: rapazes. Normal pasa a normais."},
+    {id:"pf-a1-4-2", t:"plurais", q:"O barril está no jardim.", a:"Os barris estão no jardim.", e:"Barril cambia la l final por -is: barris."},
+    {id:"pf-a1-4-3", t:"plurais", q:"O farol é azul.", a:"Os faróis são azuis.", e:"Farol hace faróis, con acento; azul hace azuis."},
+    {id:"pf-a1-4-4", t:"plurais", q:"Ele tem um violão.", a:"Eles têm uns violões.", alt:["Eles têm violões."], e:"Violão hace violões; um pasa a uns y tem a têm."},
+    {id:"pf-a1-4-5", t:"plurais", q:"A professora é catalã.", a:"As professoras são catalãs.", e:"Catalã termina en ã: solo suma s, catalãs."},
+    {id:"pf-a1-4-6", t:"plurais", q:"Este hotel é moderno.", a:"Estes hotéis são modernos.", e:"Hotel hace hotéis, con acento; este pasa a estes."}
+  ]},
+  {name:"Responda com o pronome indefinido adequado", pts:1.5, topic:"indefinidos", items:[
+    {id:"pf-a1-5-1", t:"indefinidos", q:"___ povo tem seus costumes.", a:"Todo", alt:["Cada","Qualquer"], e:"Todo povo, sin artículo: “todo pueblo”, cualquiera. Cada también sirve."},
+    {id:"pf-a1-5-2", t:"indefinidos", q:"___ alunos vieram para o passeio.", a:"Muitos", alt:["Alguns","Vários","Poucos"], e:"Alunos es plural masculino: muitos, alguns o vários."},
+    {id:"pf-a1-5-3", t:"indefinidos", q:"___ estava pronto para a festa.", a:"Ninguém", alt:["Tudo"], e:"Ninguém: “nadie”. Si se habla de cosas, tudo."},
+    {id:"pf-a1-5-4", t:"indefinidos", q:"Não há ___ a declarar.", a:"nada", e:"Não há nada: “no hay nada”. La doble negación es normal, como en español."},
+    {id:"pf-a1-5-5", t:"indefinidos", q:"___ um pode se inscrever no sorteio.", a:"Cada", e:"Cada um: “cada uno”."},
+    {id:"pf-a1-5-6", t:"indefinidos", q:"___ dos problemas foi resolvido.", a:"Nenhum", e:"Nenhum dos problemas: “ninguno de los problemas”, con el verbo en singular."}
+  ]},
+  {name:"Responda com a contração adequada", pts:1.5, topic:"artigos", box:"à, às, ao, aos, no(s), na(s), do(s), da(s), pelo(s), pela(s)", items:[
+    {id:"pf-a1-6-1", t:"artigos", q:"Os sapatos estão dentro ___ armário.", a:"do", e:"Dentro de + o armário = do."},
+    {id:"pf-a1-6-2", t:"artigos", q:"Ela foi ___ festa.", a:"à", e:"Ir a + a festa = à, con acento grave. Na festa sería estar en la fiesta."},
+    {id:"pf-a1-6-3", t:"artigos", q:"Nós somos ___ Ilhas Virgens.", a:"das", e:"El origen va con de: de + as Ilhas = das."},
+    {id:"pf-a1-6-4", t:"artigos", q:"O ônibus passa ___ ruas principais da cidade.", a:"pelas", e:"Passar por + as ruas = pelas: “por las calles”."},
+    {id:"pf-a1-6-5", t:"artigos", q:"A chave está ___ bolsa.", a:"na", e:"Em + a bolsa = na."},
+    {id:"pf-a1-6-6", t:"artigos", q:"Vou ___ mercado uma vez por semana.", a:"ao", e:"Ir a + o mercado = ao."}
+  ]},
+  {name:"Complete com o diminutivo adequado", pts:1, topic:"diminutivos", items:[
+    {id:"pf-a1-7-1", t:"diminutivos", q:"(chefe) Meu ___ é muito gente fina.", a:"chefinho", e:"Chefe pierde la e final: chefinho."},
+    {id:"pf-a1-7-2", t:"diminutivos", q:"(velha) Ela era uma ___ muito irritante.", a:"velhinha", e:"Velha pierde la a final: velhinha."},
+    {id:"pf-a1-7-3", t:"diminutivos", q:"(rapaz) Eu gosto muito desse ___.", a:"rapazinho", e:"Rapaz termina en z: rapazinho."},
+    {id:"pf-a1-7-4", t:"diminutivos", q:"(nariz) Um nariz pequeno é um ___.", a:"narizinho", e:"Nariz termina en z: narizinho."},
+    {id:"pf-a1-7-5", t:"diminutivos", q:"(praça) Lá perto da igreja tem uma ___ muito bonita.", a:"pracinha", e:"Praça hace pracinha: antes de i la ç pasa a c, el sonido no cambia."}
+  ]}
   ]
 }
 ];
@@ -4718,6 +4810,62 @@ function provaReport(s){
   return h;
 }
 
+function exameById(id){
+  var out = null;
+  EXAMES.forEach(function(x){ if(x.id === id) out = x; });
+  return out;
+}
+function exameSize(x){
+  var n = 0;
+  x.secs.forEach(function(s){ n += s.items.length; });
+  return n;
+}
+/* 7.1, written the way the teacher writes it: 7,1 */
+function nota(v){ return String(Math.round(v * 10) / 10).replace(".", ","); }
+
+/* The paper in its own order: no shuffle, no draw. Each item carries its part
+   number (sec) so the screen can show the part's instruction, and the option
+   box of the contractions part goes in the gloss line under the sentence. */
+function startExame(x){
+  var items = [];
+  x.secs.forEach(function(s, i){
+    s.items.forEach(function(it){
+      items.push(Object.assign({k:"w", g:s.box ? "Opções: " + s.box : "", h:""}, it, {sec:i}));
+    });
+  });
+  ses = {items: items, i:0, marks:[], tries:0, topic:"all", exame:x};
+  ses.base = ses.items.length;
+  var d = today();
+  if(state.last !== d){ state.days = (state.days||0)+1; state.last = d; }
+  question();
+}
+
+/* Same arithmetic as the paper: each part is worth its points, split evenly
+   over its blanks. */
+function exameScore(s){
+  var X = s.exame, rows = X.secs.map(function(sec, i){
+    return {n:i+1, name:sec.name, topic:sec.topic, pts:sec.pts, ask:0, ok:0};
+  });
+  s.items.forEach(function(it, j){
+    if(j >= s.base) return;
+    rows[it.sec].ask++;
+    if(s.marks[j]) rows[it.sec].ok++;
+  });
+  var total = 0;
+  rows.forEach(function(r){ r.got = r.ask ? r.pts * r.ok / r.ask : 0; total += r.got; });
+  return {total: total, rows: rows};
+}
+function exameReport(sc){
+  var h = '</div><h2 class="sec">Parte por parte</h2><div class="card flush"><div class="rows">';
+  sc.rows.forEach(function(r){
+    h += '<button class="row' + hueClass(r.topic) + '" data-topic="' + esc(r.topic) + '">'
+       + '<span class="key"></span>'
+       + '<span class="nm">' + esc(r.n + ". " + r.name) + '</span>'
+       + '<span class="tag">' + esc(nota(r.got) + " de " + nota(r.pts)) + '</span></button>';
+  });
+  return h + '</div></div><div class="card">';
+}
+
 /* ---------------- the Exame tab ----------------
    The fourth tab, and the only screen in the app with a date on it. The
    course has a destination, and until now nothing here knew that: the
@@ -4740,29 +4888,50 @@ function tabExame(fl){
                 : overall() + '%') + '</span>')
         + '<div class="wrap screen">';
 
-  PROVAS.forEach(function(p){
-    var ts = provaTopics(p), d = diasAte(p.date);
-    h += '<div class="hero"><h1>' + esc(p.name) + '</h1>';
-    h += '<p class="meta">' + esc(dataLonga(p.date))
-       + (d > 0  ? ' · <b>' + d + '</b> dia' + (d > 1 ? 's' : '')
-       : d === 0 ? ' · <b>hoje</b>'
-                 : ' · já passou')
-       + ' · <b>' + provaMastery(p) + '%</b> dominado</p>';
-    if(ts.length)
-      h += '<button class="cta go" data-prova="' + esc(p.id) + '">Simular a prova</button>';
-    h += '</div>';
-    if(p.note) h += '<p class="sub" style="margin:0 0 12px">' + esc(p.note) + '</p>';
-    h += '<div class="card flush"><div class="rows">';
-    ts.forEach(function(x){
-      var t = x[1], tl = lessonForTopic(t.id), tpend = tl ? (fl[tl.id] || 0) : 0;
-      h += '<button class="row' + hueClass(t.id) + '" data-topic="' + esc(t.id) + '">'
-         + (tpend ? '<span class="dot"></span>' : '<span class="key"></span>')
-         + '<span class="nm">' + esc(x[0] + ". " + t.name) + '</span>'
-         + '<span class="tag">' + mastery(t.id) + '%</span></button>';
-    });
-    h += '</div></div>';
+  NIVEIS.forEach(function(nv){
+    var ex = EXAMES.filter(function(x){ return x.nivel === nv.id; });
+    var pv = PROVAS.filter(function(p){ return p.nivel === nv.id; });
+    if(!ex.length && !pv.length) return;
+    h += '<h2 class="sec">' + esc(nv.name) + '</h2>';
+    ex.forEach(function(x){ h += exameHero(x); });
+    pv.forEach(function(p){ h += provaHero(p, fl); });
   });
   return h + '</div>';
+}
+
+/* the teacher's paper: date, size, and the last mark if there is one */
+function exameHero(x){
+  var last = (state.notas || {})[x.id];
+  var h = '<div class="hero"><h1>' + esc(x.name) + '</h1>';
+  h += '<p class="meta">' + esc(dataLonga(x.date)) + ' · <b>' + exameSize(x) + '</b> espaços'
+     + (last ? ' · última nota <b>' + esc(nota(last[0])) + '</b>' : '') + '</p>';
+  h += '<button class="cta go" data-exame="' + esc(x.id) + '">Fazer a prova</button></div>';
+  if(x.note) h += '<p class="sub" style="margin:0 0 12px">' + esc(x.note) + '</p>';
+  return h;
+}
+
+function provaHero(p, fl){
+  var ts = provaTopics(p), d = diasAte(p.date), h = '';
+  h += '<div class="hero"><h1>' + esc(p.name) + '</h1>';
+  h += '<p class="meta">' + esc(dataLonga(p.date))
+     + (d > 0  ? ' · <b>' + d + '</b> dia' + (d > 1 ? 's' : '')
+     : d === 0 ? ' · <b>hoje</b>'
+               : ' · já passou')
+     + ' · <b>' + provaMastery(p) + '%</b> dominado</p>';
+  if(ts.length)
+    h += '<button class="cta go" data-prova="' + esc(p.id) + '">Simular a prova</button>';
+  h += '</div>';
+  if(p.note) h += '<p class="sub" style="margin:0 0 12px">' + esc(p.note) + '</p>';
+  h += '<div class="card flush"><div class="rows">';
+  ts.forEach(function(x){
+    var t = x[1], tl = lessonForTopic(t.id), tpend = tl ? (fl[tl.id] || 0) : 0;
+    h += '<button class="row' + hueClass(t.id) + '" data-topic="' + esc(t.id) + '">'
+       + (tpend ? '<span class="dot"></span>' : '<span class="key"></span>')
+       + '<span class="nm">' + esc(x[0] + ". " + t.name) + '</span>'
+       + '<span class="tag">' + mastery(t.id) + '%</span></button>';
+  });
+  h += '</div></div>';
+  return h;
 }
 
 function home(){
@@ -4790,6 +4959,9 @@ function home(){
   app.querySelectorAll("[data-prova]").forEach(function(b){
     b.onclick = function(){ startProva(provaById(b.getAttribute("data-prova"))); };
   });
+  app.querySelectorAll("[data-exame]").forEach(function(b){
+    b.onclick = function(){ startExame(exameById(b.getAttribute("data-exame"))); };
+  });
   app.querySelectorAll("[data-topic]").forEach(function(b){
     b.onclick = function(){ assunto(b.getAttribute("data-topic")); };
   });
@@ -4816,6 +4988,7 @@ function question(){
   var h = roundBar() + '<div class="wrap screen">';
   var tname = "";
   TOPS.forEach(function(t){ if(t.id === it.t) tname = t.name; });
+  if(ses.exame) tname = (it.sec + 1) + ". " + ses.exame.secs[it.sec].name;
   h += '<div class="qwrap' + hueClass(it.t) + '">';
   if(tname) h += '<p class="topic">' + esc(tname) + '</p>';
   h += '<p class="q">'+line(it.q)+'</p>';
@@ -4874,7 +5047,7 @@ function answer(v, btn){
   /* One retry, always — except in a prova, which gets one shot and no hint.
      An item with no hint used to fall straight through to the answer without
      the learner ever noticing they were shortchanged. */
-  if(ses.tries === 0 && !ses.prova){
+  if(ses.tries === 0 && !ses.prova && !ses.exame){
     ses.tries = 1;
     if(btn){ btn.classList.add("wrong","stamp"); btn.disabled = true; }
     var gap = accentMiss(it, v);
@@ -4895,13 +5068,13 @@ function answer(v, btn){
 
   var L = lessonsFor(it)[0];
   var again = "";
-  if(!it.retry && !ses.prova){
+  if(!it.retry && !ses.prova && !ses.exame){
     ses.items.push(Object.assign({}, it, {retry:true}));
     again = '<p class="tail">Este volta no fim da rodada.</p>';
   }
   fb.innerHTML = '<div class="mark no stamp"><span class="lead">Resposta</span><b>'+esc(it.a)+'</b><br>'+esc(it.e)+'</div>'
     + again
-    + (L && !ses.lesson && !ses.prova ? '<button class="cta ghost" data-lesson="1">Rever a regra: '+esc(L.name)+'</button>' : '')
+    + (L && !ses.lesson && !ses.prova && !ses.exame ? '<button class="cta ghost" data-lesson="1">Rever a regra: '+esc(L.name)+'</button>' : '')
     + '<button class="cta" data-next="1">Continuar</button>';
   document.querySelector("[data-next]").onclick = next;
   var lb = document.querySelector("[data-lesson]");
@@ -4930,14 +5103,22 @@ function next(){
 function done(){
   var base = ses.marks.slice(0, ses.base);
   var right = base.filter(Boolean).length, wrong = ses.base - right;
-  var counts = !ses.prova && !ses.lesson && ses.base > 0;
+  var counts = !ses.prova && !ses.lesson && !ses.exame && ses.base > 0;
+  var sc = ses.exame ? exameScore(ses) : null;
+  if(sc){
+    state.notas = state.notas || {};
+    state.notas[ses.exame.id] = [Math.round(sc.total * 10) / 10, today()];
+  }
   if(counts){
     state.rounds = (state.rounds || []).concat([[ses.base, wrong]]).slice(-2 * RATE_N);
   }
   var h = bar('<div class="brand"><img src="icons/icon-192.png" alt=""><span>Resultado</span></div>')
         + '<div class="wrap screen"><div class="card">';
-  h += '<p class="score">'+right+' <em>de '+ses.base+'</em></p>';
-  h += '<p class="sub">' + (ses.prova
+  h += sc ? '<p class="score">'+nota(sc.total)+' <em>de 10</em></p>'
+          + '<p class="sub">'+right+' de '+ses.base+' espaços certos. Cada parte vale o mesmo que no papel.</p>'
+          + exameReport(sc)
+        : '<p class="score">'+right+' <em>de '+ses.base+'</em></p>';
+  if(!sc) h += '<p class="sub">' + (ses.prova
         ? 'Sem dicas e sem segunda tentativa \u2014 \u00e9 a nota que a prova daria hoje.'
         : (wrong ? wrong + ' erro' + (wrong > 1 ? 's' : '') + ' nesta rodada.'
                  : 'Nenhum erro nesta rodada.')
@@ -4971,12 +5152,13 @@ function done(){
   } else {
     h += '<p class="mark ok">Rodada limpa. Os itens acertados voltam menos vezes.</p>';
   }
-  h += '<button class="cta" data-again="1">'+(ses.prova ? 'Outra prova' : 'Outra rodada')+'</button>';
+  h += '<button class="cta" data-again="1">'+(ses.exame ? 'Fazer de novo' : ses.prova ? 'Outra prova' : 'Outra rodada')+'</button>';
   h += '<button class="cta ghost" data-home="1" style="margin-top:8px">Voltar aos tópicos</button>';
   h += '</div></div>';
   app.innerHTML = h;
-  var topic = ses.topic, L0 = ses.lesson, P0 = ses.prova, V0 = ses.verbos;
+  var topic = ses.topic, L0 = ses.lesson, P0 = ses.prova, V0 = ses.verbos, X0 = ses.exame;
   app.querySelector("[data-again]").onclick = function(){
+    if(X0) return startExame(X0);
     if(P0) return startProva(P0);
     if(V0) return startVerbos(V0);
     return L0 ? startLesson(L0) : start(topic);
