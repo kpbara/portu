@@ -72,8 +72,8 @@ test('the feedback box puts the side note on its own line, labelled', () => {
   const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const explain = eval('(' + fnSource('explain') + ')');
   const html = explain({ e: 'Frio termina en dos vocales, entonces se usa la regla de -zinho: friozinho.',
-                         x: 'Acá el diminutivo expresa agrado, no tamaño.' });
+                         x: 'Aquí el diminutivo expresa agrado, no tamaño.' });
   assert.ok(html.startsWith('Frio termina en dos vocales'), html);
-  assert.match(html, /<span class="extra">Adicional: Acá el diminutivo/);
+  assert.match(html, /<span class="extra">Adicional: Aquí el diminutivo/);
   assert.ok(!/extra/.test(explain({ e: 'Em + a = na.' })), 'no empty Adicional line');
 });
