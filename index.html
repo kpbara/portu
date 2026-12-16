@@ -293,6 +293,33 @@ window.addEventListener("appinstalled", function(){
   }
   .gloss{color:var(--muted);font-size:14px;font-style:italic;margin:0}
 
+  /* ---------- the paper: a whole exame on one page ---------- */
+  .paper .part{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+  .paper .head{
+    display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;
+    background:none;border:0;color:var(--ink);padding:14px var(--pad);
+    font-family:var(--sans);font-size:14.5px;font-weight:600;line-height:1.35;
+  }
+  .paper .head .ttl{flex:1}
+  .paper .head .pts{color:var(--muted);font-weight:400}
+  .paper .head .cnt{font-weight:400;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:1px}
+  .paper .head .chev{color:var(--muted);transform:rotate(90deg);transition:transform .15s}
+  .paper .body{padding:0 var(--pad) 12px}
+  .paper .part.shut .body{display:none}
+  .paper .part.shut .chev{transform:none}
+  .paper .box{font-size:13.5px;color:var(--muted);font-style:italic;margin:0 0 6px}
+  .paper ol{margin:0;padding:0 0 0 22px}
+  .paper li{font-family:var(--serif);font-size:17px;line-height:1.9;padding:4px 0}
+  .paper input.fill{
+    font:inherit;color:var(--blue);
+    width:8.5em;max-width:100%;
+    border:0;border-bottom:2px solid var(--amber);border-radius:0;
+    background:transparent;padding:0 2px;margin:0 2px;
+  }
+  .paper input.fill.long{display:block;width:100%;margin:2px 0 0}
+  .paper input.fill:focus{outline:none;border-bottom-color:var(--blue)}
+  .paper .left{font-size:13px;color:var(--muted);margin:18px 0 0;text-align:center}
+
   input.write{
     width:100%;
     font-family:var(--serif);font-size:20px;
@@ -392,6 +419,7 @@ window.addEventListener("appinstalled", function(){
   }
   .misses s{color:var(--red);text-decoration-color:var(--red)}
   .misses b{font-weight:400;color:var(--green)}
+  .misses .why{font-family:var(--sans);font-size:13px;color:var(--muted)}
   .ok2{
     font-family:var(--sans);font-size:11px;font-weight:600;
     color:var(--green);background:var(--greenSoft);
@@ -4884,20 +4912,116 @@ function exameSize(x){
 function nota(v){ return String(Math.round(v * 10) / 10).replace(".", ","); }
 
 /* The paper in its own order: no shuffle, no draw. Each item carries its part
-   number (sec) so the screen can show the part's instruction, and the option
-   box of the contractions part goes in the gloss line under the sentence. */
-function startExame(x){
+   number (sec) so the results can be grouped by part. */
+function exameItems(x){
   var items = [];
   x.secs.forEach(function(s, i){
     s.items.forEach(function(it){
-      items.push(Object.assign({k:"w", g:s.box ? "Opções: " + s.box : "", h:""}, it, {sec:i}));
+      items.push(Object.assign({k:"w", g:"", h:""}, it, {sec:i}));
     });
   });
-  ses = {items: items, i:0, marks:[], tries:0, topic:"all", exame:x};
-  ses.base = ses.items.length;
+  return items;
+}
+
+/* What has been written on an unfinished paper, by exame id. Kept in memory
+   only: leaving the paper and coming back finds it as it was, until it is
+   handed in or the app is closed. */
+var DRAFT = {};
+
+/* The whole exame as one page, like the paper: every part with its
+   instruction and points, every blank a field in its sentence, answered in
+   any order. Nothing is checked until it is handed in. */
+function startExame(x){ go(function(){ paper(x); }); }
+function paper(x){
+  var items = exameItems(x), vals = DRAFT[x.id] || (DRAFT[x.id] = {});
+  /* parts folded away while working on the others; also kept with the draft */
+  var shut = vals.shut || (vals.shut = {});
+  var h = bar('<button class="x" data-backpaper="1" aria-label="Voltar">&lsaquo;</button>'
+            + '<div class="brand"><span>' + esc(x.name) + '</span></div>')
+        + '<div class="wrap screen paper">';
+  x.secs.forEach(function(sec, i){
+    h += '<div class="part' + (shut[i] ? ' shut' : '') + '">'
+       + '<button class="head" data-part="' + esc(i) + '" aria-expanded="' + (shut[i] ? 'false' : 'true') + '">'
+       + '<span class="ttl">' + (i + 1) + '. ' + esc(sec.name)
+       + ' <span class="pts">(' + esc(nota(sec.pts)) + ' pt' + (sec.pts === 1 ? '' : 's') + ')</span></span>'
+       + '<span class="cnt" data-cnt="' + esc(i) + '"></span><span class="chev">\u203a</span></button>'
+       + '<div class="body">';
+    if(sec.box) h += '<p class="box">' + esc(sec.box) + '</p>';
+    h += '<ol>';
+    items.forEach(function(it, j){
+      if(it.sec !== i) return;
+      var f = '<input class="fill' + (it.q.indexOf('___') < 0 ? ' long' : '') + '" data-i="' + esc(j) + '"'
+            + ' value="' + esc(vals[j] || '') + '"'
+            + ' autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Espaço ' + (j + 1) + '">';
+      h += '<li>' + (it.q.indexOf('___') < 0
+             ? esc(it.q) + f
+             : esc(it.q).split('___').join(f)) + '</li>';
+    });
+    h += '</ol></div></div>';
+  });
+  h += '<p class="left" id="left"></p>'
+     + '<button class="cta" data-entregar="1" style="margin-top:10px">Entregar a prova</button>'
+     + '<div style="height:24px"></div></div>';
+  app.innerHTML = h;
+
+  var left = function(){
+    var n = 0;
+    items.forEach(function(it, j){ if(!(vals[j] || '').trim()) n++; });
+    return n;
+  };
+  /* each part's header says how many of its blanks are written */
+  var counts = function(){
+    x.secs.forEach(function(sec, i){
+      var n = 0;
+      items.forEach(function(it, j){ if(it.sec === i && (vals[j] || '').trim()) n++; });
+      var c = app.querySelector('[data-cnt="' + esc(i) + '"]');
+      if(c) c.textContent = n + '/' + sec.items.length;
+    });
+  };
+  counts();
+  var warned = false;
+  app.querySelectorAll("input.fill").forEach(function(inp){
+    inp.oninput = function(){ vals[inp.getAttribute("data-i")] = inp.value; warned = false; counts(); };
+  });
+  app.querySelectorAll("[data-part]").forEach(function(b){
+    b.onclick = function(){
+      var i = b.getAttribute("data-part"), part = b.parentNode;
+      shut[i] = !shut[i];
+      part.classList.toggle("shut", !!shut[i]);
+      b.setAttribute("aria-expanded", shut[i] ? "false" : "true");
+    };
+  });
+  app.querySelector("[data-backpaper]").onclick = back;
+  app.querySelector("[data-entregar]").onclick = function(){
+    var n = left();
+    /* a blank left by accident costs as much as a wrong answer, so the first
+       tap with blanks still open only says how many */
+    if(n && !warned){
+      warned = true;
+      document.getElementById("left").textContent =
+        n + (n > 1 ? ' espaços em branco' : ' espaço em branco') + '. Toque de novo para entregar assim.';
+      return;
+    }
+    entregar(x, items, vals);
+  };
+}
+
+/* Hand it in: every blank is checked at once, filed like any answer, and the
+   result screen takes over with the mark and what was missed. */
+function entregar(x, items, vals){
+  ses = {items: items, i: items.length, marks: [], tries: 0, topic: "all", exame: x, base: items.length};
+  items.forEach(function(it, j){
+    var v = (vals[j] || '').trim(), ok = !!v && correct(it, v);
+    var r = rec(it.id); r.s++;
+    if(ok){ r.r++; r.miss = 0; } else { r.miss++; it.gave = v || "(em branco)"; }
+    ses.marks[j] = ok;
+  });
   var d = today();
   if(state.last !== d){ state.days = (state.days||0)+1; state.last = d; }
-  question();
+  delete DRAFT[x.id];
+  HERE = null;
+  done();
+  window.scrollTo(0, 0);
 }
 
 /* Same arithmetic as the paper: each part is worth its points, split evenly
@@ -5139,6 +5263,18 @@ function answer(v, btn){
   var fb = document.getElementById("fb");
   var ok = correct(it, v);
 
+  /* A prova says nothing until the end, like the real one: the answer is
+     filed and the next item comes straight up. The results screen shows
+     every miss with its explanation. */
+  if(ses.prova){
+    lock();
+    var rp = rec(it.id); rp.s++;
+    if(ok){ rp.r++; rp.miss = 0; } else { rp.miss++; it.gave = it.k === "mc" ? v : (v||"(em branco)"); }
+    ses.marks[ses.i] = ok;
+    save();
+    return next();
+  }
+
   if(ok){
     if(btn) btn.classList.add("right","stamp");
     lock();
@@ -5171,7 +5307,7 @@ function answer(v, btn){
   lock(it.a);
   var r2 = rec(it.id); r2.s++; r2.miss++;
   ses.marks[ses.i] = false;
-  ses.items[ses.i].gave = it.k === "mc" ? v : (v||"—");
+  ses.items[ses.i].gave = it.k === "mc" ? v : (v||"(em branco)");
 
   var L = lessonsFor(it)[0];
   var again = "";
@@ -5238,6 +5374,7 @@ function done(){
     miss.forEach(function(x){
       var fixed = ses.items.some(function(y,j){ return y.id===x.id && y.retry && ses.marks[j]; });
       h += '<li>'+line(x.q)+'<br><s>'+esc(x.gave||"")+'</s> → <b>'+esc(x.a)+'</b>'
+         + ((ses.prova || ses.exame) && x.e ? '<br><span class="why">'+esc(x.e)+'</span>' : '')
          + (fixed ? ' <span class="ok2">acertou na volta</span>' : '') + '</li>';
     });
     h += '</ul>';
