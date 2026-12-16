@@ -4259,14 +4259,38 @@ function go(fn){
   if(TRAIL.length > 40) TRAIL.shift();
   HERE = null;
   fn();
+  syncHist();
 }
 function back(){
   var f = TRAIL.pop();
   HERE = null;
-  if(f) return f();
-  NIVEL = null;
-  home();
+  if(f) f();
+  else { NIVEL = null; home(); }
+  syncHist();
 }
+
+/* The phone's own back button. While there is a trail, one extra browser
+   history entry sits on top; the system back pops it, and we answer by
+   pressing the screen's own arrow, then put the entry back if there is still
+   somewhere to go. On a module's first screen there is no entry, so the
+   system back leaves the app as it always did. */
+var SENT = false, SKIP = false;
+function syncHist(){
+  var deep = TRAIL.length > 0;
+  try {
+    if(deep && !SENT){ history.pushState({portu:1}, ""); SENT = true; }
+    else if(!deep && SENT){ SENT = false; SKIP = true; history.back(); }
+  } catch(e){}
+}
+window.addEventListener("popstate", function(){
+  if(SKIP){ SKIP = false; return; }
+  SENT = false;
+  /* the arrow in the bar knows its screen: quit a round (with its prompt),
+     go back into a round from its lesson, or step back on the trail */
+  var x = app.querySelector("header .x");
+  if(x) x.click(); else back();
+  syncHist();
+});
 
 var ICON = {
   treinar:  '<svg viewBox="0 0 24 24"><path d="M5 3.5v17l14-8.5z"/></svg>',
@@ -4294,7 +4318,7 @@ function tabBar(pend){
 
 function tabWire(){
   app.querySelectorAll("[data-tab]").forEach(function(b){
-    b.onclick = function(){ TAB = b.getAttribute("data-tab"); NIVEL = null; TRAIL = []; HERE = null; home(); };
+    b.onclick = function(){ TAB = b.getAttribute("data-tab"); NIVEL = null; TRAIL = []; HERE = null; home(); syncHist(); };
   });
 }
 
@@ -5065,7 +5089,7 @@ function overall(){
 }
 
 function question(){
-  if(HERE){ TRAIL.push(HERE); HERE = null; }
+  if(HERE){ TRAIL.push(HERE); HERE = null; syncHist(); }
   var it = ses.items[ses.i];
   ses.tries = 0;
   var h = roundBar() + '<div class="wrap screen">';

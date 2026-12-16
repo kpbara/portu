@@ -16,16 +16,24 @@ test('back() steps through the trail, then falls back to the tab', () => {
   const nav = new Function(
     'var NIVEL = "a1", drawn = [];\n'
     + 'function home(){ drawn.push("home:" + NIVEL); }\n'
-    + 'var HERE = null, TRAIL = [];\n'
-    + fnSource('here') + fnSource('go') + fnSource('back')
-    + '\nreturn {here:here, go:go, back:back, drawn:drawn};')();
+    + 'var HERE = null, TRAIL = [], SENT = false, SKIP = false, entries = 0;\n'
+    + 'var history = {pushState: function(){ entries++; }, back: function(){ entries--; }};\n'
+    + fnSource('here') + fnSource('go') + fnSource('back') + fnSource('syncHist')
+    + '\nreturn {here:here, go:go, back:back, drawn:drawn, entries:function(){ return entries; }};')();
   const screen = name => () => { nav.drawn.push(name); nav.here(screen(name)); };
 
   screen('tab')();
   nav.go(screen('categoria'));
   nav.go(screen('assunto'));
   nav.go(screen('aula'));
-  nav.back(); nav.back(); nav.back(); nav.back();
+  // one extra browser entry while deep, so the phone's back stays in the app
+  assert.strictEqual(nav.entries(), 1);
+  nav.back(); nav.back();
+  assert.strictEqual(nav.entries(), 1);
+  nav.back();
+  // on the module's first screen it is gone, so the phone's back leaves
+  assert.strictEqual(nav.entries(), 0);
+  nav.back();
   assert.deepStrictEqual(nav.drawn,
     ['tab', 'categoria', 'assunto', 'aula', 'assunto', 'categoria', 'tab', 'home:null']);
 });
