@@ -4686,7 +4686,7 @@ var NIVEL = null;
 var EXAMES = [
 {
   id:"final-a1", nivel:"a1", name:"Prova final A1", date:"2026-12-12",
-  note:"A prova do dia 12 de dezembro, igual ao papel: 51 espaços em sete partes, tudo escrito. Sem dicas e sem segunda tentativa. A nota vai de 0 a 10, com o peso de cada parte.",
+  note:"A prova final de 2026, igual ao papel: 51 espaços em sete partes, tudo escrito. Sem dicas e sem segunda tentativa. A nota vai de 0 a 10, com o peso de cada parte.",
   secs:[
   {name:"Responda com os verbos entre parênteses em presente ou pretérito perfeito", pts:2, topic:"preterito", items:[
     {id:"pf-a1-1-1",  t:"presente",  q:"(ver) Você ___ bem sem óculos?", a:"vê", alt:["viu"], e:"Sin palabra de tiempo vale el presente, vê, o el pretérito, viu."},
@@ -4757,13 +4757,6 @@ var EXAMES = [
 }
 ];
 
-var MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho",
-             "agosto","setembro","outubro","novembro","dezembro"];
-
-function dataLonga(iso){
-  var p = iso.split("-");
-  return (+p[2]) + " de " + MESES[(+p[1]) - 1];
-}
 /* UTC on both sides, so a round at midnight does not count a day twice */
 function diasAte(iso){
   return Math.round((new Date(iso + "T00:00:00Z").getTime()
@@ -5004,7 +4997,7 @@ function nivelScreen(nv, fl){
 function exameHero(x){
   var last = (state.notas || {})[x.id];
   var h = '<div class="hero"><h1>' + esc(x.name) + '</h1>';
-  h += '<p class="meta">' + esc(dataLonga(x.date)) + ' · <b>' + exameSize(x) + '</b> espaços'
+  h += '<p class="meta">Versão ' + esc(x.date.slice(0, 4)) + ' · <b>' + exameSize(x) + '</b> espaços'
      + (last ? ' · última nota <b>' + esc(nota(last[0])) + '</b>' : '') + '</p>';
   h += '<button class="cta go" data-exame="' + esc(x.id) + '">Fazer a prova</button></div>';
   if(x.note) h += '<p class="sub" style="margin:0 0 12px">' + esc(x.note) + '</p>';
@@ -5014,11 +5007,12 @@ function exameHero(x){
 function provaHero(p, fl){
   var ts = provaTopics(p), d = diasAte(p.date), h = '';
   h += '<div class="hero"><h1>' + esc(p.name) + '</h1>';
-  h += '<p class="meta">' + esc(dataLonga(p.date))
-     + (d > 0  ? ' · <b>' + d + '</b> dia' + (d > 1 ? 's' : '')
-     : d === 0 ? ' · <b>hoje</b>'
+  /* no date: only a countdown while the prova is still ahead */
+  h += '<p class="meta">'
+     + (d > 0  ? '<b>' + d + '</b> dia' + (d > 1 ? 's' : '') + ' · '
+     : d === 0 ? '<b>hoje</b> · '
                : '')
-     + ' · <b>' + provaMastery(p) + '%</b> dominado</p>';
+     + '<b>' + provaMastery(p) + '%</b> dominado</p>';
   if(ts.length)
     h += '<button class="cta go" data-prova="' + esc(p.id) + '">Simular a prova</button>';
   h += '</div>';
