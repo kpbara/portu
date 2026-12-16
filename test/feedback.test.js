@@ -57,6 +57,31 @@ test('the rule stays short: two sentences at most, the rest goes to Adicional', 
   assert.deepStrictEqual(bad.slice(0, 8), []);
 });
 
+test('the rule does not repeat the sentence already on screen', () => {
+  // "...con você va dispõe: você dispõe as cadeiras." The learner is looking at
+  // that sentence; the rule ends on the answer, not on the sentence again.
+  const bad = [];
+  ALL.forEach(it => {
+    if (!it.q || !it.q.includes('___')) return;
+    const filled = norm(it.q.replace('___', it.a));
+    if (filled.split(' ').length > 1 && norm(it.e).includes(filled)) bad.push(`${it.id}: ${it.e.slice(0, 70)}`);
+  });
+  assert.deepStrictEqual(bad.slice(0, 8), []);
+});
+
+test('never two colons in one sentence, counting the Adicional label', () => {
+  // "Adicional: Presente de dispor: disponho, ..." reads as a stutter
+  const sentences = t => t.split(/(?<=[.!?]) (?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ“])/);
+  const bad = [];
+  ALL.forEach(it => {
+    const texts = [it.e].concat(it.x ? ['Adicional: ' + it.x] : []);
+    texts.forEach(t => sentences(t).forEach(s => {
+      if ((s.match(/:/g) || []).length > 1) bad.push(`${it.id}: ${s.slice(0, 70)}`);
+    }));
+  });
+  assert.deepStrictEqual(bad.slice(0, 8), []);
+});
+
 test('the side notes are Latin American Spanish too', () => {
   const found = [];
   ALL.forEach(it => {
