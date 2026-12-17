@@ -4673,11 +4673,20 @@ function falhas(fl, pend){
      much material the course has covered. */
   var errs = errorLessons().filter(function(L){ return fl[L.id]; })
     .sort(function(a, b){ return fl[b.id] - fl[a.id]; });
-  var h = '<h2 class="sec">Falhas' + (pend ? '<span class="n">' + pend + ' pendente'
-        + (pend > 1 ? 's' : '') + '</span>' : '') + '</h2>';
+  /* Count only what this list shows. pend also holds the misses that belong
+     to a single assunto's lesson, which are reviewed from Assuntos; using it
+     here put "6 pendentes" over "Nenhuma falha pendente". */
+  var n = 0;
+  errs.forEach(function(L){ n += fl[L.id]; });
+  var h = '<h2 class="sec">Falhas' + (n ? '<span class="n">' + n + ' pendente'
+        + (n > 1 ? 's' : '') + '</span>' : '') + '</h2>';
   if(!errs.length){
-    return h + '<p class="sub">Nenhuma falha pendente. Os erros que se repetem '
-         + 'entre v\u00e1rios assuntos aparecem aqui, cada um com a sua li\u00e7\u00e3o.</p>';
+    return h + '<p class="sub">' + (pend
+         ? 'Nenhuma falha entre v\u00e1rios assuntos. Os seus erros pendentes s\u00e3o '
+           + 'de um assunto s\u00f3: reveja-os em Assuntos, na li\u00e7\u00e3o de cada um.'
+         : 'Nenhuma falha pendente. Os erros que se repetem '
+           + 'entre v\u00e1rios assuntos aparecem aqui, cada um com a sua li\u00e7\u00e3o.')
+         + '</p>';
   }
   h += '<p class="sub">Os deslizes que atravessam v\u00e1rios assuntos. '
      + 'Cada um explica a regra e depois treina s\u00f3 ela.</p>';
