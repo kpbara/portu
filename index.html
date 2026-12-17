@@ -73,7 +73,7 @@
     --card:#FFFFFF;
     --ink:#171A16;
     --onInk:#FBFBF9;                      /* type sitting on a dark button */
-    --muted:#71756B;
+    --muted:#686C62;
 
     /* the ink, thinned: rules, tracks, washes, and the shadow under a button */
     --line:rgba(23,26,22,.13);
@@ -82,12 +82,12 @@
     --press:rgba(23,26,22,.07);           /* a flat button, held down */
     --track:rgba(23,26,22,.10);           /* the unfilled part of a progress bar */
     --sink:rgba(0,0,0,.42);               /* the 4px that makes a button pressable */
-    --mutedSoft:rgba(113,117,107,.08);    /* a feedback box with no verdict */
+    --mutedSoft:rgba(104,108,98,.08);    /* a feedback box with no verdict */
 
     /* the pen colours, lifted. Amber is the highlighter: it carries the
        brightness without breaking the student-worksheet idea. */
-    --green:#2E7D5B;  --greenSoft:#E7F4EC;
-    --red:#C8453A;    --redSoft:#FCEBE9;
+    --green:#28724F;  --greenSoft:#E7F4EC;
+    --red:#B53D33;    --redSoft:#FCEBE9;
     --amber:#E3A22A;  --amberSoft:#FCF2DD;
     --blue:#2F5BA8;   --blueSoft:#EAF0FB;
 
@@ -156,10 +156,10 @@
   .t-gostar     {--hue:#B8433A}
   .t-estarcom   {--hue:#1F7A6B}
   .t-serestar   {--hue:#8A4372}
-  .t-artigos    {--hue:#B58318}
+  .t-artigos    {--hue:#8F6512}
   .t-prep       {--hue:#5B4A9E}
   .t-paises     {--hue:#6B7A2E}
-  .t-fonetica   {--hue:#C06239}
+  .t-fonetica   {--hue:#AD5630}
   .t-antonimos  {--hue:#3F6675}
   .t-nosagente  {--hue:#45774A}
   .t-possessivos{--hue:#7D4E86}
@@ -170,16 +170,16 @@
   .t-preterito  {--hue:#35619B}
   .t-participio {--hue:#7A5C2E}
   .t-continuo   {--hue:#6B4F9E}
-  .t-futuroim   {--hue:#9A7B22}
+  .t-futuroim   {--hue:#8C7020}
   .t-plurais    {--hue:#A14F3C}
   .t-diminutivos{--hue:#2E7A5C}
   .t-indefinidos{--hue:#A04A80}
   .t-contrdem   {--hue:#4A6A8A}
-  .t-horas      {--hue:#A8761F}
+  .t-horas      {--hue:#94681A}
   .t-familia    {--hue:#6E57A3}
   .t-roupas     {--hue:#46833F}
   .t-rotina     {--hue:#B5543C}
-  .t-dias       {--hue:#3E7F9C}
+  .t-dias       {--hue:#3A7894}
 
   /* The five fixed categories, each borrowing the hue of a topic it holds. A
      topic with no .t- line of its own inherits its category's colour here
@@ -258,7 +258,7 @@ window.addEventListener("appinstalled", function(){
   }
   /* sun or moon: the theme you would switch to */
   .mode{
-    flex:none;width:34px;height:34px;margin-right:-6px;
+    flex:none;width:44px;height:44px;margin:-5px -11px -5px 0;
     border:none;background:transparent;color:var(--muted);border-radius:9px;
     display:flex;align-items:center;justify-content:center;padding:0;
   }
@@ -269,7 +269,7 @@ window.addEventListener("appinstalled", function(){
 
   /* round bar: leave, progress, counter */
   .x{
-    flex:none;width:34px;height:34px;
+    flex:none;width:44px;height:44px;margin:-5px 0 -5px -5px;
     border:none;background:transparent;color:var(--muted);
     font-size:22px;line-height:1;border-radius:9px;
     display:flex;align-items:center;justify-content:center;
@@ -410,7 +410,7 @@ window.addEventListener("appinstalled", function(){
     background:transparent;padding:0 2px;margin:0 2px;
   }
   .paper input.fill.long{display:block;width:100%;margin:2px 0 0}
-  .paper input.fill:focus{outline:none;border-bottom-color:var(--blue)}
+  .paper input.fill:focus{outline:none;border-bottom-color:var(--blue);box-shadow:0 1px 0 var(--blue)}
   .paper .left{font-size:13px;color:var(--muted);margin:18px 0 0;text-align:center}
 
   input.write{
@@ -435,7 +435,7 @@ window.addEventListener("appinstalled", function(){
   .mark b{font-weight:400;border-bottom:1.5px solid currentColor}
   .mark .lead{
     display:block;font-family:var(--sans);
-    font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+    font-size:12.5px;font-weight:600;
     color:var(--muted);margin-bottom:5px;
   }
   .mark.ok .lead{color:var(--green)}
@@ -451,7 +451,7 @@ window.addEventListener("appinstalled", function(){
   .conj.mini .tr{display:flex;align-items:baseline;padding:3px 0}
   .conj.mini .pes{flex:0 0 46%;font-family:var(--sans);font-size:12.5px;color:var(--muted)}
   .conj.mini .fo{font-size:15.5px}
-  .conj.mini .on .fo{font-weight:700}
+  .conj.mini .on .fo{font-weight:600}
   .conj.mini .on .pes{color:var(--ink)}
 
   /* ---------- topics as a grid, not a wall of rows ---------- */
@@ -544,7 +544,7 @@ window.addEventListener("appinstalled", function(){
     margin-top:22px;font-size:12.5px;
     display:flex;justify-content:center;gap:18px;flex-wrap:wrap;
   }
-  .link{background:none;border:none;color:var(--muted);font-size:12.5px;padding:6px 0;text-decoration:underline}
+  .link{background:none;border:none;color:var(--muted);font-size:12.5px;padding:6px 0;min-height:44px;text-decoration:underline}
   input.file{display:block;width:100%;font-family:var(--sans);font-size:13px;color:var(--muted);padding:10px 0 2px}
   textarea.pack{
     width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;
@@ -552,7 +552,7 @@ window.addEventListener("appinstalled", function(){
     border:1.5px solid var(--line2);border-radius:12px;
     background:var(--card);color:var(--ink);resize:vertical;
   }
-  textarea.pack:focus{outline:none;border-color:var(--blue)}
+  textarea.pack:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blueSoft)}
   .shape{
     font-family:ui-monospace,Menlo,Consolas,monospace;
     font-size:11.5px;line-height:1.55;white-space:pre;overflow-x:auto;
@@ -604,8 +604,8 @@ window.addEventListener("appinstalled", function(){
   }
   .tabs .in{max-width:560px;margin:0 auto;display:flex}
   .tabs button{
-    flex:1;background:none;border:none;
-    padding:9px 4px 9px;
+    flex:1;min-width:0;background:none;border:none;
+    padding:9px 0 9px;
     display:flex;flex-direction:column;align-items:center;gap:3px;
     color:var(--muted);font-size:11px;letter-spacing:.01em;
     transition:color .12s;
@@ -617,7 +617,7 @@ window.addEventListener("appinstalled", function(){
     position:absolute;transform:translate(13px,-4px);
     min-width:16px;height:16px;border-radius:999px;
     background:var(--red);color:var(--card);
-    font-size:10px;font-weight:700;line-height:16px;text-align:center;
+    font-size:10px;font-weight:600;line-height:16px;text-align:center;
     padding:0 4px;
   }
   /* room for the bar, so the last row is never hidden behind it */
@@ -649,7 +649,7 @@ window.addEventListener("appinstalled", function(){
   .cat .meta{font-size:12.5px;color:var(--muted)}
   .cat .go{color:var(--muted);font-size:18px;flex:none}
   /* a level on the Exame tab: its name stands where a category has its swatch */
-  .cat .lvl{flex:none;min-width:34px;font-size:17px;font-weight:700;color:var(--ink)}
+  .cat .lvl{flex:none;min-width:34px;font-size:17px;font-weight:600;color:var(--ink)}
   .cat.off{opacity:.55;border-bottom-width:1px}
   .cat.off:active{transform:none}
 
@@ -666,7 +666,6 @@ window.addEventListener("appinstalled", function(){
     30%,70%{transform:translateX(4px)}
     50%{transform:translateX(-4px)}
   }
-  @keyframes pulse{50%{filter:brightness(1.22)}}
 </style>
 
 <script>
@@ -4237,7 +4236,7 @@ function packs(note){
         + '<div class="wrap screen"><div class="card">';
   h += '<h1>Material adicional</h1>';
   h += '<p class="sub" style="margin:-2px 0 14px">Ferramenta de manuten\u00e7\u00e3o. '
-     + 'Vis\u00edvel s\u00f3 neste aparelho \u2014 desligue com <b>?dev=0</b> no fim do endere\u00e7o.</p>';
+     + 'Vis\u00edvel s\u00f3 neste aparelho. Desligue com <b>?dev=0</b> no fim do endere\u00e7o.</p>';
   h += '<p class="sub">Cada handout novo vira um pacote. Fica guardado no aparelho e se soma ao banco, sem apagar o progresso.</p>';
   if(note) h += '<div class="mark ok"><span class="lead">Instalado</span>'+esc(note)+'</div>';
   if(PACKS.length){
@@ -4375,13 +4374,13 @@ function installCard(){
     h += '<button class="cta" data-install="1">Instalar</button>';
   } else if(e.ios && e.iosOther){
     h += '<ol>';
-    h += '<li>Copia este enlace y \u00e1brelo en <b>Safari</b> \u2014 desde este navegador no se puede.</li>';
+    h += '<li>Copia este enlace y \u00e1brelo en <b>Safari</b>. Desde este navegador no se puede.</li>';
     h += '<li>Toca el bot\u00f3n de compartir, abajo en el centro.</li>';
     h += '<li>Desliza y toca <b>A\u00f1adir a pantalla de inicio</b>.</li>';
     h += '</ol>';
   } else if(e.ios){
     h += '<ol>';
-    h += '<li>Toca el bot\u00f3n de compartir \u2014 el cuadrito con la flecha hacia arriba, abajo en el centro.</li>';
+    h += '<li>Toca el bot\u00f3n de compartir: el cuadrito con la flecha hacia arriba, abajo en el centro.</li>';
     h += '<li>Desliza hacia abajo y toca <b>A\u00f1adir a pantalla de inicio</b>.</li>';
     h += '<li>Toca <b>A\u00f1adir</b>, arriba a la derecha.</li>';
     h += '</ol>';
@@ -4389,7 +4388,7 @@ function installCard(){
     /* Firefox, or a Chromium that did not offer the event. The menu wording
        genuinely differs between Chrome, Brave, Samsung and Firefox. */
     h += '<ol>';
-    h += '<li>Toca el men\u00fa del navegador \u2014 los tres puntos <b>\u22ee</b>, arriba a la derecha.</li>';
+    h += '<li>Toca el men\u00fa del navegador: los tres puntos <b>\u22ee</b>, arriba a la derecha.</li>';
     h += '<li>Busca <b>Instalar aplicaci\u00f3n</b>, <b>Instalar</b> o <b>A\u00f1adir a pantalla de inicio</b>.</li>';
     h += '<li>Confirma.</li>';
     h += '</ol>';
@@ -4505,7 +4504,7 @@ var ICON = {
 
 function tabBar(pend){
   function one(id, label, badge){
-    return '<button data-tab="' + esc(id) + '" class="' + (TAB === id ? "on" : "") + '">'
+    return '<button data-tab="' + esc(id) + '" class="' + (TAB === id ? 'on" aria-current="page"' : '"') + '>'
          + ICON[id]
          + (badge ? '<span class="badge">' + badge + '</span>' : '')
          + '<span>' + label + '</span></button>';
@@ -5675,7 +5674,7 @@ function done(){
           + exameReport(sc)
         : '<p class="score">'+right+' <em>de '+ses.base+'</em></p>';
   if(!sc) h += '<p class="sub">' + (ses.prova
-        ? 'Sem dicas e sem segunda tentativa \u2014 \u00e9 a nota que a prova daria hoje.'
+        ? 'Sem dicas e sem segunda tentativa: \u00e9 a nota que a prova daria hoje.'
         : (wrong ? wrong + ' erro' + (wrong > 1 ? 's' : '') + ' nesta rodada.'
                  : 'Nenhum erro nesta rodada.')
           + (counts && rateText() ? '<br>' + rateText() + '.' : '')) + '</p>';
