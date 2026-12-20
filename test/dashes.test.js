@@ -38,3 +38,14 @@ test('no em dash in the verb tables and their notes', () => {
   ['VERBS', 'VGRUPOS', 'VTEMPOS', 'VBOX', 'VEND'].forEach(k => strings(k, verbs[k], found));
   assert.deepStrictEqual(found.slice(0, 8), []);
 });
+
+/* The screens' own strings (install steps, dev panel, prova notes) live in
+   index.html's code, not in the data above, and were written with the escape
+   \u2014 rather than the character, so neither check above saw them. */
+test('no em dash escape in the app code', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const src = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const found = src.split('\n').map((l, i) => [i + 1, l]).filter(([, l]) => /\\u2014/i.test(l));
+  assert.deepStrictEqual(found.slice(0, 8), []);
+});
