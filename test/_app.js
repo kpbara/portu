@@ -50,6 +50,9 @@ const B = eval(arrayAfter('var B = ['));
 const LESSONS = eval(arrayAfter('var LESSONS = ['));
 const TOPICS = eval(arrayAfter('var TOPICS = ['));
 const WEAK = eval(arrayAfter('var WEAK = ['));
+const PROVAS = eval(arrayAfter('var PROVAS = ['));
+const EXAMES = eval(arrayAfter('var EXAMES = ['));
+const NIVEIS = eval(arrayAfter('var NIVEIS = ['));
 
 /* the generators need their slot tables, so take the whole span */
 const GEN = eval('(function(){' +
@@ -78,7 +81,7 @@ const lessons = new Function('LESS', [
    is the empty one a fresh install starts with. */
 const verbs = new Function([
   'var state = {days:0, last:"", items:{}, rounds:[]};',
-  fnSource('r'), fnSource('lowerFirst'),
+  fnSource('r'), fnSource('lowerFirst'), fnSource('listY'),
   'var ESTARP = ' + arrayAfter('var ESTARP = [') + ';',
   'var IRP = ' + arrayAfter('var IRP = [') + ';',
   'var TINHAP = ' + arrayAfter('var TINHAP = [') + ';',
@@ -91,4 +94,4 @@ const verbs = new Function([
   ' veach:veach, vopts:vopts, vitem:vitem, vitems:vitems, vmastery:vmastery,' +
   ' vcount:vcount, vscope:vscope};')();
 
-module.exports = { fnSource, HTML, B, LESSONS, TOPICS, WEAK, GEN, answers, validate, lessons, verbs };
+module.exports = { fnSource, HTML, B, LESSONS, TOPICS, WEAK, GEN, PROVAS, EXAMES, NIVEIS, answers, validate, lessons, verbs };
